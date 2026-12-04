@@ -1,4 +1,4 @@
-export type Card = {
+ export type Card = {
   eyebrow?: string;
   title: string;
   text: string;
@@ -16,6 +16,8 @@ export type Card = {
     relatedServices?: { label: string; href: string }[];
   };
 };
+    
+ 
 
 export type PageData = {
   slug: string;
@@ -1028,11 +1030,11 @@ export const pages: Record<string, PageData> = {
     cta: { label: "Contact the Attention Minder team", href: "/contact" }
   },
   "custom-ai-ml": {
-    slug: "custom-ai-ml", navLabel: "Custom AI & ML", eyebrow: "SERVICE · APPLIED AI",
-    seoTitle: "Custom Machine Learning Development | Truefox AI",
+        slug: "custom-ai-ml", navLabel: "Custom AI & ML", eyebrow: "SERVICE · APPLIED AI",
+    seoTitle: "Custom Machine Learning Solutions | Truefox AI",
     seoKeywords: ["custom machine learning development", "custom ML models", "predictive analytics", "NLP", "MLOps"],
     title: "Custom Machine Learning Solutions Built Around Your Business Problem",
-    description: "Truefox AI delivers custom machine learning solutions for forecasting, vision, NLP and decision systems—built around your data, workflow and deployment needs.",
+   description: "Need custom machine learning solutions for your business? Truefox AI develops predictive analytics, computer vision and tailored ML systems to solve complex business problems.",
     intro: "Truefox AI provides custom machine-learning development for specialised decisions that off-the-shelf systems cannot address reliably. This page focuses on data readiness, predictive analytics, computer vision, NLP, model evaluation, production integration and MLOps; broader custom AI service discovery belongs within our AI development services portfolio.",
     kind: "services",
     stats: [
