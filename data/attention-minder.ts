@@ -7,3 +7,5 @@ export const attentionMinderDownload = {
   priceCurrency: "INR",
   description: "Free download on the App Store (India). In-app purchases are available."
 } as const;
+
+export const attentionMinderGooglePlayUrl = "https://play.google.com/store/apps/details?id=com.trufox.attentionminder";

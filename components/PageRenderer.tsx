@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { PageData } from "@/data/site";
-import { attentionMinderDownload } from "@/data/attention-minder";
+import { attentionMinderDownload, attentionMinderGooglePlayUrl } from "@/data/attention-minder";
 import { ArrowUpRight } from "@/components/Icons";
 import { Reveal, Stagger, StaggerItem } from "@/components/Animated";
 import LeadForm from "@/components/LeadForm";
@@ -211,10 +211,11 @@ export default function PageRenderer({ page, managed }: { page: PageData; manage
       {page.slug === "attention-minder" && (
         <section className="section page-answer-intro" aria-labelledby="attention-minder-download-title">
           <div className="shell answer-first">
-            <div><span className="eyebrow">APP STORE · INDIA</span><h2 id="attention-minder-download-title">Download Attention Minder</h2></div>
+            <div><span className="eyebrow">APP DOWNLOADS</span><h2 id="attention-minder-download-title">Download Attention Minder</h2></div>
             <div>
               <p>{attentionMinderDownload.description}</p>
               <a className="button button-primary" href={attentionMinderDownload.url}>View on the App Store (India)<ArrowUpRight /></a>
+              <p>Android: <a className="button button-ghost" href={attentionMinderGooglePlayUrl}>View on Google Play<ArrowUpRight /></a></p>
             </div>
           </div>
         </section>

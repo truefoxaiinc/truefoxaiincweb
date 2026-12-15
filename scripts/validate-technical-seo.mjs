@@ -91,6 +91,7 @@ try {
     const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     const visibleDisclosure = markup.includes(disclosure);
     const storeLink = markup.includes('href="' + storeUrl + '"');
+    const googlePlayLink = markup.includes('href="https://play.google.com/store/apps/details?id=com.trufox.attentionminder"');
     const offerMatches = offer?.["@type"] === "Offer" && String(offer.price) === "0" &&
       offer.priceCurrency === "INR" && offer.url === storeUrl && offer.description === disclosure;
     report("attention minder product offer", res.status === 200 &&
@@ -98,8 +99,8 @@ try {
       !/<meta[^>]+name="robots"[^>]*noindex/i.test(body) &&
       !/\bnoindex\b/i.test(res.headers.get("x-robots-tag") || "") &&
       products.length === 1 && product?.name === "Attention Minder" &&
-      offerMatches && visibleDisclosure && storeLink, {
-        status: res.status, productCount: products.length, offerMatches, visibleDisclosure, storeLink
+      offerMatches && visibleDisclosure && storeLink && googlePlayLink, {
+        status: res.status, productCount: products.length, offerMatches, visibleDisclosure, storeLink, googlePlayLink
       });
   }
   for (const path of ["/admin", "/admin/login"]) {
