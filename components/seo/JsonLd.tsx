@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { attentionMinderDownload } from "@/data/attention-minder";
 import type { Card, PageData } from "@/data/site";
 import type { BlogPost } from "@/lib/cms";
 
@@ -260,11 +261,18 @@ export function PageEntityGraph({
     graph.push({
       "@type": "Product",
       "@id": `${url}#product`,
-      name: title,
+      name: attentionMinderDownload.name,
       description,
       brand: { "@type": "Brand", name: site.shortName },
       manufacturer: { "@id": `${site.url}/#organization` },
-      url
+      url,
+      offers: {
+        "@type": "Offer",
+        url: attentionMinderDownload.url,
+        price: attentionMinderDownload.price,
+        priceCurrency: attentionMinderDownload.priceCurrency,
+        description: attentionMinderDownload.description
+      }
     });
   }
   if (slug === "products" && cards?.length) {

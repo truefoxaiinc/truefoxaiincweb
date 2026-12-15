@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PageData } from "@/data/site";
+import { attentionMinderDownload } from "@/data/attention-minder";
 import { ArrowUpRight } from "@/components/Icons";
 import { Reveal, Stagger, StaggerItem } from "@/components/Animated";
 import LeadForm from "@/components/LeadForm";
@@ -206,6 +207,18 @@ export default function PageRenderer({ page, managed }: { page: PageData; manage
         </div>
         {page.slug !== "request-quote" && page.slug !== "about" && page.slug !== "why-choose-us" && page.slug !== "careers" && page.slug !== "products" && page.slug !== "services" && page.slug !== "book-demo" && page.slug !== "clients-partners" && page.slug !== "case-studies" && page.slug !== "faq" && page.slug !== "support" && page.slug !== "contact" && page.slug !== "privacy-policy" && page.slug !== "terms-and-conditions" && page.slug !== "team" && page.slug !== "blog" && <div className="inner-hero-index">TFX / {page.eyebrow}</div>}
       </section>
+
+      {page.slug === "attention-minder" && (
+        <section className="section page-answer-intro" aria-labelledby="attention-minder-download-title">
+          <div className="shell answer-first">
+            <div><span className="eyebrow">APP STORE · INDIA</span><h2 id="attention-minder-download-title">Download Attention Minder</h2></div>
+            <div>
+              <p>{attentionMinderDownload.description}</p>
+              <a className="button button-primary" href={attentionMinderDownload.url}>View on the App Store (India)<ArrowUpRight /></a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {page.stats && (
         <section className="stat-band cinematic-stat-band"><div className="shell stat-grid">{page.stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><p>{stat.label}</p></div>)}</div></section>
