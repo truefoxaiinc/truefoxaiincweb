@@ -88,7 +88,28 @@ try {
     const products = nodes.filter((node) => node["@type"] === "Product");
     const product = products.find((node) => node["@id"] === productUrl + "#product");
     const offer = product?.offers;
+    const imagePath = "/images/products/attention-minder-app-icon.png";
     const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const imageMatches = product?.image === canonical + imagePath;
+    const visibleImage = [...markup.matchAll(/<img\b[^>]*>/gi)].some(([tag]) => {
+      const src = tag.match(/\bsrc="([^"]+)"/i)?.[1];
+      if (!src || !/\balt="Attention Minder app icon"/i.test(tag)) return false;
+      const imageUrl = new URL(src.replace(/&amp;/g, "&"), base);
+      return imageUrl.origin === new URL(base).origin && (
+        imageUrl.pathname === imagePath ||
+        (imageUrl.pathname === "/_next/image" && imageUrl.searchParams.get("url") === imagePath)
+      );
+    });
+    const imageResponse = await fetch(base + imagePath, { redirect: "manual", signal: AbortSignal.timeout(20_000) });
+    const imageType = imageResponse.headers.get("content-type") || "";
+    const imageBytes = new Uint8Array(await imageResponse.arrayBuffer());
+    const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+    const imageAccessible = imageResponse.status === 200 && /^image\/png(?:;|$)/i.test(imageType) &&
+      pngSignature.every((byte, index) => imageBytes[index] === byte) &&
+      !/\bnoindex\b/i.test(imageResponse.headers.get("x-robots-tag") || "");
+    report("attention minder product image", imageMatches && visibleImage && imageAccessible, {
+      imageMatches, visibleImage, imageStatus: imageResponse.status, imageType, imageAccessible
+    });
     const visibleDisclosure = markup.includes(disclosure);
     const storeLink = markup.includes('href="' + storeUrl + '"');
     const googlePlayLink = markup.includes('href="https://play.google.com/store/apps/details?id=com.trufox.attentionminder"');

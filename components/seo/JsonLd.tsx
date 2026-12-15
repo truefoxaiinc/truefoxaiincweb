@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { attentionMinderDownload } from "@/data/attention-minder";
+import { attentionMinderDownload, attentionMinderImagePath } from "@/data/attention-minder";
 import type { Card, PageData } from "@/data/site";
 import type { BlogPost } from "@/lib/cms";
 
@@ -262,6 +262,7 @@ export function PageEntityGraph({
       "@type": "Product",
       "@id": `${url}#product`,
       name: attentionMinderDownload.name,
+      image: `${site.url}${attentionMinderImagePath}`,
       description,
       brand: { "@type": "Brand", name: site.shortName },
       manufacturer: { "@id": `${site.url}/#organization` },

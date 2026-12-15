@@ -9,3 +9,5 @@ export const attentionMinderDownload = {
 } as const;
 
 export const attentionMinderGooglePlayUrl = "https://play.google.com/store/apps/details?id=com.trufox.attentionminder";
+
+export const attentionMinderImagePath = "/images/products/attention-minder-app-icon.png";
