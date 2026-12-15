@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
         destination: "/terms-and-conditions",
         permanent: true
       },
+      // Approved legacy URL aliases (GSC audit); preserve canonical destinations.
+      { source: "/blog/how-to-deploy-ai-in-business-1/", destination: "/blog/how-to-deploy-ai-in-business", permanent: true },
+      { source: "/blog/how-to-deploy-ai-in-business-1", destination: "/blog/how-to-deploy-ai-in-business", permanent: true },
+      { source: "/request-quote-1/", destination: "/request-quote", permanent: true },
+      { source: "/request-quote-1", destination: "/request-quote", permanent: true },
+      { source: "/blog/enterprise-rag-private-ai-approved-knowledge-3/", destination: "/blog/enterprise-rag-private-ai-approved-knowledge", permanent: true },
+      { source: "/blog/enterprise-rag-private-ai-approved-knowledge-3", destination: "/blog/enterprise-rag-private-ai-approved-knowledge", permanent: true },
+      { source: "/iot-edge-ai-5/", destination: "/iot-edge-ai", permanent: true },
+      { source: "/iot-edge-ai-5", destination: "/iot-edge-ai", permanent: true },
+      { source: "/research-development-1/", destination: "/research-development", permanent: true },
+      { source: "/research-development-1", destination: "/research-development", permanent: true },
       { source: "/:path+/", destination: "/:path+", permanent: true }
     ];
   },

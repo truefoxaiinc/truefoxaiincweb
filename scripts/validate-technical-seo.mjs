@@ -42,15 +42,32 @@ try {
   // Redirected variants are normally excluded from Google's index; this is expected.
   for (const [source, target] of [
     ["/about-us/", "/about"], ["/contact-us/", "/contact"],
-    ["/services/", "/services"]
+    ["/services/", "/services"],
+    ["/blog/how-to-deploy-ai-in-business-1/", "/blog/how-to-deploy-ai-in-business"],
+    ["/blog/how-to-deploy-ai-in-business-1", "/blog/how-to-deploy-ai-in-business"],
+    ["/request-quote-1/", "/request-quote"],
+    ["/request-quote-1", "/request-quote"],
+    ["/blog/enterprise-rag-private-ai-approved-knowledge-3/", "/blog/enterprise-rag-private-ai-approved-knowledge"],
+    ["/blog/enterprise-rag-private-ai-approved-knowledge-3", "/blog/enterprise-rag-private-ai-approved-knowledge"],
+    ["/iot-edge-ai-5/", "/iot-edge-ai"],
+    ["/iot-edge-ai-5", "/iot-edge-ai"],
+    ["/research-development-1/", "/research-development"],
+    ["/research-development-1", "/research-development"]
   ]) {
     const { res } = await request(source);
     const destination = res.headers.get("location") || "";
     const url = destination ? new URL(destination, base) : null;
     report("redirect " + source, [301, 308].includes(res.status) &&
-      url?.pathname === target, { status: res.status, destination });
+      url?.origin === new URL(base).origin && url.pathname === target, { status: res.status, destination });
   }
-  for (const path of ["/kitchener", "/ai-smart-security", "/custom-ai-ml"]) {
+  for (const path of [
+    "/kitchener", "/ai-smart-security", "/custom-ai-ml",
+    "/blog/how-to-deploy-ai-in-business",
+    "/request-quote",
+    "/blog/enterprise-rag-private-ai-approved-knowledge",
+    "/iot-edge-ai",
+    "/research-development"
+  ]) {
     const { res, body } = await request(path);
     const url = canonical + path;
     report("page " + path, res.status === 200 &&
