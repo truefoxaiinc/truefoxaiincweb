@@ -21,12 +21,13 @@ export default function AiSmartSecurityPage({ page }: { page: PageData }) {
         <div className="shell policy-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>AI Smart Security</b></nav>
           <div className="policy-status"><span>AI Smart Security</span><time dateTime="2026-08-14">Capability 01 · Truefox AI</time></div>
-          <h1>AI video analytics for<br /><em>better-informed security.</em></h1>
+          <h1>AI CCTV Software Development &amp; <br /><em>Intelligent Video Analytics</em></h1>
           <p>{page.intro}</p>
           <div className="policy-quick-links">
             {capabilitiesSection && <a href={`#${capabilitiesSection}`}>Explore capabilities</a>}
             {workflowSection && <a href={`#${workflowSection}`}>How it works</a>}
             {deploymentSection && <a href={`#${deploymentSection}`}>Deployment options</a>}
+            <Link className="button button-primary" href="/request-quote">Request project assessment</Link>
           </div>
         </div>
       </header>
@@ -66,7 +67,10 @@ export default function AiSmartSecurityPage({ page }: { page: PageData }) {
         </aside>
 
         <article className="policy-document">
-          <div className="policy-introduction"><p>{page.description}</p></div>
+          <div className="policy-introduction">
+            <p>{page.description}</p>
+            <p>Explore our AI engineering services in <Link href="/kochi">Kochi, Kerala, India</Link> and <Link href="/kitchener">Kitchener, Ontario, Canada</Link> for regional project discussions and delivery planning.</p>
+          </div>
           {sections.map((section, index) => {
             const highlighted = section.eyebrow === "SECURITY & GOVERNANCE" || section.eyebrow === "DELIVERY";
             return (
