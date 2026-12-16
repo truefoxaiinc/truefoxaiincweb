@@ -10,7 +10,7 @@ const pages = [
   { path: "/private-ai-assistants", title: "Private AI Assistants &amp; Enterprise RAG | Truefox AI", links: ["/agentic-automation", "/request-quote"] },
   { path: "/agentic-automation", title: "AI Agent Development &amp; Automation | Truefox AI", links: ["/private-ai-assistants", "/request-quote"] },
   { path: "/iot-edge-ai", title: "Edge AI &amp; IoT Development | Truefox AI", links: ["/ai-smart-security", "/request-quote"] },
-  { path: "/custom-ai-ml", title: "Custom Machine Learning Development | Truefox AI", links: ["/request-quote"] },
+  { path: "/custom-ai-ml", title: "Custom Machine Learning Solutions | Truefox AI", links: ["/request-quote"] },
   { path: "/web-mobile-products", title: "AI Product, Web &amp; Mobile Development | Truefox AI", links: ["/request-quote"] },
   { path: "/research-development", title: "AI Proof of Concept &amp; Prototyping | Truefox AI", links: ["/custom-ai-ml", "/web-mobile-products", "/request-quote"] }
 ];
