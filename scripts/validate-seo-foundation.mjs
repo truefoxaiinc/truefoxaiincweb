@@ -37,10 +37,11 @@ function tags(html, name) {
   return [...html.matchAll(new RegExp("<" + name + "\\b[^>]*>", "gi"))].map(m => attributes(m[0]));
 }
 function plain(html) { return decode(html.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim(); }
-function noindex(res, meta) {
-  return /\bnoindex\b/i.test(res.headers.get("x-robots-tag") || "") ||
-    meta.some(m => ["robots", "googlebot", "bingbot"].includes(m.name?.toLowerCase()) && /\bnoindex\b/i.test(m.content || ""));
+function metaNoindex(meta) {
+  return meta.some(m => ["robots", "googlebot", "bingbot"].includes(m.name?.toLowerCase()) && /\bnoindex\b/i.test(m.content || ""));
 }
+function headerNoindex(res) { return /\bnoindex\b/i.test(res.headers.get("x-robots-tag") || ""); }
+function noindex(res, meta) { return headerNoindex(res) || metaNoindex(meta); }
 function canonicalPath(url) {
   if (url === canonical || url === canonical + "/") return "/";
   if (!url.startsWith(canonical + "/")) return null;
@@ -85,9 +86,10 @@ async function auditPage(path) {
   const titleUnique = titles.length === 1 && unique(titleOwners, titles[0], path);
   const descriptionUnique = descriptions.length === 1 && unique(descriptionOwners, descriptions[0], path);
   const social = ["og:title", "og:description", "og:image", "og:url"].every(property => meta.some(m => m.property === property && m.content)) &&
-    meta.some(m => m.name === "twitter:card" && m.content);
+    meta.some(m => m.name === "twitter:card" && m.content) &&
+    meta.some(m => m.property === "og:url" && normalize(m.content) === expected(path));
   const canonicalOK = canonicals.length === 1 && canonicals[0] === expected(path);
-  const indexOK = preview ? noindex(res, meta) && /\bnoindex\b/i.test(res.headers.get("x-robots-tag") || "") : !noindex(res, meta);
+  const indexOK = preview ? metaNoindex(meta) && headerNoindex(res) : !noindex(res, meta);
   report("page " + path, res.status === 200 && titleUnique && descriptionUnique && canonicalOK && h1.length === 1 && Boolean(h1[0]) &&
     missingAlt === 0 && blocks > 0 && invalidJson === 0 && articleSchema && social && indexOK,
     { status: res.status, titleUnique, descriptionUnique, canonicalOK, h1Count: h1.length, missingAlt, blocks, invalidJson, articleSchema, social, indexOK });
@@ -127,7 +129,7 @@ try {
   for (const path of ["/admin", "/admin/login"]) {
     const { res, body } = await request(path);
     report("private " + path, [200, 301, 302, 307, 308, 401, 403].includes(res.status) &&
-      (/\bnoindex\b/i.test(res.headers.get("x-robots-tag") || "") || [401, 403].includes(res.status)),
+      ([401, 403].includes(res.status) || (headerNoindex(res) && (res.status !== 200 || metaNoindex(tags(body, "meta"))))),
       { status: res.status, noindex: noindex(res, tags(body, "meta")) });
   }
   for (const path of ["/truefox-seo-audit-missing-route", "/blog/truefox-seo-audit-missing-article"]) {

@@ -7,6 +7,9 @@
 | Phase 01/02 archive integrity/context | PASS | Local 20-file import archive ZIP tested, prior reports reviewed; full archive not in main |
 | Isolated SEO policy unit suite | PASS 6/6 | Node 22.16.0, node --experimental-strip-types --test scripts/seo-policy.test.mjs; exact candidate policy/test blob hashes checked |
 | Isolated policy strict TypeScript | PASS | Global tsc 5.8.3, tsc --strict --target ES2017 --module esnext --noEmit lib/seo-policy.ts; not app typecheck |
+| Static registry and llms link check | PASS | 28 marketing + homepage + 13 local published articles = 42; 24 llms Markdown links resolve to known registry entries or existing summary; no live status claim |
+| Validator syntax | PASS | node --check; exact tested candidate blob bytes |
+| Validator synthetic HTTP integration | PASS | Local mock server, 42 indexable pages and 30 preview pages, zero errors; negative fixture correctly exited 1, identifying invalid canonical, missing ALT, invalid JSON-LD, duplicate title/description and broken link. Mock content only; not Truefox runtime. |
 | GitHub direct terminal access | FAIL (environment) | Could not resolve github.com |
 | npm registry access | FAIL (environment) | EAI_AGAIN registry.npmjs.org |
 | Full npm ci, lint, typecheck, production build, integration validators | NOT RUN | No full checkout or installed dependencies; Phase 01 passes are prior evidence only |
