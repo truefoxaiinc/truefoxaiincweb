@@ -412,11 +412,11 @@ export const pages: Record<string, PageData> = {
   },
   "ai-smart-security": {
     slug: "ai-smart-security", navLabel: "AI Smart Security", eyebrow: "PRODUCT · INTELLIGENT SECURITY",
-    seoTitle: "AI Video Analytics & Smart Security | Truefox AI",
+    seoTitle: "AI CCTV Software Development & Video Analytics | Truefox AI",
     seoKeywords: ["AI video analytics", "intelligent video surveillance", "computer vision security", "operational monitoring"],
-    title: "AI video analytics for faster, better-informed security decisions.",
-    description: "Truefox AI builds AI video analytics and intelligent surveillance systems for security, safety and operational awareness.",
-    intro: "Truefox AI builds computer vision security systems for organisations that need to identify relevant events across live video and connected signals. Each AI video analytics system is shaped around the operating environment, existing camera infrastructure, operator workflow and decisions people need to make.",
+    title: "AI CCTV Software Development & Intelligent Video Analytics",
+    description: "Custom AI CCTV software development and video analytics for businesses in India and Canada. Explore camera integration, monitoring and pilot assessment.",
+    intro: "Truefox AI develops custom AI CCTV software and intelligent video analytics solutions for businesses in India and Canada. We design computer vision systems around existing camera infrastructure, security monitoring, operational safety and human-reviewed alerts. Each engagement begins with a feasibility assessment of camera compatibility, video quality, deployment requirements and business objectives before progressing to pilot development and system integration.",
     kind: "products",
     stats: [
       { value: "LIVE", label: "Video and signal analysis" },

@@ -5,12 +5,12 @@ const pages = [
   { path: "/", title: "Enterprise AI Engineering Company | Truefox AI Inc.", links: ["/services", "/kitchener"] },
   { path: "/services", title: "AI &amp; ML Development, AI CCTV Surveillance and AI Agents | Truefox AI", links: ["/ai-smart-security", "/biometric-intelligence", "/private-ai-assistants", "/agentic-automation", "/iot-edge-ai", "/custom-ai-ml", "/web-mobile-products", "/research-development"] },
   { path: "/kitchener", title: "AI Engineering Company in Kitchener | Truefox AI", links: ["/services"] },
-  { path: "/ai-smart-security", title: "AI Video Analytics &amp; Smart Security | Truefox AI", links: ["/biometric-intelligence", "/iot-edge-ai", "/request-quote"] },
+  { path: "/ai-smart-security", title: "AI CCTV Software Development &amp; Video Analytics | Truefox AI", links: ["/biometric-intelligence", "/iot-edge-ai", "/request-quote", "/kochi", "/kitchener"] },
   { path: "/biometric-intelligence", title: "Biometric AI &amp; Identity Verification | Truefox AI", links: ["/ai-smart-security", "/request-quote"] },
   { path: "/private-ai-assistants", title: "Private AI Assistants &amp; Enterprise RAG | Truefox AI", links: ["/agentic-automation", "/request-quote"] },
   { path: "/agentic-automation", title: "AI Agent Development &amp; Automation | Truefox AI", links: ["/private-ai-assistants", "/request-quote"] },
   { path: "/iot-edge-ai", title: "Edge AI &amp; IoT Development | Truefox AI", links: ["/ai-smart-security", "/request-quote"] },
-  { path: "/custom-ai-ml", title: "Custom Machine Learning Development | Truefox AI", links: ["/request-quote"] },
+  { path: "/custom-ai-ml", title: "Custom Machine Learning Solutions | Truefox AI", links: ["/request-quote"] },
   { path: "/web-mobile-products", title: "AI Product, Web &amp; Mobile Development | Truefox AI", links: ["/request-quote"] },
   { path: "/research-development", title: "AI Proof of Concept &amp; Prototyping | Truefox AI", links: ["/custom-ai-ml", "/web-mobile-products", "/request-quote"] }
 ];

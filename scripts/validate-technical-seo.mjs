@@ -74,6 +74,52 @@ try {
       body.includes('<link rel="canonical" href="' + url + '"') &&
       !/<meta[^>]+name="robots"[^>]*noindex/i.test(body), { status: res.status });
   }
+  // Verify the commercial SEO changes on the dedicated AI Smart Security page.
+  {
+    const { res, body } = await request("/ai-smart-security");
+    const url = canonical + "/ai-smart-security";
+    const expectedTitle = "AI CCTV Software Development & Video Analytics | Truefox AI";
+    const expectedHeading = "AI CCTV Software Development & Intelligent Video Analytics";
+    const expectedDescription = "Custom AI CCTV software development and video analytics for businesses in India and Canada. Explore camera integration, monitoring and pilot assessment.";
+    const textContent = value => value.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")
+      .replace(/&amp;|&#38;|&#x26;/gi, "&").replace(/\s+/g, " ").trim();
+    const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const main = markup.match(/<main\b[^>]*\bid="main-content"[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+    const titles = [...markup.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+    const headings = [...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    const titleMatches = titles.length === 1 && textContent(titles[0][1]) === expectedTitle;
+    const headingMatches = headings.length === 1 && textContent(headings[0][1]) === expectedHeading;
+    const descriptionMatches = markup.includes('<meta name="description" content="' + expectedDescription + '"');
+    const visibleText = textContent(main);
+    const introMatches = visibleText.includes("Truefox AI develops custom AI CCTV software and intelligent video analytics solutions for businesses in India and Canada.") &&
+      visibleText.includes("Each engagement begins with a feasibility assessment");
+    const anchors = [...main.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+    const requiredLinks = ["/kochi", "/kitchener", "/request-quote"];
+    const missingLinks = requiredLinks.filter(path => !anchors.some(([, href]) => href === path));
+    const assessmentCta = anchors.some(([, href, label]) => href === "/request-quote" && textContent(label) === "Request project assessment");
+    const nodes = [...body.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+      .flatMap(match => {
+        const value = JSON.parse(match[1]);
+        return Array.isArray(value) ? value : Array.isArray(value["@graph"]) ? value["@graph"] : [value];
+      });
+    const services = nodes.filter(node => node["@type"] === "Service" && node["@id"] === url + "#service");
+    const service = services[0];
+    const webpage = nodes.find(node => node["@type"] === "WebPage" && node["@id"] === url + "#webpage");
+    const serviceMatches = services.length === 1 && service.name === "AI CCTV Video Analytics and Smart Security Services" &&
+      service.url === url && service.description === expectedDescription && service.provider?.["@id"] === canonical + "/#organization" &&
+      ["Canada", "India"].every(country => Array.isArray(service.areaServed) && service.areaServed.includes(country)) &&
+      webpage?.name === expectedHeading && webpage.mainEntity?.["@id"] === url + "#service";
+    const faq = nodes.find(node => node["@type"] === "FAQPage" && node["@id"] === url + "#faq");
+    const faqPreserved = Array.isArray(faq?.mainEntity) && faq.mainEntity.length === 6 &&
+      faq.mainEntity.every(question => visibleText.includes(question.name) && visibleText.includes(question.acceptedAnswer?.text || "\u0000"));
+    const breadcrumbPreserved = nodes.some(node => node["@type"] === "BreadcrumbList" && node["@id"] === url + "#breadcrumb");
+    const noProduct = !nodes.some(node => node["@type"] === "Product");
+    report("ai smart security commercial seo", res.status === 200 && titleMatches && headingMatches && descriptionMatches &&
+      introMatches && !missingLinks.length && assessmentCta && serviceMatches && faqPreserved && breadcrumbPreserved && noProduct, {
+        status: res.status, titleMatches, headingMatches, descriptionMatches, introMatches, missingLinks, assessmentCta,
+        serviceMatches, faqPreserved, breadcrumbPreserved, noProduct
+      });
+  }
   // Verify the published Product offer and its matching visible disclosure.
   {
     const { res, body } = await request("/attention-minder");
