@@ -11,10 +11,11 @@ const log = () => {};
 test("canonical input and default dry-run", () => {
   assert.deepEqual(parseArgs([url]), { mode: "dry-run", urls: [url] });
   assert.equal(parseArgs(["--submit", origin + "/"]).mode, "submit");
+  assert.deepEqual(parseArgs([origin]), { mode: "dry-run", urls: [origin + "/"] });
 });
 test("rejects unsafe, noncanonical, duplicate and ambiguous input", () => {
   for (const args of [
-    [], [url, url], ["--submit", "--dry-run", url], ["--unknown", url],
+    [], [url, url], [origin, origin + "/"], ["--submit", "--dry-run", url], ["--unknown", url],
     ["http://truefoxaiinc.com/"], ["https://www.truefoxaiinc.com/"],
     ["https://truefoxaiinc.com.evil.example/"], ["https://user@truefoxaiinc.com/"],
     [origin + "/admin/login"], [origin + "/api"], [origin + "/blog/a/"],
@@ -50,6 +51,12 @@ test("live verification does only GET requests", async () => {
   await run(["--verify-live", url], { keyLoader, log, fetchImpl });
   assert.equal(calls.length, 2);
   assert.ok(calls.every(call => !call.options.method));
+});
+test("homepage sitemap entry without trailing slash is accepted", async () => {
+  const fetchImpl = async target => target.endsWith(".txt")
+    ? new Response(key, { headers: { "content-type": "text/plain" } })
+    : new Response("<urlset><url><loc>" + origin + "</loc></url></urlset>");
+  await run(["--verify-live", origin], { keyLoader, log, fetchImpl });
 });
 test("submission refuses wrong key or unpublished URLs", async () => {
   for (const settings of [{ validKey: false }, { published: false }]) {

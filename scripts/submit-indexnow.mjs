@@ -16,7 +16,7 @@ export function parseArgs(args) {
     throw new Error("Choose at most one supported mode. " + usage);
   }
   const mode = modes[0]?.slice(2) || "dry-run";
-  const urls = args.filter(arg => !arg.startsWith("--"));
+  const urls = args.filter(arg => !arg.startsWith("--")).map(value => value === origin ? origin + "/" : value);
   if (!urls.length || urls.length > maxUrls) throw new Error("Provide 1 to " + maxUrls + " explicitly changed URLs.");
   const seen = new Set();
   for (const value of urls) {
@@ -67,7 +67,7 @@ export async function run(args, { fetchImpl = globalThis.fetch, keyLoader = load
   const sitemap = await get(origin + "/sitemap.xml");
   if (sitemap.status !== 200) throw new Error("Production sitemap unavailable.");
   const xml = await sitemap.text();
-  const published = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim()));
+  const published = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim()).map(value => value === origin ? origin + "/" : value));
   if (!published.size || urls.some(url => !published.has(url))) {
     throw new Error("All submitted URLs must exist in the current production sitemap.");
   }
