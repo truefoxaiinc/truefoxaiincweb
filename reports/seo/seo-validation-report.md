@@ -12,8 +12,10 @@
 | Validator synthetic HTTP integration | PASS | Local mock server, 42 indexable pages and 30 preview pages, zero errors; negative fixture correctly exited 1, identifying invalid canonical, missing ALT, invalid JSON-LD, duplicate title/description and broken link. Mock content only; not Truefox runtime. |
 | GitHub direct terminal access | FAIL (environment) | Could not resolve github.com |
 | npm registry access | FAIL (environment) | EAI_AGAIN registry.npmjs.org |
-| Full npm ci, lint, typecheck, production build, integration validators | NOT RUN | No full checkout or installed dependencies; Phase 01 passes are prior evidence only |
-| Rendered foundation validator, actual HTTP 404/headers/sitemap parity, schema eligibility | NOT RUN | Candidate server unavailable |
+| npm ci, content lint, full typecheck, production-mode build | PASS (user local) | 47 installed, 48 audited, zero reported vulnerabilities; 101 source files; Next 16.4.5 compiled 10.6s; 51/51 generated |
+| Candidate indexable rendered foundation validator | PASS (user local) | 42 pages, 84 JSON-LD blocks parsed, 42 XML/TXT entries, zero failures, admin header/meta and 404 checks passed |
+| Candidate preview rendered foundation validator | PASS (user local) | 30 full-page checks, 12 other blog link HTTP checks, empty XML/TXT sitemaps, no sitemap directive, zero failures |
+| Candidate legacy regression suite and external schema eligibility | NOT RUN on confirmed fresh candidate | Earlier legacy passes were against the earlier running server; rerun exact checks and source-only validators |
 | Mobile/desktop, keyboard/contrast/assistive technology, live forms | NOT RUN | Candidate server/browser unavailable; no live form submissions |
 | Candidate performance and field vitals | NOT RUN | No comparable candidate measurement |
 
@@ -64,3 +66,6 @@ Record exit codes/output, inspect 404s and admin headers, test browser/mobile an
 
 ## User local validation follow-up — 2026-12-16
 User reported 42 sitemap entries and 29 marketing-page passes, 13 article-schema failures, two admin header failures, robots and llms format failures (17 total). Legacy technical, phase-one, service and location validators passed; both missing routes returned 404. HEAD 2c7a71d confirmed clean; source llms has 24 Markdown links but earlier HTTP audit saw 19 list entries. Admin HEAD lacked X-Robots-Tag. This is consistent with an older running build, not yet proven. Fresh build and isolated port re-test required. Confirmed validator defect: Next.js emits User-Agent rather than User-agent; corrected case-insensitive parsing without removing required agents or indexing assertions. Six parser fixtures (provided production output, alternate casing, missing agent, blocked root, preview without sitemap, preview with sitemap) passed in isolated JavaScript checks. Added diagnostic schema types and separate admin header/meta flags. No application changes in this follow-up. Full candidate runtime and preview remain pending.
+
+## Fresh local candidate results — 2026-12-16
+Implementation commit 315e910. User initially encountered missing tsc/next executables in isolated worktree; npm ci resolved the dependency blocker. Module typeless-package warning during unit tests is nonblocking; no package-wide module-system change. User subsequently provided successful build and repeated indexable audit logs on port 3104, then preview audit on port 3105. Indexable 42/42 and preview 30/30 full-page checks passed with zero failures in both; preview also checked 12 other blog URLs for HTTP 200. Both admin routes returned noindex metadata and header, both missing routes returned 404, 24 llms resource links passed. Production-mode and preview are loopback local tests, not live release. Full candidate regression commands, comparable Lighthouse runs and manual accessibility still outstanding. Report-only follow-up does not change application source.
