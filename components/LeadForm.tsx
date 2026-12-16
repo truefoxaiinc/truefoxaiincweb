@@ -47,8 +47,8 @@ export default function LeadForm({ intent = "contact" }: { intent?: "contact" | 
       <label className="full-field"><span>Project context *</span><textarea name="message" required rows={7} placeholder="Describe the current process, problem, users, available data and desired result." /></label>
       <label className="consent"><input type="checkbox" name="consent" required /><span>I agree that Truefox AI may use this information to respond to my enquiry.</span></label>
       <div className="form-actions"><button className="button button-primary" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Submit enquiry"}<ArrowUpRight /></button><p>Or email <a href="mailto:info@truefoxaiinc.com">info@truefoxaiinc.com</a></p></div>
-      {status === "success" && <p className="form-notice success">Thank you. Your enquiry has been received by the website endpoint.</p>}
-      {status === "error" && <p className="form-notice error">The form could not submit. Please email info@truefoxaiinc.com.</p>}
+      {status === "success" && <p className="form-notice success" role="status">Thank you. Your enquiry has been received by the website endpoint.</p>}
+      {status === "error" && <p className="form-notice error" role="alert">The form could not submit. Please email info@truefoxaiinc.com.</p>}
     </form>
   );
 }

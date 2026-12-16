@@ -2,6 +2,7 @@ import { site } from "@/data/site";
 import { attentionMinderDownload, attentionMinderImagePath } from "@/data/attention-minder";
 import type { Card, PageData } from "@/data/site";
 import type { BlogPost } from "@/lib/cms";
+import { canonicalUrl, validModifiedDate } from "@/lib/seo-policy";
 
 type JsonValue = Record<string, unknown> | Record<string, unknown>[];
 
@@ -31,20 +32,28 @@ export function JsonLd({ data }: { data: JsonValue }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(data) }} />;
 }
 
+function breadcrumbList(url: string, trail: { name: string; item: string }[]) {
+  return { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: trail.map((entry, index) => ({ "@type": "ListItem", position: index + 1, ...entry })) };
+}
+
 export function BlogPostingEntityGraph({ post }: { post: BlogPost }) {
-  const url = `${site.url}/blog/${post.slug}`;
+  const url = canonicalUrl(site.url, `/blog/${post.slug}`);
   return <JsonLd data={{
     "@context": "https://schema.org",
     "@graph": [{
+      "@type": "WebPage", "@id": `${url}#webpage`, url, name: post.title, description: post.excerpt,
+      isPartOf: { "@id": `${site.url}/#website` }, breadcrumb: { "@id": `${url}#breadcrumb` },
+      mainEntity: { "@id": `${url}#article` }, inLanguage: "en-CA"
+    }, breadcrumbList(url, [{ name: "Home", item: site.url }, { name: "Blog", item: canonicalUrl(site.url, "/blog") }, { name: post.title, item: url }]), {
       "@type": "BlogPosting",
       "@id": `${url}#article`,
       headline: post.title,
       ...(post.imageUrl ? { image: { "@type": "ImageObject", url: `${site.url}${post.imageUrl}`, caption: post.imageAlt || post.title, width: 1200, height: 630 } } : {}),
       description: post.excerpt,
       url,
-      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      mainEntityOfPage: { "@id": `${url}#webpage` },
       datePublished: post.publishedAt,
-      dateModified: post.updatedAt,
+      dateModified: validModifiedDate(post.updatedAt, post.publishedAt),
       author: { "@type": "Organization", name: post.author },
       publisher: { "@id": `${site.url}/#organization` },
       articleSection: post.category,
@@ -193,7 +202,7 @@ export function PageEntityGraph({
   cards?: Card[];
   sections?: PageData["sections"];
 }) {
-  const url = `${site.url}/${slug}`;
+  const url = canonicalUrl(site.url, `/${slug}`);
   const pageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
   const isServicePage = slug === "services" || servicePageSlugs.has(slug);
@@ -218,14 +227,7 @@ export function PageEntityGraph({
       dateModified: site.lastUpdated,
       inLanguage: "en-CA"
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: eyebrow, item: url }
-      ]
-    }
+    breadcrumbList(url, [{ name: "Home", item: site.url }, { name: eyebrow, item: url }])
   ];
   if (visibleFaqs?.length) {
     graph.push({

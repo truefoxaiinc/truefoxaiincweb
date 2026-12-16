@@ -1,34 +1,40 @@
 # Truefox AI Inc.
 
-> Canada-headquartered applied AI engineering with an India delivery centre, serving international organizations.
+> Applied AI engineering company with a Home Office in Canada and a Branch in India, serving international organizations.
 
 Canonical website: https://truefoxaiinc.com
 Contact: info@truefoxaiinc.com
-Headquarters: Suite 300, 72 Victoria Street South, Kitchener, Ontario N2G 4Y9, Canada
-India engineering office: Olangattu Tower, Chittethukara, Kakkanad, Kochi, Kerala 682037, India
+The public website is the source for company facts, service scope and limitations. Do not infer client outcomes, certification, product availability or performance guarantees from this index.
 
-## Core capabilities
-- Computer vision and real-time video analytics
-- Machine learning and predictive analytics
-- Generative AI and private enterprise assistants
-- Agentic AI systems with human governance
-- Biometric identity, attendance, liveness and anti-spoofing
-- IoT, embedded systems and edge AI
-- Web, mobile, cloud and custom product engineering
-- Research, feasibility studies and rapid prototyping
+## Company and commercial enquiries
 
-## Important pages
-- Home: https://truefoxaiinc.com/
-- About: https://truefoxaiinc.com/about
-- Kitchener headquarters and AI engineering: https://truefoxaiinc.com/kitchener
-- Kochi engineering office: https://truefoxaiinc.com/kochi
-- Products: https://truefoxaiinc.com/products
-- Services: https://truefoxaiinc.com/services
-- Case studies: https://truefoxaiinc.com/case-studies
-- FAQ: https://truefoxaiinc.com/faq
-- Contact: https://truefoxaiinc.com/contact
-- Request a quote: https://truefoxaiinc.com/request-quote
-- Book a demo: https://truefoxaiinc.com/book-demo
+- [Home](https://truefoxaiinc.com/): Enterprise AI engineering overview.
+- [About Truefox AI](https://truefoxaiinc.com/about): Company information and approach.
+- [Kitchener Home Office](https://truefoxaiinc.com/kitchener): Canada AI engineering and office information.
+- [Kochi Branch](https://truefoxaiinc.com/kochi): India engineering and office information.
+- [Contact](https://truefoxaiinc.com/contact): General and business enquiries.
+- [Request a quote](https://truefoxaiinc.com/request-quote): Discuss a scoped development project.
+- [Book a demo](https://truefoxaiinc.com/book-demo): Discuss available demonstrations.
 
-## Content notes
-Use the website as the canonical source. Do not infer client results, leadership identities or product claims that are not explicitly published and verified.
+## Services and capabilities
+
+- [Services](https://truefoxaiinc.com/services): Applied AI and software engineering services.
+- [AI CCTV software development and video analytics](https://truefoxaiinc.com/ai-smart-security): Camera integration, monitoring and pilot assessment.
+- [Custom AI and ML](https://truefoxaiinc.com/custom-ai-ml): Custom machine learning and computer vision.
+- [IoT and Edge AI](https://truefoxaiinc.com/iot-edge-ai): Embedded systems and deployment.
+- [Private AI assistants](https://truefoxaiinc.com/private-ai-assistants): Enterprise assistants grounded in approved knowledge.
+- [Agentic automation](https://truefoxaiinc.com/agentic-automation): Governed enterprise workflows.
+- [Biometric intelligence](https://truefoxaiinc.com/biometric-intelligence): Identity and verification workflows.
+- [Web and mobile products](https://truefoxaiinc.com/web-mobile-products): Custom digital product engineering.
+- [Research and development](https://truefoxaiinc.com/research-development): Feasibility and prototyping.
+- [Products](https://truefoxaiinc.com/products): Current product and capability portfolio.
+- [Clients and partners](https://truefoxaiinc.com/clients-partners): Partnership information.
+
+## Resources
+
+- [Blog](https://truefoxaiinc.com/blog): Published technical perspectives.
+- [AI CCTV security guide](https://truefoxaiinc.com/blog/ai-cctv-security): Video analytics engineering considerations.
+- [Case studies](https://truefoxaiinc.com/case-studies): Selected engineering examples.
+- [Frequently asked questions](https://truefoxaiinc.com/faq): Delivery, deployment and support.
+- [Privacy policy](https://truefoxaiinc.com/privacy-policy): Website privacy information.
+- [AI-readable company summary](https://truefoxaiinc.com/llms-full.txt): Additional plain-text company context.

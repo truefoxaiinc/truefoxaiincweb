@@ -1,16 +1,10 @@
-import { pageSlugs, site } from "@/data/site";
-import { getCmsData, publishedBlogPosts } from "@/lib/content";
+import { getPublicSitemap } from "@/lib/seo-sitemap";
 
 export const revalidate = 60;
 
 export async function GET() {
-  const posts = publishedBlogPosts(await getCmsData());
-  const urls = [
-    site.url,
-    ...pageSlugs.map((slug) => `${site.url}/${slug}`),
-    ...posts.map((post) => `${site.url}/blog/${post.slug}`)
-  ];
-  return new Response([...new Set(urls)].join("\n") + "\n", {
+  const entries = await getPublicSitemap();
+  return new Response(entries.length ? entries.map(entry => entry.url).join("\n") + "\n" : "", {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" }
   });
 }
