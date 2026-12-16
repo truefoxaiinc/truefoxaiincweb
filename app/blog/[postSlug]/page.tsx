@@ -12,6 +12,7 @@ function renderInternalLinks(text: string) {
   });
 }
 import { site } from "@/data/site";
+import { createPageMetadata } from "@/lib/seo";
 import { getCmsData, getPublishedBlogPost, publishedBlogPosts } from "@/lib/content";
 
 type Props = { params: Promise<{ postSlug: string }> };
@@ -24,15 +25,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedBlogPost((await params).postSlug);
-  if (!post) return {};
-  const canonical = `${site.url}/blog/${post.slug}`;
-  const title = `${post.title} | ${site.name}`;
-  return {
-    title: { absolute: title }, description: post.excerpt,
-    alternates: { canonical, languages: { "en-CA": canonical, "x-default": canonical } },
-    openGraph: { title, description: post.excerpt, url: canonical, type: "article", locale: "en_CA", siteName: site.name, publishedTime: post.publishedAt, modifiedTime: post.updatedAt, images: [{ url: post.imageUrl || "/opengraph-image", width: 1200, height: 630, alt: post.imageAlt || post.title }] },
-    twitter: { card: "summary_large_image", title, description: post.excerpt, images: [post.imageUrl || "/twitter-image"] }
-  };
+  if (!post) notFound();
+  return createPageMetadata({
+    path: `/blog/${post.slug}`, title: `${post.title} | ${site.name}`, description: post.excerpt,
+    image: post.imageUrl, imageAlt: post.imageAlt || post.title,
+    article: { publishedAt: post.publishedAt, updatedAt: post.updatedAt }
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {

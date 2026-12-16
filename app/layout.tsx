@@ -5,40 +5,20 @@ import { GlobalEntityGraph } from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
-const homeTitle = "Enterprise AI Engineering Company | Truefox AI Inc.";
-const homeDescription = "Truefox AI is an enterprise AI engineering company with a Home Office in Canada and a Branch in India, building computer vision, private AI, agents, biometrics, edge systems and product engineering.";
+import { homeTitle, homeDescription, publicRobots } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: homeTitle,
-    template: "%s | Truefox AI"
-  },
+  title: { default: homeTitle, template: "%s | Truefox AI" },
   description: homeDescription,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
   category: "Artificial intelligence",
-  alternates: { canonical: "/", languages: { "en-CA": "/", "x-default": "/" } },
-  openGraph: {
-    title: homeTitle,
-    description: homeDescription,
-    type: "website",
-    locale: "en_CA",
-    url: site.url,
-    siteName: site.name,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Truefox AI — applied AI engineering" }]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: homeTitle,
-    description: homeDescription,
-    images: ["/twitter-image"]
-  },
   icons: { icon: "/images/truefox-logo.webp", apple: "/images/truefox-logo.webp" },
   manifest: "/manifest.webmanifest",
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
+  robots: publicRobots()
 };
 
 export const viewport: Viewport = {

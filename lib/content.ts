@@ -1,6 +1,7 @@
 import { apiUrl } from "@/lib/api";
 import type { BlogPost, CmsData } from "@/lib/cms";
 import localCms from "@/data/cms.json";
+import { isCanonicalSlug } from "@/lib/seo-policy";
 
 export async function getCmsData(): Promise<CmsData | undefined> {
   try {
@@ -18,7 +19,8 @@ export function publishedBlogPosts(data: Pick<CmsData, "posts"> | undefined): Bl
   const slugs = new Set<string>();
   const titles = new Set<string>();
   return (data?.posts ?? []).filter((post) => {
-    const slug = post.slug.trim().toLowerCase();
+    if (!post || !isCanonicalSlug(post.slug) || typeof post.title !== "string" || typeof post.excerpt !== "string" || typeof post.content !== "string" || typeof post.author !== "string") return false;
+    const slug = post.slug;
     const title = post.title.trim().toLowerCase();
     const valid = post.status === "published" && slug && title && post.excerpt.trim() && post.content.trim() && post.author.trim() && !Number.isNaN(Date.parse(post.publishedAt));
     if (!valid || slugs.has(slug) || titles.has(title)) return false;
