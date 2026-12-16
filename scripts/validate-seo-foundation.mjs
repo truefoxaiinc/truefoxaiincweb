@@ -92,7 +92,7 @@ async function auditPage(path) {
   const indexOK = preview ? metaNoindex(meta) && headerNoindex(res) : !noindex(res, meta);
   report("page " + path, res.status === 200 && titleUnique && descriptionUnique && canonicalOK && h1.length === 1 && Boolean(h1[0]) &&
     missingAlt === 0 && blocks > 0 && invalidJson === 0 && articleSchema && social && indexOK,
-    { status: res.status, titleUnique, descriptionUnique, canonicalOK, h1Count: h1.length, missingAlt, blocks, invalidJson, articleSchema, social, indexOK });
+    { status: res.status, titleUnique, descriptionUnique, canonicalOK, h1Count: h1.length, missingAlt, blocks, invalidJson, articleSchema, schemaTypes, social, indexOK });
   for (const { href } of tags(markup, "a")) {
     if (!href || href.startsWith("#")) continue;
     try {
@@ -115,9 +115,14 @@ try {
   const same = JSON.stringify([...xmlUrls.map(normalize)].sort()) === JSON.stringify([...textUrls.map(normalize)].sort());
   const required = [...new Set([...marketing, ...sample])];
   const missing = preview ? [] : required.filter(path => !xmlPaths.includes(path));
-  const robotsPublic = !/^Disallow:\s*\/\s*$/im.test(robots.body) && /^Disallow:\s*\/api\/\s*$/im.test(robots.body) &&
-    ["Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"].every(bot => robots.body.includes("User-agent: " + bot));
-  report("robots", robots.res.status === 200 && robotsPublic && (preview ? !/^Sitemap:/im.test(robots.body) : robots.body.includes("Sitemap: " + canonical + "/sitemap.xml")));
+  // Next.js emits "User-Agent"; robots directive names are case-insensitive.
+  const userAgents = [...robots.body.matchAll(/^User-agent:[ \t]*([^\r\n#]+)[ \t]*$/gim)].map(match => match[1].trim().toLowerCase());
+  const missingAgents = ["*", "Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"].filter(bot => !userAgents.includes(bot.toLowerCase()));
+  const robotsPublic = !/^Disallow:\s*\/\s*$/im.test(robots.body) && /^Disallow:\s*\/api\/\s*$/im.test(robots.body) && missingAgents.length === 0;
+  const sitemapDirectives = [...robots.body.matchAll(/^Sitemap:[ \t]*([^\r\n]+)$/gim)].map(match => match[1].trim());
+  const sitemapOK = preview ? sitemapDirectives.length === 0 : sitemapDirectives.includes(canonical + "/sitemap.xml");
+  report("robots", robots.res.status === 200 && robotsPublic && sitemapOK,
+    { status: robots.res.status, missingAgents, robotsPublic, sitemapOK });
   report("sitemap parity and membership", sitemap.res.status === 200 && text.res.status === 200 && /<urlset\b/.test(sitemap.body) &&
     xmlUnique && same && !missing.length && xmlPaths.every(path => path && !/^\/admin(?:\/|$)/.test(path)) && (preview ? xmlUrls.length === 0 : xmlUrls.length > 0),
     { entries: xmlUrls.length, textEntries: textUrls.length, missing, same, xmlUnique });
@@ -130,7 +135,7 @@ try {
     const { res, body } = await request(path);
     report("private " + path, [200, 301, 302, 307, 308, 401, 403].includes(res.status) &&
       ([401, 403].includes(res.status) || (headerNoindex(res) && (res.status !== 200 || metaNoindex(tags(body, "meta"))))),
-      { status: res.status, noindex: noindex(res, tags(body, "meta")) });
+      { status: res.status, noindex: noindex(res, tags(body, "meta")), headerNoindex: headerNoindex(res), metaNoindex: metaNoindex(tags(body, "meta")) });
   }
   for (const path of ["/truefox-seo-audit-missing-route", "/blog/truefox-seo-audit-missing-article"]) {
     const { res, body } = await request(path);
