@@ -1,11 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Manrope } from "next/font/google";
 import { ArrowUpRight } from "@/components/Icons";
 import EditorialBlogCard from "@/components/EditorialBlogCard";
 import type { BlogPost } from "@/lib/cms";
 import { blogSummary } from "@/lib/blog-discovery";
 import { solutions, site } from "@/data/site";
 import { attentionMinderImagePath } from "@/data/attention-minder";
+import HomeTechnicalArt, { HeroArtwork, type HomeArtKind } from "@/components/HomeTechnicalArt";
+
+// One self-hosted variable font for the homepage; no browser-time Google font request.
+const homeFont = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-home-manrope", preload: true });
 
 const industries = [
   ["01", "SECURITY & CRITICAL OPERATIONS", "Situational awareness, identity intelligence and governed response for environments where every decision matters."],
@@ -37,12 +42,17 @@ const systems = [
 ] as const;
 
 const systemLinks = ["/ai-smart-security", "/private-ai-assistants", "/agentic-automation", "/iot-edge-ai"] as const;
-const capabilityGroups = [
-  { label: "Observe & verify", items: [0, 1], detail: "Vision, identity and operational awareness" },
-  { label: "Understand & act", items: [2, 3], detail: "Grounded knowledge and governed workflows" },
-  { label: "Connect & engineer", items: [4, 5], detail: "Intelligence across devices, data and infrastructure" },
-  { label: "Build & validate", items: [6, 7], detail: "Digital products and evidence-led research" }
-] as const;
+const capabilityOrder = [
+  { index: 0, art: "vision", feature: true, label: "Perceive" },
+  { index: 2, art: "knowledge", feature: true, label: "Understand" },
+  { index: 3, art: "agents", label: "Orchestrate" },
+  { index: 4, art: "edge", label: "Connect" },
+  { index: 1, art: "identity", label: "Verify" },
+  { index: 5, art: "models", label: "Model" },
+  { index: 6, art: "product", label: "Build" },
+  { index: 7, art: "research", label: "Validate" }
+] as const satisfies readonly { index: number; art: HomeArtKind; feature?: boolean; label: string }[];
+const systemArt = ["vision", "knowledge", "agents", "edge"] as const;
 
 function SectionHeading({ id, label, title, text }: { id: string; label: string; title: string; text: string }) {
   return <div className="home-redesign-heading"><div><span className="eyebrow">{label}</span><h2 id={id}>{title}</h2></div><p>{text}</p></div>;
@@ -57,34 +67,34 @@ function ProjectActions({ secondary = "/services", secondaryLabel = "Explore ser
 
 export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
   return (
-    <main id="main-content" className="home-redesign">
-      <section className="home-redesign-hero" aria-labelledby="home-hero-title">
-        <div className="shell home-redesign-shell">
-          <div className="home-redesign-hero-grid">
+    <main id="main-content" className={`home-redesign home-premium ${homeFont.variable}`}>
+      <section className="home-redesign-hero premium-hero" aria-labelledby="home-hero-title">
+        <div className="premium-hero-backdrop"><Image src="/media/video-poster-4k.webp" alt="" fill sizes="100vw" priority /></div>
+        <div className="shell home-redesign-shell premium-hero-inner">
+          <div className="premium-hero-top"><span>Applied intelligence / 01</span><span>Canada · India · International</span></div>
+          <div className="home-redesign-hero-grid premium-hero-grid">
             <div className="home-redesign-hero-copy">
               <span className="eyebrow">Global AI product engineering</span>
-              <h1 id="home-hero-title">Intelligence engineered <em>for reality.</em></h1>
+              <h1 id="home-hero-title">Intelligence<br />engineered <em>for reality.</em></h1>
               <p className="home-redesign-lede">Truefox AI designs and builds custom AI, computer vision, private AI, agentic automation, connected devices and digital products around the way real organisations work.</p>
               <ProjectActions />
               <div className="home-redesign-hero-foot"><span>Home Office · <Link href="/kitchener">Kitchener, Canada</Link></span><span>Branch · <Link href="/kochi">Kochi, India</Link></span></div>
             </div>
-            <div className="home-redesign-hero-visual">
-              <div className="home-redesign-visual-head"><span>TRUEFOX AI / ENGINEERING</span><span>01 — 03</span></div>
-              <div className="home-redesign-poster">
-                <Image src="/media/video-poster-4k.webp" alt="Abstract Truefox AI network illustration" fill sizes="(max-width: 900px) 100vw, 48vw" priority />
-                <div className="home-redesign-poster-caption"><span>Conceptual illustration</span><strong>From signal to decision to action.</strong></div>
-              </div>
-              <div className="home-redesign-signal-grid">
-                {[["01","Perceive","Vision & sensing"],["02","Understand","AI & knowledge"],["03","Transform","Systems & workflows"]].map(([number,title,description])=><div key={number}><span>{number}</span><b>{title}</b><small>{description}</small></div>)}
-              </div>
-              <details className="home-redesign-film">
-                <summary>Watch our brand film <span aria-hidden="true">＋</span></summary>
-                <video controls muted playsInline preload="none" poster="/media/video-poster-4k.webp" aria-label="Truefox AI brand film">
-                  <source src="/media/truefox-ai-1080.mp4" type="video/mp4" />
-                  Your browser does not support embedded video.
-                </video>
-              </details>
+            <div className="premium-hero-visual">
+              <span className="premium-visual-label">Conceptual illustration / intelligent systems</span>
+              <HeroArtwork />
+              <div className="premium-visual-footer"><span>PERCEIVE</span><span>UNDERSTAND</span><span>TRANSFORM</span></div>
             </div>
+          </div>
+          <div className="premium-hero-bottom">
+            <a className="premium-scroll-link" href="#home-capabilities"><span aria-hidden="true">↓</span> Discover our capabilities</a>
+            <details className="home-redesign-film premium-film">
+              <summary>Watch our brand film <span aria-hidden="true">▶</span></summary>
+              <video controls muted playsInline preload="none" poster="/media/video-poster-4k.webp" aria-label="Truefox AI brand film">
+                <source src="/media/truefox-ai-1080.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </details>
           </div>
           <div className="home-redesign-proof-strip" aria-label="Truefox engineering approach">
             <div><strong>{solutions.length}</strong><span>Connected capabilities</span></div><div><strong>{site.offices.length}</strong><span>Operating regions</span></div><div><strong>05</strong><span>Delivery stages</span></div><div><strong>01</strong><span>Integrated delivery team</span></div>
@@ -95,16 +105,18 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
       <section id="home-capabilities" className="home-redesign-section" aria-labelledby="home-capabilities-title">
         <div className="shell home-redesign-shell">
           <SectionHeading id="home-capabilities-title" label="01 / Capabilities" title="One team. Connected intelligence." text="Engage us for one focused capability or combine them into a complete platform designed around your operation." />
-          <div className="home-redesign-capability-grid">
-            {capabilityGroups.map((group, index)=><div className="home-redesign-capability-group" key={group.label}>
-              <div className="home-redesign-group-head"><span>0{index+1} / {group.label}</span><p>{group.detail}</p></div>
-              {group.items.map(itemIndex=>{
-                const item=solutions[itemIndex];
-                return <article key={item.title}><Link href={item.href || "/services"} className="home-redesign-capability-card">
-                  <div className="home-redesign-card-index"><span>{item.eyebrow}</span><ArrowUpRight /></div><h3>{item.title}</h3><p>{item.text}</p><span className="home-redesign-inline-link">Explore capability</span>
-                </Link></article>;
-              })}
-            </div>)}
+          <div className="premium-capability-bento">
+            {capabilityOrder.map(entry=>{
+              const item=solutions[entry.index];
+              const feature="feature" in entry && entry.feature;
+              return <article key={item.title} className={"premium-capability" + (feature ? " premium-capability-feature" : "")}>
+                <Link href={item.href || "/services"} className="premium-capability-link">
+                  <div className="premium-capability-top"><span>{item.eyebrow} / {entry.label}</span><ArrowUpRight /></div>
+                  <div className="premium-capability-visual"><HomeTechnicalArt kind={entry.art} /></div>
+                  <div className="premium-capability-copy"><h3>{item.title}</h3><p>{item.text}</p><span className="home-redesign-inline-link">Explore capability <ArrowUpRight /></span></div>
+                </Link>
+              </article>;
+            })}
           </div>
           <div className="home-redesign-section-actions"><Link href="/services" className="button button-ghost">View all services <ArrowUpRight /></Link><Link href="/about" className="home-redesign-inline-link">About Truefox AI <ArrowUpRight /></Link></div>
         </div>
@@ -113,11 +125,12 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
       <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-systems-title">
         <div className="shell home-redesign-shell">
           <SectionHeading id="home-systems-title" label="02 / Applied systems" title="Built beyond the demo." text="We shape systems around users, infrastructure, data and operating conditions—balancing speed, governance and accuracy." />
-          <div className="home-redesign-systems-grid">
-            {systems.map(([label,title,text,tags],index)=><article className="home-redesign-system-card" key={label}>
-              <div className="home-redesign-system-top"><span>0{index+1}</span><span>{label}</span></div>
-              <h3>{title}</h3><p>{text}</p><ul className="home-redesign-tags" aria-label="Engineering considerations">{tags.map(tag=><li key={tag}>{tag}</li>)}</ul>
-              <Link href={systemLinks[index]} className="home-redesign-inline-link">Explore {label.toLowerCase()} <ArrowUpRight /></Link>
+          <div className="premium-systems">
+            {systems.map(([label,title,text,tags],index)=><article className="premium-system" key={label}>
+              <div className="premium-system-visual"><span className="premium-visual-label">System concept / 0{index+1}</span><HomeTechnicalArt kind={systemArt[index]} /><div className="premium-system-visual-footer">{tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+              <div className="premium-system-copy"><div className="home-redesign-system-top"><span>0{index+1}</span><span>{label}</span></div>
+                <h3>{title}</h3><p>{text}</p><Link href={systemLinks[index]} className="home-redesign-inline-link">Explore {label.toLowerCase()} <ArrowUpRight /></Link>
+              </div>
             </article>)}
           </div>
           <div className="home-redesign-section-actions"><Link href="/case-studies" className="button button-ghost">Explore selected work <ArrowUpRight /></Link><Link href="/clients-partners" className="home-redesign-inline-link">Clients & partners <ArrowUpRight /></Link></div>
@@ -144,7 +157,7 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
       <section className="home-redesign-section" aria-labelledby="home-product-title">
         <div className="shell home-redesign-shell">
           <div className="home-redesign-product">
-            <div className="home-redesign-product-visual"><Image src={attentionMinderImagePath} alt="Attention Minder app icon" width={1024} height={1024} sizes="(max-width: 760px) 180px, 240px" /><span>TRUEFOX AI · DIGITAL WELLBEING</span></div>
+            <div className="home-redesign-product-visual premium-product-visual"><div className="premium-product-orbits" aria-hidden="true"><i /><i /><i /></div><Image src={attentionMinderImagePath} alt="Attention Minder app icon" width={1024} height={1024} sizes="(max-width: 760px) 180px, 240px" /><span>TRUEFOX AI · DIGITAL WELLBEING</span></div>
             <div className="home-redesign-product-copy"><span className="eyebrow">05 / Product spotlight</span><h2 id="home-product-title">Attention Minder.</h2><p>Understand attention patterns, build healthier focus habits and follow progress through guided assessments, personalised training and practical activities.</p>
               <div className="home-redesign-actions"><Link href="/attention-minder" className="button button-primary">Explore Attention Minder <ArrowUpRight /></Link><Link href="/products" className="button button-ghost">All products <ArrowUpRight /></Link></div>
               <p className="home-redesign-note">For personal awareness and everyday wellbeing; not a medical diagnosis or a replacement for professional medical advice.</p>

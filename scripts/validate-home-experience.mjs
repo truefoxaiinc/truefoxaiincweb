@@ -28,7 +28,10 @@ try{
  const controls=video.length===1&&/\bcontrols(?:\s|=|>)/i.test(video[0][0])&&/\bpreload="none"/i.test(video[0][0])&&!/\bautoplay\b/i.test(video[0][0]);
  const poster=await get("/media/video-poster-4k.webp");
  const product=await get("/images/products/attention-minder-app-icon.png");
- const results={status:res.status,oneH1:tags(clean,"h1").length===1&&tags(main,"h1").length===1,main:Boolean(main),sections:sections.every(id=>headings.includes(id)),missingLinks,
+ const premiumLayout=/<main\b[^>]*class="[^"]*\bhome-premium\b/.test(clean)&&main.includes("premium-hero-art")&&main.includes("premium-capability-bento")&&main.includes("premium-systems");
+ const premiumCards=tags(main,"article").filter(a=>a.class?.split(/\s+/).includes("premium-capability"));
+ const systemCards=tags(main,"article").filter(a=>a.class?.split(/\s+/).includes("premium-system"));
+ const results={status:res.status,premiumLayout,premiumCards:premiumCards.length===8,premiumSystems:systemCards.length===4,oneH1:tags(clean,"h1").length===1&&tags(main,"h1").length===1,main:Boolean(main),sections:sections.every(id=>headings.includes(id)),missingLinks,
   capabilityCoverage:capabilities.every(p=>links.includes(p)),publishedInsights:JSON.stringify(cards)===JSON.stringify(expectedInsights)&&cards.every(s=>published.has(s)),
   faqCount:tags(main,"details").length===5,videoUserControlled:controls,missingAlt,poster:poster.status===200&&/^image\/webp\b/i.test(poster.headers.get("content-type")||""),
   productIcon:product.status===200&&/^image\/png\b/i.test(product.headers.get("content-type")||""),canonical:canonicalLinks.length===1&&[canonical,canonical+"/"].includes(canonicalLinks[0].href),
