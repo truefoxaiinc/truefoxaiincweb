@@ -19,11 +19,13 @@
 @media(max-width:440px){.fields{grid-template-columns:1fr}}
 
 
-:global(html[data-public-theme="light"] .public-premium) .leadToggle{color:var(--brand-ink);background:var(--panel-2);border-color:var(--line)}
-:global(html[data-public-theme="light"] .public-premium) .leadForm{background:var(--panel);color:var(--text);border-color:var(--line)}
-:global(html[data-public-theme="light"] .public-premium) .leadForm>span,
-:global(html[data-public-theme="light"] .public-premium) .leadForm label{color:var(--muted)}
-:global(html[data-public-theme="light"] .public-premium) .leadForm input:not([type=checkbox]),
-:global(html[data-public-theme="light"] .public-premium) .leadForm textarea{background:var(--bg);color:var(--text);border-color:var(--line)}
-:global(html[data-public-theme="light"] .public-premium) .error{color:#9c2323}
-:global(html[data-public-theme="light"] .public-premium) .mailLink{color:var(--brand-ink)}
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadToggle{color:var(--brand-ink);background:var(--panel-2);border-color:var(--line)}
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadForm{background:var(--panel);color:var(--text);border-color:var(--line)}
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadForm>span,
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadForm label{color:var(--muted)}
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadForm input:not([type=checkbox]),
+:global(html[data-public-theme="light"]) :global(.public-premium) .leadForm textarea{background:var(--bg);color:var(--text);border-color:var(--line)}
+:global(html[data-public-theme="light"]) :global(.public-premium) .error{color:#9c2323}
+:global(html[data-public-theme="light"]) :global(.public-premium) .mailLink{color:var(--brand-ink)}
+
+:global(html[data-public-theme="light"]) :global(.public-premium) .sendLead{background:var(--brand-orange);color:#111820}

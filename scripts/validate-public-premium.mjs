@@ -21,9 +21,11 @@ for(const path of paths){
   const forms=!formPaths.has(path)||/<form\b[^>]*class="[^"]*lead-form/.test(main?.[1]||"");
   const noAutoplay=!(main?.[1]||"").match(/<video\b[^>]*\bautoplay\b/i);
   const genericHero=expected!=="premium-standard-page"||main?.[1]?.includes("premium-inner-hero");
-  const pass=res.status===200&&Boolean(main)&&marker&&wrapper&&oneH1&&forms&&noAutoplay&&genericHero;
+  const themeControl=/<button\b[^>]*class="[^"]*\btheme-toggle\b/.test(clean);
+  const themeInitializer=/<script\b[^>]*id="public-theme-init"/.test(html);
+  const pass=res.status===200&&Boolean(main)&&marker&&wrapper&&oneH1&&forms&&noAutoplay&&genericHero&&themeControl&&themeInitializer;
   if(!pass)failures++;
-  console.log(JSON.stringify({path,status:res.status,expected,marker,wrapper,oneH1,forms,noAutoplay,genericHero:Boolean(genericHero),result:pass?"PASS":"FAIL"}));
+  console.log(JSON.stringify({path,status:res.status,expected,marker,wrapper,oneH1,forms,noAutoplay,genericHero:Boolean(genericHero),themeControl,themeInitializer,result:pass?"PASS":"FAIL"}));
  }catch(error){failures++;console.error(JSON.stringify({path,error:String(error),result:"FAIL"}));}
 }
 console.log(JSON.stringify({publicPages:paths.length,marketing:marketing.length+1,articles:articles.length,failures}));

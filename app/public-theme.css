@@ -106,3 +106,16 @@ html[data-public-theme="light"] .public-premium .chat-message.user>div{backgroun
 html[data-public-theme="light"] .public-premium :is(.chatbot-status span,.chat-suggestions button,.chatbot>small){color:var(--muted)}
 html[data-public-theme="light"] .public-premium .chat-form input{color:var(--text)}
 html[data-public-theme="light"] .public-premium .chatbot-head{background:var(--panel-2)}
+
+
+/* Use the darker brand ink for text on white; keep the true orange on filled actions. */
+html[data-public-theme="light"] .public-premium{--orange:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium ::selection{background:var(--brand-orange);color:#111820}
+html[data-public-theme="light"] .public-premium :is(.policy-status span,.chat-launcher,.chat-form button,.reference-footer .social-row a:hover){background:var(--brand-orange);color:#111820;border-color:var(--brand-orange)}
+html[data-public-theme="light"] .public-premium :is(.blog-post-dek,.case-study-detail b,.managed-article-copy p){color:var(--public-copy)}
+html[data-public-theme="light"] .public-premium .premium-route-console>div b{color:rgba(24,32,42,.32)}
+html[data-public-theme="light"] .public-premium .cinematic-detail>span{color:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium .blog-post-copy p{color:var(--public-copy)}
+html[data-public-theme="light"] .public-premium .policy-toc a:hover{color:var(--brand-ink)}
+.public-premium .header-actions .menu-button{min-width:44px;min-height:44px}
+@media(max-width:380px){.public-premium .cinematic-header .brand{width:145px}.public-premium .header-actions{gap:5px}}
