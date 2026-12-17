@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { PageData } from "@/data/site";
+import type { BlogPost } from "@/lib/cms";
+import RelatedBlogs from "@/components/RelatedBlogs";
 import { PageEntityGraph } from "@/components/seo/JsonLd";
 import CapabilityRelatedLinks from "@/components/CapabilityRelatedLinks";
 
@@ -7,7 +9,7 @@ function sectionId(title: string, index: number) {
   return `${String(index + 1).padStart(2, "0")}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
 }
 
-export default function AiSmartSecurityPage({ page }: { page: PageData }) {
+export default function AiSmartSecurityPage({ page, relatedPosts = [] }: { page: PageData; relatedPosts?: BlogPost[] }) {
   const sections = (page.sections ?? []).map((section, index) => ({ ...section, id: sectionId(section.title, index) }));
   const capabilitiesSection = sections.find(section => section.eyebrow === "CORE CAPABILITIES")?.id;
   const workflowSection = sections.find(section => section.eyebrow === "HOW IT WORKS")?.id;
@@ -83,15 +85,7 @@ export default function AiSmartSecurityPage({ page }: { page: PageData }) {
           })}
         </article>
       </div>
-      <section className="shell" aria-labelledby="video-analytics-resources-title">
-        <h2 id="video-analytics-resources-title">Video analytics implementation guides</h2>
-        <p>Explore practical considerations for an AI CCTV pilot, computer-vision evaluation and responsible integration into an operating workflow.</p>
-        <nav className="location-related-links" aria-label="AI video analytics articles">
-          <Link className="button button-ghost" href="/blog/ai-cctv-security">AI CCTV security: planning and evaluation</Link>
-          <Link className="button button-ghost" href="/blog/computer-vision-feasibility-quality-inspection">Computer vision feasibility and evaluation</Link>
-          <Link className="button button-ghost" href="/blog/industrial-iot-edge-monitoring">Edge AI monitoring considerations</Link>
-        </nav>
-      </section>
+      <RelatedBlogs pageSlug={page.slug} posts={relatedPosts} />
       <div className="shell"><CapabilityRelatedLinks slug={page.slug} /></div>
     </main>
   );

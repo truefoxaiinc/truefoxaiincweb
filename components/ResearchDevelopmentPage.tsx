@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { PageData } from "@/data/site";
+import type { BlogPost } from "@/lib/cms";
+import RelatedBlogs from "@/components/RelatedBlogs";
 import { PageEntityGraph } from "@/components/seo/JsonLd";
 import CapabilityRelatedLinks from "@/components/CapabilityRelatedLinks";
 
@@ -7,7 +9,7 @@ function sectionId(title: string, index: number) {
   return `${String(index + 1).padStart(2, "0")}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
 }
 
-export default function ResearchDevelopmentPage({ page }: { page: PageData }) {
+export default function ResearchDevelopmentPage({ page, relatedPosts = [] }: { page: PageData; relatedPosts?: BlogPost[] }) {
   const sections = (page.sections ?? []).map((section, index) => ({ ...section, id: sectionId(section.title, index) }));
   const questionSection = sections[1]?.id ?? sections[0]?.id;
   const deliverablesSection = sections.find(section => section.eyebrow === "DELIVERABLES")?.id;
@@ -81,6 +83,7 @@ export default function ResearchDevelopmentPage({ page }: { page: PageData }) {
           })}
         </article>
       </div>
+      <RelatedBlogs pageSlug={page.slug} posts={relatedPosts} />
       <div className="shell"><CapabilityRelatedLinks slug={page.slug} /></div>
     </main>
   );

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import PageRenderer from "@/components/PageRenderer";
 import { pageSlugs, pages } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
-import { getCmsData } from "@/lib/content";
+import { getCmsData, publishedBlogPosts } from "@/lib/content";
+import { hasRelatedBlogs, selectRelatedBlogs } from "@/lib/related-blogs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,8 +26,9 @@ export default async function DynamicPage({ params }: Props) {
   const page = pages[slug];
   if (!page) notFound();
   let managed;
-  if (slug === "careers" || slug === "blog") {
+  if (slug === "careers" || slug === "blog" || hasRelatedBlogs(slug)) {
     managed = await getCmsData();
   }
-  return <PageRenderer page={page} managed={managed ? { jobs: managed.jobs, posts: managed.posts } : undefined} />;
+  const relatedPosts = hasRelatedBlogs(slug) ? selectRelatedBlogs(slug, publishedBlogPosts(managed)) : [];
+  return <PageRenderer page={page} managed={managed ? { jobs: managed.jobs, posts: managed.posts } : undefined} relatedPosts={relatedPosts} />;
 }
