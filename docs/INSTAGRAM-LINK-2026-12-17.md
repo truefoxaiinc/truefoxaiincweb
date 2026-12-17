@@ -1,0 +1,3 @@
+# Instagram social link update — 17 December 2026
+
+Use the owner-provided Instagram URL https://www.instagram.com/truefoxaiinc/ as the default shared site.social.instagram value. The footer already uses this shared configuration on public pages. Retain the existing NEXT_PUBLIC_INSTAGRAM_URL environment override: if an older URL is configured in Vercel or a local environment, update it there before rebuilding. No unrelated social links, SEO, schema, routes or CMS changes. Account ownership and live destination have not been independently verified. Source-level replacement verified; build and rendered footer checks pending.
