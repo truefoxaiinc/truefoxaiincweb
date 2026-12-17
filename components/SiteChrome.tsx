@@ -9,13 +9,13 @@ import PerformanceObserver from "@/components/PerformanceObserver";
 import WhatsApp from "@/components/WhatsApp";
 import AnalyticsInteractions from "@/components/AnalyticsInteractions";
 
-export default function SiteChrome({ children }: { children: ReactNode }) {
+export default function SiteChrome({ children, publicFontClass }: { children: ReactNode; publicFontClass: string }) {
   const pathname = usePathname();
 
   if (pathname.startsWith("/admin")) return children;
 
   return (
-    <>
+    <div className={`public-premium ${publicFontClass}`}>
       <div className="noise-layer" aria-hidden="true" />
       <DeferredExperience />
       <Header />
@@ -24,6 +24,6 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <WhatsApp />
       <AnalyticsInteractions />
       <PerformanceObserver />
-    </>
+    </div>
   );
 }
