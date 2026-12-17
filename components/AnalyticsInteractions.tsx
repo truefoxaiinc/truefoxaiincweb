@@ -12,8 +12,8 @@ const commercialPaths: Record<string, string> = {
 function linkLocation(link: HTMLAnchorElement): string {
   if (link.closest("header")) return "navigation";
   if (link.closest("footer")) return "footer";
-  if (link.closest(".cinematic-hero, .home-redesign-hero")) return "hero";
-  if (link.closest(".page-cta, .home-redesign-cta")) return "page_cta";
+  if (link.closest(".cinematic-hero, .home-redesign-hero, .about-redesign-hero")) return "hero";
+  if (link.closest(".page-cta, .home-redesign-cta, .about-redesign-cta")) return "page_cta";
   if (link.closest(".location-related-links")) return "related_links";
   if (link.closest(".lead-form")) return "lead_form";
   return "page_content";
