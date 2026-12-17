@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) notFound();
   return createPageMetadata({
     path: `/blog/${post.slug}`, title: `${post.title} | ${site.name}`, description: post.excerpt,
-    image: post.imageUrl, imageAlt: post.imageAlt || post.title,
+    image: post.imageUrl, imageAlt: post.imageAlt || post.title, imageWidth: post.imageWidth, imageHeight: post.imageHeight,
     article: { publishedAt: post.publishedAt, updatedAt: post.updatedAt }
   });
 }
@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
       <span className="eyebrow">{post.category}</span>
       <h1>{post.title}</h1>
       <p className="blog-post-dek">{post.excerpt}</p>
-      {post.imageUrl ? <figure className="blog-post-figure"><Image src={post.imageUrl} alt={post.imageAlt || post.title} width={1200} height={630} priority className="blog-post-cover" /><figcaption>Truefox AI conceptual workflow illustration</figcaption></figure> : null}
+      {post.imageUrl ? <figure className="blog-post-figure"><Image src={post.imageUrl} alt={post.imageAlt || post.title} width={post.imageWidth ?? 1200} height={post.imageHeight ?? 630} sizes="(max-width: 768px) 100vw, 960px" priority className="blog-post-cover" /><figcaption>Truefox AI conceptual illustration; not actual product performance or client results.</figcaption></figure> : null}
       <div className="blog-post-meta"><span>{post.author}</span><time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-CA", { dateStyle: "long" })}</time><span>{post.readTime}</span></div>
       <div className="blog-post-copy">{post.content.split("\n").filter(Boolean).map((paragraph, index) => paragraph.startsWith("## ") ? <h2 key={index}>{paragraph.slice(3)}</h2> : <p key={index}>{renderInternalLinks(paragraph)}</p>)}</div>
       {post.relatedLinks?.length ? <nav className="blog-post-related" aria-label="Related services">{post.relatedLinks.map((link) => <Link className="button button-ghost" href={link.href} key={link.href}>{link.label}<ArrowUpRight /></Link>)}</nav> : null}

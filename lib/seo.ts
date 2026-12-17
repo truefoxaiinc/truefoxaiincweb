@@ -16,6 +16,8 @@ type PageMetadataInput = {
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   article?: { publishedAt: string; updatedAt: string };
 };
 
@@ -24,7 +26,7 @@ export function createPageMetadata(input: PageMetadataInput): Metadata {
   const title = input.title.includes("|") ? input.title : `${input.title} | ${site.shortName}`;
   const social = {
     title, description: input.description, url, locale: "en_CA", siteName: site.name,
-    images: [{ url: input.image || "/opengraph-image", width: 1200, height: 630, alt: input.imageAlt || input.title }]
+    images: [{ url: input.image || "/opengraph-image", width: input.imageWidth ?? 1200, height: input.imageHeight ?? 630, alt: input.imageAlt || input.title }]
   };
   return {
     title: { absolute: title },
@@ -37,6 +39,6 @@ export function createPageMetadata(input: PageMetadataInput): Metadata {
       publishedTime: input.article.publishedAt,
       modifiedTime: validModifiedDate(input.article.updatedAt, input.article.publishedAt)
     } : { ...social, type: "website" },
-    twitter: { card: "summary_large_image", title, description: input.description, images: [input.image || "/twitter-image"] }
+    twitter: { card: "summary_large_image", title, description: input.description, images: [{ url: input.image || "/twitter-image", alt: input.imageAlt || input.title }] }
   };
 }
