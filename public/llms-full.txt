@@ -14,3 +14,9 @@ Kitchener headquarters page: https://truefoxaiinc.com/kitchener. The Canadian of
 India engineering office: Olangattu Tower, Chittethukara, Kakkanad, Kochi, Kerala 682037, India. The Kochi operation supports AI research, product engineering, software development and technical delivery.
 Website: https://truefoxaiinc.com
 Kochi engineering page: https://truefoxaiinc.com/kochi
+
+## Industry solutions
+
+Jewellery and retail intelligence: https://truefoxaiinc.com/jewellery-retail-intelligence. Suitable CCTV can support configured event review, aggregate footfall, dwell time and customer flow, optional POS-linked conversion and multi-branch reporting. Human verification is required; examples are illustrative, not client results.
+
+Restaurant intelligence: https://truefoxaiinc.com/restaurant-intelligence. Potential camera analytics for restaurant security, kitchen activity, selected objects, footfall and operational planning. PPE, handwashing, smoking, phone-use, queue and occupancy use cases require technical validation. Video analytics do not replace food-safety procedures or certified fire alarms. POS integration requires reliable source data.

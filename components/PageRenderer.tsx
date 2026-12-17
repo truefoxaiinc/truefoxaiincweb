@@ -13,6 +13,8 @@ import ManagedCareers from "@/components/ManagedCareers";
 import ManagedBlog from "@/components/ManagedBlog";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import ServiceGuide from "@/components/ServiceGuide";
+import IndustrySolutions from "@/components/IndustrySolutions";
+import IndustryInsights from "@/components/IndustryInsights";
 import type { BlogPost, Job } from "@/lib/cms";
 import TeamVoices from "@/components/TeamVoices";
 import AttentionMinderLaunch from "@/components/AttentionMinderLaunch";
@@ -276,6 +278,8 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
         </section>
       )}
 
+      {page.slug === "services" && <IndustrySolutions />}
+      <IndustryInsights slug={page.slug} />
       {capabilitySlugs.has(page.slug) && <ServiceGuide slug={page.slug} />}
 
       <section id={capabilitySlugs.has(page.slug) ? "service-technical-details" : undefined} className={`section page-content${page.slug === "request-quote" ? " request-quote-content" : page.slug === "about" ? " about-content" : page.slug === "why-choose-us" ? " why-choose-us-content" : page.slug === "careers" ? " careers-content" : page.slug === "products" ? " products-content" : page.slug === "services" ? " services-content" : page.slug === "book-demo" ? " book-demo-content" : page.slug === "clients-partners" ? " partnerships-content" : page.slug === "case-studies" ? " case-studies-content" : page.slug === "faq" ? " faq-content" : page.slug === "support" ? " support-content" : page.slug === "contact" ? " contact-content" : page.slug === "privacy-policy" ? " privacy-policy-content" : page.slug === "terms-and-conditions" ? " terms-content" : page.slug === "team" ? " team-content" : ""}`}>

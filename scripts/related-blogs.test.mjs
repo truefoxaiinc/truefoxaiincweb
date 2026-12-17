@@ -7,8 +7,8 @@ const posts=JSON.parse(readFileSync(new URL("../data/cms.json",import.meta.url),
 const published=posts.filter(p=>p.status==="published");
 const capabilities=["ai-smart-security","biometric-intelligence","private-ai-assistants","agentic-automation","iot-edge-ai","custom-ai-ml","web-mobile-products","research-development"];
 
-test("services and all eight capability routes are covered; no other routes",()=>{
- assert.deepEqual(Object.keys(relatedBlogMap).sort(),["services",...capabilities].sort());
+test("services, eight core capabilities and two industry routes are covered; no other routes",()=>{
+ assert.deepEqual(Object.keys(relatedBlogMap).sort(),["services",...capabilities,"jewellery-retail-intelligence","restaurant-intelligence"].sort());
  assert.deepEqual(Object.keys(relatedBlogIntros).sort(),Object.keys(relatedBlogMap).sort());
  for(const route of ["blog","careers","contact","admin","__proto__","constructor","toString"]){
   assert.equal(hasRelatedBlogs(route),false);
