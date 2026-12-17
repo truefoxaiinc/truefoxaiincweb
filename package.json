@@ -23,6 +23,8 @@
     "validate:blog-seo": "node scripts/validate-blog-seo.mjs",
     "test:blog-editorial": "node --experimental-strip-types --test scripts/blog-editorial.test.mjs",
     "validate:blog-rendered": "node scripts/validate-blog-rendered.mjs",
+    "test:related-blogs": "node --experimental-strip-types --test scripts/related-blogs.test.mjs",
+    "validate:related-blogs": "node --experimental-strip-types scripts/validate-related-blogs.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "test:indexnow": "node --test scripts/submit-indexnow.test.mjs",
     "test:seo-policy": "node --experimental-strip-types --test scripts/seo-policy.test.mjs",

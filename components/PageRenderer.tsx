@@ -11,6 +11,7 @@ import AttentionMinderPolicyPage from "@/components/AttentionMinderPolicyPage";
 
 import ManagedCareers from "@/components/ManagedCareers";
 import ManagedBlog from "@/components/ManagedBlog";
+import RelatedBlogs from "@/components/RelatedBlogs";
 import type { BlogPost, Job } from "@/lib/cms";
 import TeamVoices from "@/components/TeamVoices";
 import AttentionMinderLaunch from "@/components/AttentionMinderLaunch";
@@ -82,10 +83,10 @@ function ContentSections({ page }: { page: PageData }) {
   );
 }
 
-export default function PageRenderer({ page, managed }: { page: PageData; managed?: { jobs: Job[]; posts: BlogPost[] } }) {
+export default function PageRenderer({ page, managed, relatedPosts = [] }: { page: PageData; managed?: { jobs: Job[]; posts: BlogPost[] }; relatedPosts?: BlogPost[] }) {
   if (page.slug === "attention-minder-privacy-policy") return <AttentionMinderPolicyPage page={page} />;
-  if (page.slug === "research-development") return <ResearchDevelopmentPage page={page} />;
-  if (page.slug === "ai-smart-security") return <AiSmartSecurityPage page={page} />;
+  if (page.slug === "research-development") return <ResearchDevelopmentPage page={page} relatedPosts={relatedPosts} />;
+  if (page.slug === "ai-smart-security") return <AiSmartSecurityPage page={page} relatedPosts={relatedPosts} />;
   const formIntent = page.slug === "request-quote" ? "quote" : page.slug === "book-demo" ? "demo" : "contact";
   return (
     <main id="main-content">
@@ -274,6 +275,7 @@ export default function PageRenderer({ page, managed }: { page: PageData; manage
 
       {page.slug === "team" && <TeamVoices />}
       {page.slug === "blog" && <AttentionMinderLaunch />}
+      <RelatedBlogs pageSlug={page.slug} posts={relatedPosts} />
 
       {page.cta && page.kind !== "contact" && page.kind !== "form" && (
         <section className={`page-cta cinematic-page-cta${page.slug === "why-choose-us" ? " why-choose-us-cta" : page.slug === "products" ? " products-cta" : page.slug === "services" ? " services-cta" : page.slug === "clients-partners" ? " partnerships-cta" : page.slug === "case-studies" ? " case-studies-cta" : page.slug === "support" ? " support-cta" : page.slug === "team" ? " team-cta" : ""}`}><div className="shell"><Reveal><span className="eyebrow">{page.slug === "about" ? "READY WHEN YOU ARE" : page.slug === "why-choose-us" ? "READY TO MOVE FORWARD?" : page.slug === "products" ? "EXPLORE THE PRODUCTS" : page.slug === "services" ? "READY TO DEFINE THE WORK?" : page.slug === "clients-partners" ? "OPEN TO COLLABORATION" : page.slug === "case-studies" ? "FACING A SIMILAR CHALLENGE?" : page.slug === "support" ? "NEXT STEP" : page.slug === "team" ? "NEXT OPPORTUNITY" : "NEXT SIGNAL"}</span><h2>{page.slug === "about" ? <>BRING US THE QUESTION.<br />LEAVE WITH A WAY FORWARD.</> : page.slug === "why-choose-us" ? <>FROM OPEN QUESTION<br />TO CLEAR NEXT STEP.</> : page.slug === "products" ? <>SEE HOW IT COULD WORK<br />IN YOUR OPERATION.</> : page.slug === "services" ? <>FROM COMPLEX REQUIREMENT<br />TO CLEAR SCOPE.</> : page.slug === "clients-partners" ? <>LET’S BUILD SOMETHING<br />STRONGER TOGETHER.</> : page.slug === "case-studies" ? <>LET’S UNDERSTAND WHAT<br />YOUR OPERATION NEEDS.</> : page.slug === "support" ? "TELL US WHAT’S HAPPENING." : page.slug === "team" ? "BUILD WORK THAT MAKES IT INTO THE REAL WORLD." : "Turn the question into a practical plan."}</h2><p>{page.slug === "about" ? "Tell us what needs to work better, the environment it must work within and the outcome you’re aiming for. We’ll help identify the most practical next step." : page.slug === "why-choose-us" ? "Tell us what needs to improve, where it must work and what a successful outcome looks like. We’ll help turn that context into a practical way forward." : page.slug === "products" ? "Tell us about your workflow, environment and requirements. We’ll tailor the demonstration around the products and capabilities most relevant to you." : page.slug === "services" ? "Share the workflow, operating environment and outcome you need. We’ll assess the context, identify the right approach and define a practical path forward." : page.slug === "clients-partners" ? "Tell us about your capabilities, the opportunity you see and the kind of partnership you have in mind. We’ll explore where our expertise aligns and what we could create together." : page.slug === "case-studies" ? "Share the workflow, constraints and outcome you’re working toward. We’ll help identify the right approach and a practical way forward." : page.slug === "support" ? "Share the affected product or project, operating environment and impact. We’ll route your request to the right team and help determine the next step." : page.slug === "team" ? "Bring your curiosity, technical depth and sense of ownership. Join a team building intelligent systems designed to perform beyond the prototype." : "Share the workflow, environment and desired result. We will help define the next step."}</p><Link className="button button-primary" href={page.cta.href}>{page.slug === "why-choose-us" ? "DISCUSS YOUR PROJECT" : page.slug === "products" ? "BOOK A PRODUCT DEMO" : page.slug === "services" ? "REQUEST A SCOPING CONVERSATION" : page.slug === "clients-partners" ? "DISCUSS A PARTNERSHIP" : page.slug === "case-studies" ? "DISCUSS YOUR CHALLENGE" : page.slug === "support" ? "CONTACT SUPPORT" : page.cta.label}<ArrowUpRight /></Link></Reveal></div></section>
