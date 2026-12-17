@@ -8,7 +8,9 @@ const paths = [
   "/iot-edge-ai",
   "/custom-ai-ml",
   "/web-mobile-products",
-  "/research-development"
+  "/research-development",
+  "/jewellery-retail-intelligence",
+  "/restaurant-intelligence"
 ];
 
 const scriptPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;

@@ -14,7 +14,9 @@ const servicePageSlugs = new Set([
   "iot-edge-ai",
   "custom-ai-ml",
   "web-mobile-products",
-  "research-development"
+  "research-development",
+  "jewellery-retail-intelligence",
+  "restaurant-intelligence"
 ]);
 
 // Product structured data is opt-in. Several capability pages use the

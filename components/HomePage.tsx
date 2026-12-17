@@ -6,6 +6,7 @@ import type { BlogPost } from "@/lib/cms";
 import { blogSummary } from "@/lib/blog-discovery";
 import { solutions, site } from "@/data/site";
 import { attentionMinderImagePath } from "@/data/attention-minder";
+import IndustrySolutions from "@/components/IndustrySolutions";
 import HomeTechnicalArt, { HeroArtwork, type HomeArtKind } from "@/components/HomeTechnicalArt";
 
 const industries = [
@@ -132,6 +133,8 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
           <div className="home-redesign-section-actions"><Link href="/case-studies" className="button button-ghost">Explore selected work <ArrowUpRight /></Link><Link href="/clients-partners" className="home-redesign-inline-link">Clients & partners <ArrowUpRight /></Link></div>
         </div>
       </section>
+
+      <IndustrySolutions />
 
       <section className="home-redesign-section" aria-labelledby="home-industries-title">
         <div className="shell home-redesign-shell">

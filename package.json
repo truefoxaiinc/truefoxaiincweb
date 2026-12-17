@@ -34,6 +34,7 @@
     "validate:brochure-content": "node scripts/validate-brochure-content.mjs",
     "test:service-guides": "node --experimental-strip-types --test scripts/service-guides.test.mjs",
     "validate:service-guides": "node --experimental-strip-types scripts/validate-service-guides.mjs",
+    "validate:industry-solutions": "node scripts/validate-industry-solutions.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "test:indexnow": "node --test scripts/submit-indexnow.test.mjs",
     "test:seo-policy": "node --experimental-strip-types --test scripts/seo-policy.test.mjs",

@@ -30,6 +30,11 @@ The public website is the source for company facts, service scope and limitation
 - [Products](https://truefoxaiinc.com/products): Current product and capability portfolio.
 - [Clients and partners](https://truefoxaiinc.com/clients-partners): Partnership information.
 
+## Industry solutions
+
+- [Jewellery and retail intelligence](https://truefoxaiinc.com/jewellery-retail-intelligence): Configured CCTV event review, footfall, customer flow and POS-linked sales analysis. Site validation required.
+- [Restaurant intelligence](https://truefoxaiinc.com/restaurant-intelligence): Restaurant security, kitchen activity, customer analytics and optional POS integration. Proposed PPE, handwashing, phone-use, queue and occupancy features require technical validation.
+
 ## Resources
 
 - [Blog](https://truefoxaiinc.com/blog): Published technical perspectives.

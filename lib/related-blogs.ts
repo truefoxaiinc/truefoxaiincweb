@@ -2,6 +2,8 @@ import type { BlogPost } from "@/lib/cms";
 
 // Curated discovery links; the article copy and images remain CMS-owned.
 export const relatedBlogMap: Readonly<Record<string, readonly string[]>> = {
+  "jewellery-retail-intelligence": ["ai-cctv-security", "retail-computer-vision-analytics"],
+  "restaurant-intelligence": ["ai-cctv-security", "retail-computer-vision-analytics", "edge-ai-architecture-and-deployment"],
   "services": [
     "ai-visual-quality-inspection",
     "ai-cctv-security",
@@ -43,6 +45,8 @@ export const relatedBlogMap: Readonly<Record<string, readonly string[]>> = {
 };
 
 export const relatedBlogIntros: Readonly<Record<string, string>> = {
+  "jewellery-retail-intelligence": "Explore camera-based retail measurement and AI CCTV pilot design.",
+  "restaurant-intelligence": "Explore video analytics, aggregate customer movement and edge deployment considerations.",
   "services": "Practical engineering guides to AI implementation, computer vision and workflow automation.",
   "ai-smart-security": "Explore AI CCTV pilots, computer-vision evaluation and edge monitoring in real operating environments.",
   "custom-ai-ml": "Explore defect detection, retail analytics and the steps toward a production AI deployment.",

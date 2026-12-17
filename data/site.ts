@@ -1723,6 +1723,325 @@ export const pages: Record<string, PageData> = {
       { title: "RESPONSE AND URGENCY", text: "Support availability and response targets are governed by your signed service agreement. This website is not monitored as an emergency-response channel." }
     ],
     cta: { label: "CONTACT SUPPORT", href: "/contact" }
+  },
+  "jewellery-retail-intelligence": {
+    slug: "jewellery-retail-intelligence",
+    "navLabel": "Jewellery & Retail Intelligence",
+    "seoTitle": "AI Jewellery Store Security & Retail Analytics | Truefox AI",
+    "eyebrow": "INDUSTRY SOLUTION / RETAIL",
+    "title": "AI Jewellery Store Security and Retail Intelligence",
+    "description": "Explore AI CCTV for jewellery stores, incident alerts, footfall, customer flow and POS-linked retail analytics. Scoped solutions for India and Canada.",
+    "intro": "Truefox AI designs camera-based security and retail intelligence for jewellery stores, showrooms and high-value retail businesses. Suitable CCTV feeds can support configured security alerts and aggregate customer analytics, with optional point-of-sale (POS) integration. Start with a camera assessment and a representative pilot in India or Canada.",
+    "kind": "standard",
+    "cards": [
+      {
+        "eyebrow": "SECURITY",
+        "title": "Active security monitoring",
+        "text": "Flag configured events for trained staff to review, with camera location, timestamp and available visual evidence."
+      },
+      {
+        "eyebrow": "RETAIL ANALYTICS",
+        "title": "Customer traffic and store performance",
+        "text": "Measure visits, peak periods, zone movement and dwell time; combine with sales records where appropriate."
+      },
+      {
+        "eyebrow": "OPERATIONS",
+        "title": "Multi-branch operational visibility",
+        "text": "Bring approved alerts, aggregate trends and management reports into a scoped dashboard."
+      }
+    ],
+    "sections": [
+      {
+        "eyebrow": "OVERVIEW",
+        "title": "What is AI security and retail intelligence for jewellery stores?",
+        "text": "It is an additional computer-vision layer for suitable camera infrastructure. Conventional CCTV mainly records video; AI can identify defined visible events and aggregate movement patterns for review. Security and retail analytics have different purposes: the first supports incident awareness, while the second supports staffing, layout, promotions, opening hours and sales decisions."
+      },
+      {
+        "eyebrow": "SECURITY",
+        "title": "Which security events can a jewellery store monitor?",
+        "text": "A site-specific pilot can evaluate visible event classes around display counters, entrances and authorised restricted zones. Taking or concealment cues, unusual movements and objects are not evidence of theft or intent. Alerts must be verified by trained personnel before action.",
+        "bullets": [
+          "Jewellery theft-related event review: configured taking or concealment cues near displays.",
+          "Intrusion detection: defined unauthorised entry and after-hours events.",
+          "Lock and shutter tampering: configured activity around doors, locks and shutters.",
+          "Visible knife or sharp-object threat alerts: only where detection is validated.",
+          "Defined loitering, repeated movements or restricted-zone events: review context without profiling people.",
+          "Real-time notifications: event category, camera, location, timestamp and available evidence."
+        ]
+      },
+      {
+        "eyebrow": "MONITORING",
+        "title": "How do mobile alerts and central monitoring work?",
+        "text": "Depending on the agreed design, alerts can be delivered through a mobile application, dashboard, email or other configured channel. A central dashboard can show permitted live camera views, active alerts, recent incidents, recordings, locations, reports and system settings across participating branches. Access, retention and escalation rules are established during deployment; no automatic accusation or enforcement."
+      },
+      {
+        "eyebrow": "SCENARIOS",
+        "title": "Practical jewellery security scenarios",
+        "text": "Illustrative scenarios for feasibility assessment, not verified client outcomes: an event near a display counter during trading hours, an after-hours access alert, a visible sharp-object safety alert or a defined unusual activity event. In each case, the operator receives context, verifies the signal and follows the store's approved response procedure."
+      },
+      {
+        "eyebrow": "RETAIL METRICS",
+        "title": "What can camera-based retail analytics measure?",
+        "text": "Suitable cameras and calibrated analytics can estimate aggregate store traffic, entry and exit counts, busy hours and weekdays, weekly and monthly seasonality, customer flow, dwell time and group size. Repeat-visit estimates and time-to-purchase require additional validated methods and privacy review; temporary anonymous or pseudonymous tracking identifiers should not be treated as proof of identity. No facial identification is needed for ordinary footfall reporting.",
+        "bullets": [
+          "Walk-ins and entry/exit counts",
+          "Busy hours, busiest weekdays and seasonal trends",
+          "Movement between defined zones and average dwell time",
+          "Group size and repeat-visit estimates only when technically and lawfully supported",
+          "POS-linked conversion and sales per visitor using aligned measurement definitions"
+        ]
+      },
+      {
+        "eyebrow": "CONVERSION",
+        "title": "How can footfall analytics improve retail decisions?",
+        "text": "Conversion rate is completed purchasing visits divided by eligible visits, multiplied by 100. If only transaction counts are available, report transactions per visit instead of implying unique buyers. Sales per visitor equals net sales divided by eligible visits. Align location, time window, exclusions, returns and count definitions with POS data. Higher traffic does not automatically mean higher conversion; investigate staffing, service, pricing, promotions and merchandising before attributing a change to any one cause."
+      },
+      {
+        "eyebrow": "CUSTOMER JOURNEY",
+        "title": "Understand store flow from entrance to purchase",
+        "text": "With suitable coverage and validated tracking, aggregate movement between entrance, main display, premium product area, service counter and exit can help identify where a customer journey loses momentum. Cross-camera linking is not assumed to be reliable. Compare aggregate counts and explicitly disclose unmatched journeys; use the illustrative funnel below to understand the method."
+      },
+      {
+        "eyebrow": "DASHBOARD",
+        "title": "What should a retail analytics dashboard show?",
+        "text": "A useful dashboard combines operational counts with their measurement definitions, data quality and reporting periods.",
+        "bullets": [
+          "Today: visitors, purchases, conversion and average visit duration.",
+          "This week: traffic by weekday and previous-week comparison.",
+          "Busy hours: hourly volume and peak periods.",
+          "Monthly trends: visitors, sales, conversion and month-over-month changes.",
+          "Customer flow: movement through defined store zones.",
+          "Performance alerts: unusual traffic or conversion changes for manager review."
+        ]
+      },
+      {
+        "eyebrow": "MANAGEMENT",
+        "title": "Staffing, promotions and actionable recommendations",
+        "text": "Compare recurring peaks and staffing coverage, and compare equivalent periods before, during and after promotions. A recommendation might highlight a Friday 3–6 PM peak, a 42% above-average traffic period, an 18% Saturday traffic increase with conversion falling from 9.2% to 6.8%, or monthly traffic rising faster than sales. These are illustrative recommendation texts from the brochure, not observations of an actual store. Managers should investigate other influences before changing staffing or campaigns."
+      },
+      {
+        "eyebrow": "ARCHITECTURE",
+        "title": "One camera layer, two intelligence workflows",
+        "text": "Security: authorised camera input → configured event detection → alert and evidence → human verification → approved response. Retail: camera input → people detection → temporary tracking → aggregate store analytics → optional POS integration → dashboard → reviewed recommendations. Separation of access, retention and purposes is part of the design."
+      },
+      {
+        "eyebrow": "DEPLOYMENT",
+        "title": "Can existing CCTV cameras be used?",
+        "text": "Existing IP cameras may be suitable when stream access, angle, lighting, resolution and network capacity meet the requirements. Additional views may be needed where coverage is inadequate. The deployment path is assessment, pilot, testing and tuning, scoped rollout and continuous improvement.",
+        "bullets": [
+          "Assess layout, entrances, displays, coverage and permitted camera feeds.",
+          "Pilot selected events and analytics with approved alert recipients.",
+          "Test representative daytime and nighttime conditions and measure missed events and false alerts.",
+          "Deploy validated configurations across agreed cameras and branches.",
+          "Review event quality, count accuracy and changing store conditions over time."
+        ]
+      },
+      {
+        "eyebrow": "BUSINESS VALUE",
+        "title": "Smarter security and better-informed retail decisions",
+        "text": "Potential benefits include earlier incident awareness, contextual evidence, central monitoring and incident review, alongside better staffing, promotion evaluation, layout planning, seasonal demand understanding and conversion analysis. These are objectives to validate, not promised results. Measure event precision and recall, false alerts per camera-hour, alert latency, footfall count error, POS reconciliation and review workload."
+      },
+      {
+        "eyebrow": "PRIVACY & LIMITATIONS",
+        "title": "What are the limitations and privacy requirements?",
+        "text": "Camera angle, occlusion, lighting and image quality affect detection. Use a clear lawful purpose, notices as appropriate, restricted access, minimised retention and aggregate reporting. Do not identify shoppers, infer criminal intent or make adverse decisions solely from AI. Temporary tracking can still be personal data depending on implementation. Review obligations with qualified advisers in the deployment jurisdiction."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can AI CCTV prevent jewellery theft?",
+        "text": "AI CCTV can support earlier awareness of configured visible events and provide context for human review. It cannot guarantee theft prevention or establish wrongdoing."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can the same cameras count customers and detect security events?",
+        "text": "Potentially, if the camera coverage, video quality and models suit both tasks. A pilot must validate each use separately."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Do I need POS integration for retail conversion analytics?",
+        "text": "Yes, reliable sales or purchase data is needed for sales-linked conversion and sales per visitor. Footfall and dwell-time estimates can be scoped separately."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can the system recognise repeat customers without facial recognition?",
+        "text": "Repeat-visit estimates require an independently validated and privacy-reviewed method. Ordinary aggregate footfall does not require identifying customers; do not assume repeat visits can be linked reliably."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can one dashboard support multiple jewellery branches?",
+        "text": "A scoped multi-location dashboard can be designed around approved camera feeds, user roles, event routing and comparable store metrics. Integration and capacity are confirmed during discovery."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Does Truefox AI provide jewellery AI solutions in India and Canada?",
+        "text": "Truefox AI Inc. has a Home Office in Kitchener, Ontario, Canada and a Branch in Kochi, Kerala, India. The team can discuss camera feasibility, pilot scope and integration for jewellery and retail businesses in both markets."
+      }
+    ],
+    "cta": {
+      "label": "Request a jewellery store AI assessment",
+      "href": "/request-quote"
+    }
+  },
+  "restaurant-intelligence": {
+    slug: "restaurant-intelligence",
+    "navLabel": "Restaurant Intelligence",
+    "seoTitle": "AI Restaurant CCTV & Kitchen Analytics | Truefox AI",
+    "eyebrow": "INDUSTRY SOLUTION / HOSPITALITY",
+    "title": "AI-Powered Restaurant Security and Operational Intelligence",
+    "description": "Explore restaurant AI CCTV, kitchen activity monitoring, footfall, queue and occupancy analytics, and optional POS integration. Pilot-based development.",
+    "intro": "Truefox AI designs camera-based intelligence for restaurants, commercial kitchens and multi-location food-service businesses. Suitable CCTV can support configured security events, kitchen activity review, customer analytics and operational planning. Features are assessed against the real site, camera conditions and models before deployment.",
+    "kind": "standard",
+    "cards": [
+      {
+        "eyebrow": "SECURITY",
+        "title": "Restaurant security",
+        "text": "Review configured access, intrusion and visible safety events using authorised video."
+      },
+      {
+        "eyebrow": "KITCHEN",
+        "title": "Kitchen intelligence",
+        "text": "Evaluate person, activity and selected object detection in defined kitchen zones."
+      },
+      {
+        "eyebrow": "CUSTOMER",
+        "title": "Customer analytics",
+        "text": "Understand footfall, peak dining periods, movement and potential queue or occupancy measures."
+      },
+      {
+        "eyebrow": "OPERATIONS",
+        "title": "Operational insights",
+        "text": "Combine aggregate traffic and optional POS records to support service and staffing decisions."
+      }
+    ],
+    "sections": [
+      {
+        "eyebrow": "OVERVIEW",
+        "title": "What is AI restaurant intelligence?",
+        "text": "It is a computer-vision and analytics layer that can turn suitable CCTV footage into configured review events and aggregate operational measurements. Traditional CCTV stores footage; AI can help managers locate relevant activity and understand patterns without relying solely on manual review. The objective is better operational visibility, not automated judgement of staff or guests."
+      },
+      {
+        "eyebrow": "SECURITY",
+        "title": "What restaurant security events could AI CCTV detect?",
+        "text": "Define authorised monitoring zones and review workflows for entrances, staff-only kitchen doors, stockrooms, receiving areas and selected service areas. Test each event class on site before relying on it.",
+        "bullets": [
+          "Unauthorised kitchen entry: configured staff-only or restricted-zone entry events.",
+          "After-hours movement: selected access events after closing.",
+          "Stockroom and asset security: review defined events around receiving and storage.",
+          "Visible sharp-object safety events: validate relevant context; normal kitchen tools are not threats.",
+          "Visible smoke or fire cues: supplemental review only, not a replacement for certified fire alarms or safety procedures.",
+          "Notifications: event type, camera, timestamp and available visual context."
+        ]
+      },
+      {
+        "eyebrow": "KITCHEN INTELLIGENCE",
+        "title": "What can computer vision understand in a kitchen?",
+        "text": "Potential models can detect people within defined zones, recognise configured cooking or food-preparation activity and identify selected visible ingredients or tools. The brochure's chef boxes, activity markers, ingredient regions and confidence labels are conceptual illustrations, not measured model accuracy. Actual classes, latency and accuracy require technical validation."
+      },
+      {
+        "eyebrow": "MULTI-CAMERA",
+        "title": "How can different kitchen camera views provide context?",
+        "text": "A cooking-station view can support person and configured activity detection; a preparation-counter view can evaluate selected ingredient or tool classes; suitable zone views can support aggregate movement between kitchen, preparation and service areas. Camera placement and cross-view tracking must be validated. Do not assume personal identity tracking or universal coverage."
+      },
+      {
+        "eyebrow": "PROPOSED FEATURES — VALIDATION REQUIRED",
+        "title": "Which kitchen safety and hygiene use cases need validation?",
+        "text": "The brochure identifies several proposed use cases. These are feasibility topics, not confirmed available features. Any workplace monitoring must be necessary, proportionate, transparent and subject to appropriate permissions and review.",
+        "bullets": [
+          "Staff or role presence: person detection in agreed work zones, not identity or productivity scoring.",
+          "Uniform and PPE checks: proposed recognition of visible chef coats, aprons, hairnets or required attire.",
+          "Handwashing events: proposed observation at designated stations; cannot establish hand hygiene compliance.",
+          "Smoking and mobile-phone use: proposed visible-event detection in designated zones.",
+          "Fire and smoke visibility: only where validated, alongside required fire-safety systems.",
+          "Restricted zone access: defined entry review with authorised staff verification."
+        ]
+      },
+      {
+        "eyebrow": "CUSTOMER ANALYTICS",
+        "title": "How can restaurants measure footfall and dining-space use?",
+        "text": "Count eligible entries, compare traffic by day and hour, identify peak dining windows and review aggregate movement between entrance, waiting, dining and service areas. Dwell time describes time spent in a defined zone. Queue length, waiting time and table or zone occupancy are proposed estimates requiring suitable views, coverage, lighting, calibration and validation.",
+        "bullets": [
+          "Customer footfall and daily or hourly visits",
+          "Peak dining hours and quiet periods",
+          "Queue length and waiting-pattern estimates — validation required",
+          "Table and zone occupancy estimates — validation required",
+          "Customer flow between defined areas",
+          "Aggregate dwell-time trends"
+        ]
+      },
+      {
+        "eyebrow": "BUSINESS INTELLIGENCE",
+        "title": "How can camera analytics support restaurant management?",
+        "text": "Use recurring traffic and service patterns to plan team coverage, evaluate promotions and investigate ordering or collection bottlenecks. A multi-branch dashboard can compare participating locations and daily, weekly and monthly trends. Optional POS integration adds order and sales context. Orders per visitor is not necessarily customer conversion, because groups, takeaway orders and multiple purchases can affect the denominator.",
+        "bullets": [
+          "Staffing optimisation around recurring demand",
+          "Promotion analysis using comparable time periods and POS data",
+          "Service bottleneck review near ordering, collection and service points",
+          "Multi-branch reporting with consistent metrics",
+          "Management dashboards for daily, weekly and monthly trends",
+          "POS integration for orders, sales and agreed conversion definitions"
+        ]
+      },
+      {
+        "eyebrow": "WORKFLOW",
+        "title": "How does restaurant AI CCTV work?",
+        "text": "Connect authorised camera feeds → define zones and event classes → process validated models → create reviewable events and aggregate counts → notify authorised staff or show dashboard trends → optionally align POS and sales data → review recommendations. Sensitive footage and aggregate statistics have different access and retention needs."
+      },
+      {
+        "eyebrow": "DEPLOYMENT",
+        "title": "Can a restaurant use its existing IP cameras?",
+        "text": "Existing cameras may be suitable where resolution, angle, lighting, network access and field of view meet the requirements. Begin with an assessment of the restaurant layout and priority zones. Select pilot cameras, event classes and recipients; test and tune detection, tracking, count accuracy and alerts; expand only approved configurations to agreed sites.",
+        "bullets": [
+          "Assess: review camera views, operating patterns and privacy constraints.",
+          "Pilot: select feasible analytics and alert channels.",
+          "Test and tune: validate representative site conditions and exceptions.",
+          "Deploy: expand approved configurations and review operational performance."
+        ]
+      },
+      {
+        "eyebrow": "MEASUREMENT",
+        "title": "What should a restaurant AI pilot measure?",
+        "text": "Agree event precision and recall, missed events, false alerts, alert latency, footfall counting error, queue or occupancy estimation error where relevant, and POS reconciliation. Compare staffing and service indicators against a baseline. Assess feature availability, accuracy and data quality before scaling; do not use brochure mockup values as actual results."
+      },
+      {
+        "eyebrow": "SAFETY & PRIVACY",
+        "title": "Can camera AI replace food-safety procedures or fire alarms?",
+        "text": "No. Visual analytics can support human supervision but cannot verify food temperature, sanitation, microbial safety, allergens or compliance from video alone. It does not replace staff training, inspections, certified alarms or emergency procedures. Avoid intrusive or discriminatory surveillance, use proportionate access and retention controls, and provide human review before consequential action."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "What is AI CCTV for restaurants?",
+        "text": "It adds configured computer-vision analysis to suitable camera feeds for authorised event review, customer traffic measurement and operational insight."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can AI detect cooking activities and ingredients?",
+        "text": "Selected visible activity and object classes can be evaluated with suitable cameras and models. Exact classes and performance must be confirmed in a site-specific technical assessment."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can AI monitor handwashing, uniforms and phone use?",
+        "text": "These are proposed use cases requiring technical validation and a lawful, proportionate monitoring design. They are not confirmed available features or evidence of compliance."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can AI estimate restaurant queues and table occupancy?",
+        "text": "Potentially, with suitable coverage and validated estimation methods. Occlusion, lighting and camera positioning affect reliability."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Can restaurant AI integrate with POS systems?",
+        "text": "Optional POS integration can combine agreed traffic measures with orders and sales. Available APIs, reliable source data and aligned measurement definitions determine scope."
+      },
+      {
+        "eyebrow": "FAQ",
+        "title": "Where does Truefox AI provide restaurant intelligence development?",
+        "text": "Truefox AI Inc. operates from Kitchener, Ontario, Canada and Kochi, Kerala, India, and can discuss site assessment and pilot development for restaurant businesses."
+      }
+    ],
+    "cta": {
+      "label": "Request a restaurant AI assessment",
+      "href": "/request-quote"
+    }
   }
 };
 
