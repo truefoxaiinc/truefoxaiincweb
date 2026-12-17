@@ -1,0 +1,108 @@
+/* Truefox public themes. Logo asset is unchanged. Orange #f77a00 is the existing
+   repository brand token; darker ink is used for small text on light surfaces. */
+.public-premium{
+  --brand-orange:#f77a00;
+  --brand-ink:#ff9a3d;
+  --brand-hover:#ff9a3d;
+  --orange:var(--brand-orange);
+  --orange-2:var(--brand-ink);
+  --public-accent:var(--brand-ink);
+  --art-accent:var(--brand-ink);
+  --art-fill:#101319;
+  --footer-orange:var(--brand-ink);
+  min-height:100vh;
+  background:var(--bg);
+  color-scheme:dark;
+}
+.public-premium .home-premium{--premium-warm:var(--brand-ink)}
+.public-premium .reference-footer{--footer-orange:var(--brand-ink)}
+.public-premium .button-primary,.public-premium .home-premium .button-primary{background:var(--brand-orange);border-color:var(--brand-orange);color:#111820}
+.public-premium .button-primary:hover,.public-premium .home-premium .button-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#111820}
+.public-premium .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer}
+.public-premium .theme-toggle svg{width:18px;height:18px;flex:none;color:var(--brand-ink)}
+.public-premium .theme-toggle:hover{border-color:var(--brand-orange)}
+.public-premium .header-actions{gap:10px}
+.public-premium .theme-toggle-mobile{width:fit-content}
+@media(max-width:760px){.public-premium .header-actions{gap:6px}.public-premium .header-actions .theme-toggle{padding:8px;min-width:44px}.public-premium .header-actions .theme-toggle span{display:none}}
+/* Keep both themes in the same URLs and DOM. No duplicate content. */
+html[data-public-theme="light"]:has(.public-premium){background:#faf8f4;color-scheme:light}
+html[data-public-theme="light"] .public-premium{
+  --bg:#faf8f4;--bg-2:#f1eee9;--panel:#fff;--panel-2:#f5f1eb;
+  --text:#18202a;--muted:#505a66;--line:rgba(24,32,42,.18);--line-soft:rgba(24,32,42,.11);
+  --brand-ink:#a54200;--brand-hover:#ff9a3d;
+  --public-accent:var(--brand-ink);--public-copy:#35414e;--public-border:rgba(24,32,42,.18);--public-surface:#fff;
+  --art-fill:#fff7ed;--green:#147446;
+  color:var(--text);color-scheme:light;
+}
+html[data-public-theme="light"] .public-premium .home-premium{
+  --premium-line:var(--line);--premium-surface:var(--panel);--home-border:var(--line);--home-copy:var(--public-copy);--editorial-border:var(--line);--editorial-copy:var(--public-copy);--editorial-accent:var(--brand-ink);
+}
+html[data-public-theme="light"] .public-premium .about-redesign{--about-border:var(--line);--about-copy:var(--public-copy)}
+html[data-public-theme="light"] .public-premium :is(.editorial-index,.editorial-post){--editorial-border:var(--line);--editorial-copy:var(--public-copy);--editorial-accent:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium .attention-policy-page{--policy-bg:var(--bg);--policy-surface:var(--panel);--policy-line:var(--line);--policy-muted:var(--muted);background:var(--bg);color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.site-header,.site-header.is-scrolled){background:rgba(250,248,244,.96);border-bottom-color:var(--line);color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.desktop-nav a,.desktop-nav button,.nav-panel a,.mobile-menu-grid nav a,.mobile-menu-meta p,.mobile-menu-cta>a:last-child){color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.desktop-nav a.active,.desktop-nav a:hover,.desktop-nav button:hover,.nav-panel a:hover,.mobile-menu-grid nav a:hover){color:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium :is(.nav-panel,.cinematic-mobile-menu){background:var(--panel);color:var(--text);border-color:var(--line);box-shadow:0 18px 48px rgba(24,32,42,.13)}
+html[data-public-theme="light"] .public-premium :is(.menu-button,.theme-toggle){color:var(--text);border-color:var(--line);background:var(--panel)}
+html[data-public-theme="light"] .public-premium .cursor-glow{display:none}
+html[data-public-theme="light"] .public-premium .noise-layer{opacity:.012}
+html[data-public-theme="light"] .public-premium main{color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.section,.page-content,.blog-post-page,.editorial-index,.about-redesign){background:var(--bg)}
+html[data-public-theme="light"] .public-premium :is(.home-redesign-section-deep,.about-redesign-deep,.page-answer-intro){background:var(--bg-2);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.premium-hero,.premium-inner-hero,.policy-hero,.about-redesign-hero,.editorial-index-hero){background:radial-gradient(ellipse at 86% 6%,rgba(247,122,0,.12),transparent 55%),var(--bg)}
+html[data-public-theme="light"] .public-premium :is(.premium-hero-backdrop,.premium-route-backdrop) img{opacity:.075}
+html[data-public-theme="light"] .public-premium :is(.premium-hero-backdrop,.premium-route-backdrop)::after{background:linear-gradient(90deg,var(--bg),transparent),linear-gradient(0deg,var(--bg),transparent)}
+html[data-public-theme="light"] .public-premium :is(.premium-hero-top,.premium-visual-label,.premium-scroll-link,.premium-system-visual-footer,.home-redesign-step-number){color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.premium-capability,.premium-system-visual,.premium-route-console,.home-redesign-product,.about-redesign-identity,.about-redesign-stats,.about-redesign-principle-grid article,.about-redesign-guidance,.about-redesign-office-grid article,.about-redesign-capabilities,.about-redesign-explore-grid a,.about-redesign-partner-grid){background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-public-theme="light"] .public-premium .premium-capability-link{background:radial-gradient(ellipse at 80% 5%,rgba(247,122,0,.07),transparent 60%)}
+html[data-public-theme="light"] .public-premium :is(.premium-capability-link:hover,.about-redesign-capabilities nav a:hover,.about-redesign-explore-grid a:hover){background:var(--panel-2)}
+html[data-public-theme="light"] .public-premium .premium-product-visual img{box-shadow:0 12px 32px rgba(24,32,42,.14)}
+html[data-public-theme="light"] .public-premium .about-redesign-brand-panel{background:var(--panel);border-color:var(--line)}
+/* Keep original media and its overlay readable instead of inverting images. */
+html[data-public-theme="light"] .public-premium .about-redesign-brand-overlay{color:#fff}
+html[data-public-theme="light"] .public-premium .about-redesign-brand-overlay span{color:#ffb16b}
+html[data-public-theme="light"] .public-premium :is(.home-redesign-cta,.about-redesign-cta,.premium-standard-page .page-cta,.editorial-project-cta){background:radial-gradient(ellipse at 85% 0%,rgba(247,122,0,.1),transparent 62%),var(--panel);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.button-ghost,.button-secondary){background:var(--panel);border-color:var(--line);color:var(--text);backdrop-filter:none}
+html[data-public-theme="light"] .public-premium :is(.button-ghost:hover,.button-secondary:hover){border-color:var(--brand-ink);color:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium .premium-standard-page .stat-band{background:var(--bg-2)}
+html[data-public-theme="light"] .public-premium .premium-standard-page .content-card{background:var(--panel);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium .content-card-top>i{color:rgba(24,32,42,.15)}
+html[data-public-theme="light"] .public-premium :is(.content-card small,.answer-first b,.answer-first a,.detail-section li,.company-entity b,.company-detail-footer b,.company-detail-footer a,.company-office-grid address,.form-aside p,.managed-job-grid ul){color:var(--public-copy)}
+html[data-public-theme="light"] .public-premium .managed-job-grid article{background:var(--panel);border-color:var(--line);min-height:0}
+html[data-public-theme="light"] .public-premium .faq-item summary>i::before,html[data-public-theme="light"] .public-premium .faq-item summary>i::after{background:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.lead-form,.career-application-form,.career-form-head aside,.career-form-actions,.editorial-filters){background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.lead-form,.career-application-form,.editorial-filters,.chat-form) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){background:var(--bg);color:var(--text);border-color:var(--line);color-scheme:light}
+html[data-public-theme="light"] .public-premium :is(.lead-form,.career-application-form,.editorial-filters) :is(input,textarea)::placeholder{color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.lead-form label>span,.career-field>span,.career-form-head>div>p,.career-form-head aside li,.career-form-section-title small,.career-consent){color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.lead-form,.career-application-form) :is(input,select,textarea):focus{background:var(--panel);border-color:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium .form-notice.success{color:#14683a}
+html[data-public-theme="light"] .public-premium .form-notice.error{color:#9c2323}
+html[data-public-theme="light"] .public-premium :is(.policy-identity,.policy-promises article,.policy-toc){background:var(--panel);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.policy-status,.policy-identity dt,.policy-toc a){color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.policy-identity dd,.policy-identity dd a,.policy-toc strong,.policy-section h2,.policy-section h3){color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.policy-section p,.policy-section li,.policy-introduction){color:var(--public-copy)}
+html[data-public-theme="light"] .public-premium .policy-quick-links a{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+html[data-public-theme="light"] .public-premium .policy-quick-links :is(a:first-child,.button-primary){background:var(--brand-orange);color:#111820;border-color:var(--brand-orange)}
+html[data-public-theme="light"] .public-premium :is(.editorial-card,.managed-blog-grid article,.editorial-references){background:var(--panel);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.editorial-card-meta,.editorial-card-footer,.managed-blog-grid article>div:not(.managed-article-copy)){color:var(--muted)}
+html[data-public-theme="light"] .public-premium .editorial-card-meta>span:first-child{color:var(--brand-ink)}
+html[data-public-theme="light"] .public-premium .editorial-card-media{background:#eeeae5}
+html[data-public-theme="light"] .public-premium .blog-post-figure figcaption{color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.team-voices,.attention-launch){background:var(--bg-2);color:var(--text);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.team-voice-card,.attention-launch-visual,.attention-launch-benefits article){background:var(--panel);color:var(--text);border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.team-voices-heading>p,.team-voice-copy blockquote,.team-voice-copy small,.attention-launch-copy>p,.attention-launch-benefits p,.attention-launch-actions>span,.attention-launch-visual>span){color:var(--public-copy)}
+html[data-public-theme="light"] .public-premium :is(.team-voice-copy p,.attention-launch-benefits h3){color:var(--text)}
+html[data-public-theme="light"] .public-premium .attention-launch-copy h2 em{color:#17695e;-webkit-text-stroke:0}
+html[data-public-theme="light"] .public-premium .attention-launch-meta span:last-child{color:#17695e}
+html[data-public-theme="light"] .public-premium .reference-footer{background:var(--bg-2);border-color:var(--line);color:var(--text)}
+html[data-public-theme="light"] .public-premium :is(.footer-brand-card,.footer-nav-card,.footer-legal){background:transparent;border-color:var(--line)}
+html[data-public-theme="light"] .public-premium :is(.footer-contact-line,.footer-nav-card>p,.footer-legal p,.footer-legal nav a,.footer-nav-card nav a span:last-child){color:var(--muted)}
+html[data-public-theme="light"] .public-premium :is(.footer-contact-line strong,.footer-nav-card h2,.footer-nav-card nav a){color:var(--text)}
+html[data-public-theme="light"] .public-premium .footer-legal nav a{border-color:var(--line)}
+html[data-public-theme="light"] .public-premium .chatbot{background:var(--panel)!important;color:var(--text);border-color:var(--line);box-shadow:0 20px 80px rgba(24,32,42,.2)}
+html[data-public-theme="light"] .public-premium :is(.bot-avatar,.chat-message>div,.chat-form,.chatbot-head button){background:var(--bg-2);border-color:var(--line);color:var(--text)}
+html[data-public-theme="light"] .public-premium .chat-message.user>div{background:var(--brand-orange);color:#111820;border-color:var(--brand-orange)}
+html[data-public-theme="light"] .public-premium :is(.chatbot-status span,.chat-suggestions button,.chatbot>small){color:var(--muted)}
+html[data-public-theme="light"] .public-premium .chat-form input{color:var(--text)}
+html[data-public-theme="light"] .public-premium .chatbot-head{background:var(--panel-2)}

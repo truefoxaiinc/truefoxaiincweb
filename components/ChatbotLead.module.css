@@ -17,3 +17,13 @@
 .error{font-size:10px;color:#ff9c9c;margin:0}
 .mailLink{color:#ffad6b;text-align:center;font-size:10px}
 @media(max-width:440px){.fields{grid-template-columns:1fr}}
+
+
+:global(html[data-public-theme="light"] .public-premium) .leadToggle{color:var(--brand-ink);background:var(--panel-2);border-color:var(--line)}
+:global(html[data-public-theme="light"] .public-premium) .leadForm{background:var(--panel);color:var(--text);border-color:var(--line)}
+:global(html[data-public-theme="light"] .public-premium) .leadForm>span,
+:global(html[data-public-theme="light"] .public-premium) .leadForm label{color:var(--muted)}
+:global(html[data-public-theme="light"] .public-premium) .leadForm input:not([type=checkbox]),
+:global(html[data-public-theme="light"] .public-premium) .leadForm textarea{background:var(--bg);color:var(--text);border-color:var(--line)}
+:global(html[data-public-theme="light"] .public-premium) .error{color:#9c2323}
+:global(html[data-public-theme="light"] .public-premium) .mailLink{color:var(--brand-ink)}

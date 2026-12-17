@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./premium-public.css";
+import "./public-theme.css";
+import { themeBootScript } from "@/lib/public-theme";
 import { Manrope } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import { GlobalEntityGraph } from "@/components/seo/JsonLd";
@@ -36,7 +38,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" suppressHydrationWarning>
+      <head><script id="public-theme-init" dangerouslySetInnerHTML={{ __html: themeBootScript }} /></head>
       <body>
         <GoogleAnalytics />
         <a className="skip-link" href="#main-content">Skip to content</a>
