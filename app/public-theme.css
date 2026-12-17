@@ -119,3 +119,10 @@ html[data-public-theme="light"] .public-premium .blog-post-copy p{color:var(--pu
 html[data-public-theme="light"] .public-premium .policy-toc a:hover{color:var(--brand-ink)}
 .public-premium .header-actions .menu-button{min-width:44px;min-height:44px}
 @media(max-width:380px){.public-premium .cinematic-header .brand{width:145px}.public-premium .header-actions{gap:5px}}
+
+/* Brochure-derived content; existing light/dark palette retained. */
+.public-premium .brochure-contact-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0;font-size:14px;font-weight:700;color:var(--brand-ink)}
+.public-premium .brochure-contact-links a,.public-premium .footer-office-list address a{text-decoration:underline;text-underline-offset:3px;color:var(--brand-ink);overflow-wrap:anywhere}
+.public-premium .brochure-strategy{margin:0 0 18px}
+.public-premium .about-redesign-principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.public-premium .about-redesign-principle-grid{grid-template-columns:minmax(0,1fr)}}

@@ -70,9 +70,9 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
           <div className="premium-hero-top"><span>Applied intelligence / 01</span><span>Canada · India · International</span></div>
           <div className="home-redesign-hero-grid premium-hero-grid">
             <div className="home-redesign-hero-copy">
-              <span className="eyebrow">Global AI product engineering</span>
+              <span className="eyebrow">AI engineering · Intelligent systems · Real-world impact</span>
               <h1 id="home-hero-title">Intelligence<br />engineered <em>for reality.</em></h1>
-              <p className="home-redesign-lede">Truefox AI designs and builds custom AI, computer vision, private AI, agentic automation, connected devices and digital products around the way real organisations work.</p>
+              <p className="home-redesign-lede">Technology that moves business forward. We bring artificial intelligence, software and connected systems together to solve practical business and industry challenges—from computer vision and private AI to governed automation, IoT and digital products.</p>
               <ProjectActions />
               <div className="home-redesign-hero-foot"><span>Home Office · <Link href="/kitchener">Kitchener, Canada</Link></span><span>Branch · <Link href="/kochi">Kochi, India</Link></span></div>
             </div>

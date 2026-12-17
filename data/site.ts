@@ -51,6 +51,10 @@ export const site = {
   url: "https://truefoxaiinc.com",
   email: "info@truefoxaiinc.com",
   phoneLabel: "+1 (Canada)",
+  phones: {
+    canada: { label: "+1 (519) 778-2078", href: "tel:+15197782078" },
+    india: { label: "+91 90748 97768", href: "tel:+919074897768" }
+  },
   lastUpdated: "2026-08-16",
   description:
     "Applied AI engineering with a Home Office in Canada and a Branch in India, serving international organizations with computer vision, generative AI, agentic automation, biometrics, IoT and custom software.",
@@ -126,37 +130,37 @@ export const solutions: Card[] = [
   {
     eyebrow: "01",
     title: "AI Smart Security",
-    text: "Real-time video analytics for threat detection, safety monitoring and situational awareness.",
+    text: "Turn authorised live video into timely operational awareness with configured detection of security events, perimeter activity and safety risks.",
     href: "/ai-smart-security"
   },
   {
     eyebrow: "02",
     title: "Biometric Intelligence",
-    text: "Identity, attendance, liveness and anti-spoofing for face and fingerprint workflows.",
+    text: "Support secure identity, access and attendance workflows with face or fingerprint verification, liveness detection, anti-spoofing and policy-based controls.",
     href: "/biometric-intelligence"
   },
   {
     eyebrow: "03",
     title: "Private AI Assistants",
-    text: "Secure RAG and domain-aware assistants connected to enterprise knowledge and tools.",
+    text: "Give teams grounded answers from approved organisational knowledge, policies and connected tools with permission-aware private AI assistants.",
     href: "/private-ai-assistants"
   },
   {
     eyebrow: "04",
     title: "Agentic Automation",
-    text: "Governed AI agents that reason, use tools and complete multi-step business workflows.",
+    text: "Coordinate complex, multi-step work across approved systems with permissions, checkpoints, validation and human oversight.",
     href: "/agentic-automation"
   },
   {
     eyebrow: "05",
     title: "IoT & Edge AI",
-    text: "Sensors, firmware, gateways and edge inference for connected operations.",
+    text: "Connect devices, sensors and machines with embedded firmware, local AI processing and cloud connectivity for decisions closer to the data source.",
     href: "/iot-edge-ai"
   },
   {
     eyebrow: "06",
     title: "Custom AI & ML",
-    text: "Data engineering, model development, MLOps and bespoke decision systems.",
+    text: "Develop tailored AI and machine-learning models around business challenges, representative data, evaluation criteria and deployment needs.",
     href: "/custom-ai-ml"
   },
   {
@@ -182,7 +186,7 @@ export const pages: Record<string, PageData> = {
     title: "We build intelligence that earns its place.",
     description: "Meet Truefox AI, an AI engineering company with a Home Office in Canada and a Branch in India, building practical, production-ready systems.",
     intro:
-      "Truefox AI brings strategy, product thinking and deep engineering together to create systems people can trust and organisations can put to work—from computer vision and intelligent agents to connected platforms and digital products.",
+      "Truefox AI is an AI product engineering and technology company operating in Canada and India and serving organisations internationally. We bring AI, machine learning, computer vision, generative AI, agentic automation, biometrics, IoT and software engineering together to solve practical business and industry challenges. Our integrated strategy, research, design and engineering team builds secure, reliable systems around real operational needs.",
     kind: "standard",
     stats: [
       { value: "2", label: "Operating regions" },
@@ -191,6 +195,7 @@ export const pages: Record<string, PageData> = {
     ],
     cards: [
       { eyebrow: "MISSION", title: "MAKE INTELLIGENCE USEFUL.", text: "We turn ambitious ideas into systems that improve real decisions, workflows and outcomes—not technology that exists for its own sake." },
+      { eyebrow: "VISION", title: "INTELLIGENT SYSTEMS FOR REAL-WORLD IMPACT.", text: "Our vision is to advance industries through machine vision and AI-driven solutions that support seamless automation, efficiency, precision and better user experiences." },
       { eyebrow: "HOW WE WORK", title: "ONE TEAM, CONNECTED BY THE WORK.", text: "Across Canada and India, strategy, research, design and engineering work together from the first question through production and continuous improvement." },
       { eyebrow: "OUR STANDARD", title: "BUILT BEYOND THE DEMO.", text: "Security, governance, observability, maintainability and user adoption are designed into every system from the beginning—not added after launch." },
       { eyebrow: "HOME OFFICE · CANADA", title: "OUR KITCHENER PRESENCE.", text: "Learn how Truefox AI’s Kitchener Home Office connects client strategy, AI engineering and delivery leadership from Kitchener, Ontario.", href: "/kitchener" },
@@ -202,6 +207,12 @@ export const pages: Record<string, PageData> = {
         title: "GOOD AI BEGINS WITH HOW THE WORK ACTUALLY HAPPENS.",
         text: "We design around the decisions, people and conditions that shape the real environment—not an idealised version of it.",
         bullets: ["UNDERSTAND THE DECISION", "TEST WITH REPRESENTATIVE DATA", "KEEP PEOPLE IN CONTROL", "BUILD TO OPERATE AND IMPROVE"]
+      },
+      {
+        eyebrow: "BUSINESS STRATEGY",
+        title: "AI-DRIVEN INNOVATION AND SCALABLE DIGITAL TRANSFORMATION.",
+        text: "Develop tailored intelligent solutions through machine learning, computer vision and advanced automation; integrate AI, software and connected systems into business operations to support efficiency, stronger decision-making and sustainable growth.",
+        bullets: ["AI-DRIVEN INNOVATION", "SCALABLE DIGITAL TRANSFORMATION"]
       },
       {
         eyebrow: "HOW WE PARTNER",
@@ -528,7 +539,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT SECURITY WITH IDENTITY, EDGE AND AUTOMATION.",
         text: "AI Smart Security can be explored alongside biometric identification, edge processing and governed automation when a specific response workflow requires those capabilities. Each integration requires separate review of access, suitability, privacy and failure modes.",
         bullets: ["IDENTITY AND ACCESS SIGNALS", "EDGE VIDEO PROCESSING", "APPROVED ALERT AND RESPONSE WORKFLOWS"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Example: restricted-area event review","text":"For an authorised workplace monitoring deployment, a configured restricted-area intrusion event can trigger detection, capture relevant visual context and notify the security team for verification and appropriate action. Detection depends on camera conditions, model performance and integration; this is an illustrative workflow, not a verified deployment outcome.","bullets":["Real-time video analytics","Intrusion detection","Person and vehicle detection","Safety monitoring and intelligent alerts"]}
     ], cta: { label: "Book a security demo", href: "/book-demo" }
   },
   "biometric-intelligence": {
@@ -639,7 +651,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT IDENTITY WITH SECURITY, EDGE AND DIGITAL WORKFLOWS.",
         text: "Biometric Intelligence can be explored alongside AI Smart Security, IoT and Edge AI, and Truefox AI's web and mobile product engineering when identity events must connect with monitoring, local devices or business applications.",
         bullets: ["AI SMART SECURITY · /ai-smart-security", "IoT & EDGE AI · /iot-edge-ai", "WEB & MOBILE PRODUCTS · /web-mobile-products"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Identity and access integration","text":"Biometric workflows can connect face recognition, fingerprint authentication, liveness detection and anti-spoofing to existing access-control systems, HR platforms and authorised databases. Design must account for enrollment, privacy, appropriate permissions, audit records and alternatives where needed.","bullets":["Face and fingerprint verification","Liveness detection and anti-spoofing","Attendance management","Access control and HR integration"]}
     ], cta: { label: "Discuss your biometric requirement", href: "/book-demo" }
   },
   "private-ai-assistants": {
@@ -761,7 +774,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT KNOWLEDGE WITH CONTROLLED AUTOMATION AND PRODUCT ENGINEERING.",
         text: "Private AI Assistants can be combined with Agentic Automation when approved tools and multi-step actions are required, or delivered through custom web and mobile products that fit the organisation's existing user experience.",
         bullets: ["AGENTIC AUTOMATION · /agentic-automation", "WEB & MOBILE PRODUCTS · /web-mobile-products", "BOOK A PRIVATE AI DEMO · /book-demo"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Approved enterprise knowledge in everyday work","text":"Using large language models (LLMs) and retrieval-augmented generation (RAG), private assistants can connect approved documents, policies, reports, databases and knowledge repositories. Employees can search, summarise reports and retrieve relevant records without manually navigating multiple sources, subject to access controls and answer evaluation.","bullets":["Enterprise document search","RAG-based knowledge retrieval","Intelligent summarisation","Private deployment and permission-aware access","Workflow integration"]}
     ], cta: { label: "Discuss your private AI requirement", href: "/book-demo" }
   },
   "agentic-automation": {
@@ -887,7 +901,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT AGENTS WITH PRIVATE KNOWLEDGE AND ENTERPRISE SOFTWARE.",
         text: "Agentic Automation can be paired with Private AI Assistants for grounded conversational access or custom software engineering when the workflow requires a purpose-built user interface, integration layer or operational platform.",
         bullets: ["PRIVATE AI ASSISTANTS · /private-ai-assistants", "CUSTOM SOFTWARE DEVELOPMENT · /services", "BOOK AN AUTOMATION DEMO · /book-demo"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Governed agents for business operations","text":"AI agents can interpret defined objectives, retrieve relevant information and coordinate authorised applications, databases and APIs. Example scopes include sales operations, email management, customer support and reporting, with validation, permission boundaries and human approval for important decisions.","bullets":["Multi-step workflow execution","CRM and ERP integration","Business process automation","Approval workflows and activity tracking"]}
     ], cta: { label: "Discuss your automation use case", href: "/book-demo" }
   },
   "iot-edge-ai": {
@@ -1010,7 +1025,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT EDGE SYSTEMS WITH VISION, SECURITY AND CUSTOM SOFTWARE.",
         text: "IoT and Edge AI can be paired with AI Smart Security for local video analysis or custom software engineering for dashboards, mobile tools and enterprise workflow integration.",
         bullets: ["AI SMART SECURITY · /ai-smart-security", "CUSTOM SOFTWARE DEVELOPMENT · /services", "BOOK AN EDGE AI DEMO · /book-demo"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Connected devices and intelligent edge computing","text":"Combine embedded firmware, sensors, cameras, machines, gateways and cloud connectivity to monitor conditions and process selected information near its source. Local inference can reduce unnecessary transfers and response delays, and suitable functions can continue during limited connectivity, depending on the architecture.","bullets":["IoT integration and embedded systems","Sensor monitoring and edge inference","Device management","Local processing and cloud connectivity"]}
     ], cta: { label: "Discuss your IoT and Edge AI use case", href: "/book-demo" }
   },
   "attention-minder": {
@@ -1178,7 +1194,8 @@ export const pages: Record<string, PageData> = {
         title: "CONNECT CUSTOM MODELS WITH EDGE, PRODUCTS AND OPERATIONAL SOFTWARE.",
         text: "Custom models can be combined with [IoT and Edge AI](/iot-edge-ai) for local inference, [AI Smart Security](/ai-smart-security) for computer-vision monitoring, and [web and mobile product engineering](/web-mobile-products) to deliver the result through an accessible workflow. Each capability has its own scope; the custom machine learning service focuses on dataset-specific modelling and ongoing model evaluation.",
         bullets: ["EDGE INFERENCE AND CONNECTED DEVICES", "VISION AND VIDEO ANALYTICS", "USER-FACING SOFTWARE AND APIS"]
-      }
+      },
+      {"eyebrow":"APPLICATIONS & KEY CAPABILITIES","title":"Model development around the business problem","text":"Evaluate available datasets, accuracy requirements, operational needs and the deployment environment before selecting an AI model. Data engineering, predictive analytics, computer vision, natural language processing and custom model development can support automation, forecasting and decision-making.","bullets":["Predictive analytics and custom ML models","Computer vision and NLP","Anomaly detection and forecasting","Model evaluation and MLOps"]}
     ],
     cta: { label: "Request an AI feasibility assessment", href: "/request-quote" }
   },
@@ -1433,7 +1450,7 @@ export const pages: Record<string, PageData> = {
     eyebrow: "AI-FIRST ENGINEERING SERVICES",
     title: "AI DEVELOPMENT, INTELLIGENT CCTV & AI AGENTS.",
     description: "Truefox AI builds custom AI and machine learning systems, AI-powered CCTV surveillance and video analytics, and secure enterprise AI agents, backed by software and cloud engineering.",
-    intro: "Truefox AI helps organisations build production-ready AI systems across three core specialisms: custom AI and machine learning development, AI-powered CCTV surveillance and video analytics, and governed AI agents. From feasibility and model evaluation to secure integration, deployment and monitoring, our team connects AI engineering with the software and infrastructure needed to operate it.",
+    intro: "Truefox AI helps organisations build production-ready AI systems across three core specialisms: custom AI and machine learning development, AI-powered CCTV surveillance and video analytics, and governed AI agents. From feasibility and model evaluation to secure integration, deployment and monitoring, our team connects AI engineering with the software and infrastructure needed to operate it. Our broader capabilities include biometric intelligence, private AI assistants, IoT and edge AI, web and mobile products, and research and prototyping.",
     kind: "services",
     cards: [
       { eyebrow: "01 · CORE AI", title: "AI & MACHINE LEARNING DEVELOPMENT", text: "Design, train, evaluate and deploy custom machine learning, computer-vision, NLP and predictive models with practical MLOps and business integration.", href: "/custom-ai-ml" },
@@ -1446,6 +1463,7 @@ export const pages: Record<string, PageData> = {
       { eyebrow: "08 · ENGINEERING", title: "RESEARCH & PROTOTYPING", text: "Validate data readiness, feasibility and technical risk through focused discovery and representative prototypes.", href: "/research-development" }
     ],
     sections: [
+      { eyebrow: "CONNECTED CAPABILITIES", title: "TECHNOLOGY THAT MOVES BUSINESS FORWARD.", text: "We combine artificial intelligence, software and connected systems to solve practical business and industry challenges. Select the capability that fits your operational problem, or combine multiple disciplines in one engineering engagement." },
       { eyebrow: "PRIMARY SPECIALISM", title: "CUSTOM AI & MACHINE LEARNING DEVELOPMENT", text: "We develop machine learning systems around real datasets and measurable decisions: forecasting, classification, anomaly detection, natural-language processing, computer vision and model APIs. Each project considers data quality, evaluation, monitoring and ongoing model operations. Explore [custom AI and ML development](/custom-ai-ml) or [request a project assessment](/request-quote).", bullets: ["DATA READINESS & FEASIBILITY", "CUSTOM MODEL DEVELOPMENT", "MODEL EVALUATION & MLOps", "PRODUCTION INTEGRATION"] },
       { eyebrow: "PRIMARY SPECIALISM", title: "AI-POWERED CCTV SURVEILLANCE & VIDEO ANALYTICS", text: "AI video analytics can help authorised security and operations teams review relevant events across existing camera feeds. Potential workflows include object or vehicle detection, defined-zone intrusion alerts, safety-event review and searchable event history. Feasibility depends on camera quality, lighting, integration and the operational environment; detection is not infallible. Read about [AI smart security and video analytics](/ai-smart-security).", bullets: ["CAMERA & VIDEO STREAM INTEGRATION", "CONFIGURABLE ZONE AND EVENT DETECTION", "REAL-TIME ALERTS & HUMAN REVIEW", "ACCESS CONTROLS, RETENTION & PRIVACY"] },
       { eyebrow: "PRIMARY SPECIALISM", title: "AI AGENT DEVELOPMENT & INTELLIGENT AUTOMATION", text: "We build bounded AI agents for business processes where approved APIs, knowledge and tools need to work together. Examples include document processing, ticket triage, internal reporting and approval preparation. Tool permissions, human checkpoints, validation, audit logs and recovery paths are essential. Explore [AI agent development and automation](/agentic-automation).", bullets: ["TOOL-CALLING & API INTEGRATION", "MULTI-STEP WORKFLOW ORCHESTRATION", "RAG & APPROVED KNOWLEDGE ACCESS", "HUMAN APPROVAL & AUDITABILITY"] },
@@ -1552,6 +1570,9 @@ export const pages: Record<string, PageData> = {
       { eyebrow: "QUALITY", title: "QA, SECURITY & RELIABILITY", text: "Validates performance, resilience, data protection, access controls and production readiness." },
       { eyebrow: "ADOPTION", title: "DELIVERY & SUPPORT", text: "Guides rollout, documentation, training, monitoring and continuous improvement after launch." }
     ],
+    sections: [
+      { eyebrow: "CEO / FOUNDER", title: "Dr. Anoop T. R.", text: "Dr. Anoop T. R., founder and CEO of Truefox AI, is an AI researcher and engineer specialising in artificial intelligence, computer vision, machine learning and embedded systems. His company profile describes over a decade of experience, including research at the University of Waterloo in Canada, and leadership of AI projects in medical imaging, intelligent surveillance and analytics." }
+    ],
     cta: { label: "Explore careers", href: "/careers" }
   },
   "why-choose-us": {
@@ -1583,11 +1604,14 @@ export const pages: Record<string, PageData> = {
     cards: [
       { eyebrow: "01", title: "LAYMOON INC.", text: "Client engagement" },
       { eyebrow: "02", title: "STONEY LAKE", text: "Client engagement" },
-      { eyebrow: "03", title: "VCARE FLOORING", text: "Client engagement" },
+      { eyebrow: "03", title: "VCARE FLOORING SOLUTIONS", text: "Client engagement" },
       { eyebrow: "04", title: "AL RABEAH WATER FACTORY", text: "Industrial automation" },
       { eyebrow: "05", title: "TEQNIA INC.", text: "Technology engagement" },
       { eyebrow: "06", title: "K&S FOOD INC.", text: "Computer vision for food manufacturing" },
-      { eyebrow: "07", title: "WOW BRAIDS", text: "Cosmetic dispensing machine engineering" }
+      { eyebrow: "07", title: "WOW BRAIDS", text: "Cosmetic dispensing machine engineering" },
+      { eyebrow: "08", title: "UNIVERSITY OF WATERLOO", text: "Organisation listed in our company brochure; specific engagement details are not published." },
+      { eyebrow: "09", title: "CHEMMANUR INTERNATIONAL GROUP", text: "Organisation listed in our company brochure; specific engagement details are not published." },
+      { eyebrow: "10", title: "JNP QATAR", text: "Organisation listed in our company brochure; specific engagement details are not published." }
     ],
     sections: [
       { title: "TECHNOLOGY PARTNERSHIPS", text: "We collaborate with cloud, hardware, data, security and specialist technology providers when shared expertise creates a stronger, better-integrated solution." },
