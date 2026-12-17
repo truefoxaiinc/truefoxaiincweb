@@ -1,14 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "@/components/Icons";
-import { Reveal, Stagger, StaggerItem } from "@/components/Animated";
-import VideoHero from "@/components/VideoHero";
-import { solutions } from "@/data/site";
+import EditorialBlogCard from "@/components/EditorialBlogCard";
+import type { BlogPost } from "@/lib/cms";
+import { blogSummary } from "@/lib/blog-discovery";
+import { solutions, site } from "@/data/site";
+import { attentionMinderImagePath } from "@/data/attention-minder";
 
-const capabilityTags = ["COMPUTER VISION", "GENERATIVE AI", "AGENTIC SYSTEMS", "BIOMETRICS", "EDGE AI", "IOT", "MLOPS", "DIGITAL PRODUCTS"];
 const industries = [
   ["01", "SECURITY & CRITICAL OPERATIONS", "Situational awareness, identity intelligence and governed response for environments where every decision matters."],
   ["02", "MANUFACTURING & INDUSTRIAL SYSTEMS", "Visual inspection, anomaly detection and predictive insight for safer, more resilient operations."],
@@ -31,148 +29,158 @@ const faqs = [
   ["DOES TRUEFOX AI WORK WITH INTERNATIONAL CLIENTS?", "Yes. Truefox AI supports clients internationally through an integrated team operating across Canada and India, with a delivery model designed for close collaboration from discovery through long-term improvement."]
 ];
 
-function KineticStatement() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x1 = useTransform(scrollYProgress, [0, 1], ["4%", "-10%"]);
-  const x2 = useTransform(scrollYProgress, [0, 1], ["-8%", "7%"]);
-  return (
-    <section className="kinetic-section" ref={ref} aria-label="Truefox AI approach">
-      <motion.p style={reduce ? undefined : { x: x1 }}>BEYOND DEMOS. <strong>BUILT FOR REALITY.</strong></motion.p>
-      <motion.p style={reduce ? undefined : { x: x2 }}><strong>FROM SIGNAL </strong>TO DECISION TO ACTION.</motion.p>
-    </section>
-  );
-}
-
-export default function HomePage() {
-  const reduce = useReducedMotion();
-  return (
-    <main id="main-content">
-      <VideoHero />
-
-      <section className="signal-rail" aria-label="Core capabilities">
-        <div className="signal-label"><span>CORE CAPABILITIES</span><i /></div>
-        <div className="signal-track-wrap">
-          <motion.div className="signal-track" animate={reduce ? undefined : { x: ["0%", "-50%"] }} transition={{ repeat: Infinity, duration: 32, ease: "linear" }}>
-            {[...capabilityTags, ...capabilityTags].map((tag, index) => <span key={`${tag}-${index}`}>{tag}<i /></span>)}
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="section manifesto-section">
-        <div className="shell manifesto-grid">
-          <Reveal className="manifesto-index">
-            <span>01 / PURPOSE</span>
-            <Link href="/about" className="text-link">HOW WE THINK<ArrowUpRight /></Link>
-          </Reveal>
-          <Reveal className="manifesto-copy" delay={0.08}>
-            <p className="eyebrow">BUILT FOR THE REAL WORLD</p>
-            <h2>WE BUILD INTELLIGENCE
-              THAT EARNS ITS PLACE
-              IN THE REAL WORLD.</h2>
-            <div className="manifesto-bottom">
-              <p>Truefox AI is an AI engineering company with a Home Office in Canada and a Branch in India, bringing strategy, design and engineering together to create intelligent products for real operational needs. Our work spans custom AI development, AI consulting, computer vision, private AI, governed agents, connected systems and digital products—built to be trusted, usable and maintainable. Explore our <Link href="/services">AI development services</Link>.</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <KineticStatement />
-
-      <section className="section bento-section">
-        <div className="shell">
-          <Reveal className="cinematic-heading">
-            <div><span className="eyebrow">02 / CAPABILITIES</span><h2>SPECIALISED BY DESIGN. CONNECTED BY NATURE.</h2></div>
-            <p>Engage us for one focused capability—or bring them together into an intelligent platform built around the way your operation works.</p>
-          </Reveal>
-          <Stagger className="capability-bento">
-            {solutions.map((item, index) => (
-              <StaggerItem className={`capability-cell cell-${index + 1}`} key={item.title}>
-                <Link href={item.href || "/services"} className="capability-card">
-                  <div className="capability-card-anim">
-                    <div className="capability-copy"><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.text}</p><b>Explore<ArrowUpRight /></b></div>
-                  </div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      <section className="section systems-section">
-        <div className="shell systems-layout">
-          <div className="systems-sticky">
-            <Reveal><span className="eyebrow">03 / APPLIED SYSTEMS</span><h2>CONTEXT ISN’T A CONSTRAINT.
-              IT’S WHERE GOOD AI BEGINS.</h2><p>We shape every system around its users, infrastructure and data—balancing speed, governance and accuracy according to what is truly at stake.</p><Link href="/case-studies" className="button button-glass">View case studies<ArrowUpRight /></Link></Reveal>
-          </div>
-          <div className="system-stories">
-            {[
-              ["VISION INTELLIGENCE", "SEE WHAT’S HAPPENING. KNOW WHAT TO DO NEXT.", "We turn live video, images and sensor data into meaningful events, actionable alerts and traceable evidence—while keeping people in control of every critical decision.", ["DETECT", "TRACK", "INSPECT", "RESPOND"]],
+const systems = [
+["VISION INTELLIGENCE", "SEE WHAT’S HAPPENING. KNOW WHAT TO DO NEXT.", "We turn live video, images and sensor data into meaningful events, actionable alerts and traceable evidence—while keeping people in control of every critical decision.", ["DETECT", "TRACK", "INSPECT", "RESPOND"]],
               ["KNOWLEDGE INTELLIGENCE", "TURN WHAT YOUR ORGANISATION KNOWS INTO WHAT YOUR PEOPLE CAN USE.", "We connect approved enterprise knowledge to secure AI assistants—delivering grounded answers, visible sources and role-aware access wherever work happens.", ["RETRIEVE", "VERIFY", "CONTROL", "EVALUATE"]],
               ["AGENT INTELLIGENCE", "MOVE WORK FORWARD. KEEP PEOPLE IN CONTROL.", "Our AI agents coordinate tools, information and multi-step workflows—while permissions, approvals, execution history and exceptions remain visible at every stage.", ["CONNECT", "APPROVE", "AUDIT", "HAND OFF"]],
               ["EDGE INTELLIGENCE", "THINK CLOSER TO THE SIGNAL. ACT WITHOUT THE DELAY.", "We bring intelligence to devices, sensors and gateways—enabling faster decisions, resilient operations and privacy-conscious processing wherever the work happens.", ["SENSE", "INFER", "CONNECT", "MANAGE"]]
-            ].map(([label, title, text, tags], index) => (
-              <Reveal className="system-story" key={label as string}>
-                <div className="system-story-head"><span>0{index + 1}</span><b>{label as string}</b></div>
-                <h3>{title as string}</h3><p>{text as string}</p>
-                <div>{(tags as string[]).map(tag => <span key={tag}>{tag}</span>)}</div>
-              </Reveal>
-            ))}
+] as const;
+
+const systemLinks = ["/ai-smart-security", "/private-ai-assistants", "/agentic-automation", "/iot-edge-ai"] as const;
+const capabilityGroups = [
+  { label: "Observe & verify", items: [0, 1], detail: "Vision, identity and operational awareness" },
+  { label: "Understand & act", items: [2, 3], detail: "Grounded knowledge and governed workflows" },
+  { label: "Connect & engineer", items: [4, 5], detail: "Intelligence across devices, data and infrastructure" },
+  { label: "Build & validate", items: [6, 7], detail: "Digital products and evidence-led research" }
+] as const;
+
+function SectionHeading({ id, label, title, text }: { id: string; label: string; title: string; text: string }) {
+  return <div className="home-redesign-heading"><div><span className="eyebrow">{label}</span><h2 id={id}>{title}</h2></div><p>{text}</p></div>;
+}
+
+function ProjectActions({ secondary = "/services", secondaryLabel = "Explore services" }: { secondary?: string; secondaryLabel?: string }) {
+  return <div className="home-redesign-actions">
+    <Link href="/request-quote" className="button button-primary">Discuss your project <ArrowUpRight /></Link>
+    <Link href={secondary} className="button button-ghost">{secondaryLabel} <ArrowUpRight /></Link>
+  </div>;
+}
+
+export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
+  return (
+    <main id="main-content" className="home-redesign">
+      <section className="home-redesign-hero" aria-labelledby="home-hero-title">
+        <div className="shell home-redesign-shell">
+          <div className="home-redesign-hero-grid">
+            <div className="home-redesign-hero-copy">
+              <span className="eyebrow">Global AI product engineering</span>
+              <h1 id="home-hero-title">Intelligence engineered <em>for reality.</em></h1>
+              <p className="home-redesign-lede">Truefox AI designs and builds custom AI, computer vision, private AI, agentic automation, connected devices and digital products around the way real organisations work.</p>
+              <ProjectActions />
+              <div className="home-redesign-hero-foot"><span>Home Office · <Link href="/kitchener">Kitchener, Canada</Link></span><span>Branch · <Link href="/kochi">Kochi, India</Link></span></div>
+            </div>
+            <div className="home-redesign-hero-visual">
+              <div className="home-redesign-visual-head"><span>TRUEFOX AI / ENGINEERING</span><span>01 — 03</span></div>
+              <div className="home-redesign-poster">
+                <Image src="/media/video-poster-4k.webp" alt="Abstract Truefox AI network illustration" fill sizes="(max-width: 900px) 100vw, 48vw" priority />
+                <div className="home-redesign-poster-caption"><span>Conceptual illustration</span><strong>From signal to decision to action.</strong></div>
+              </div>
+              <div className="home-redesign-signal-grid">
+                {[["01","Perceive","Vision & sensing"],["02","Understand","AI & knowledge"],["03","Transform","Systems & workflows"]].map(([number,title,description])=><div key={number}><span>{number}</span><b>{title}</b><small>{description}</small></div>)}
+              </div>
+              <details className="home-redesign-film">
+                <summary>Watch our brand film <span aria-hidden="true">＋</span></summary>
+                <video controls muted playsInline preload="none" poster="/media/video-poster-4k.webp" aria-label="Truefox AI brand film">
+                  <source src="/media/truefox-ai-1080.mp4" type="video/mp4" />
+                  Your browser does not support embedded video.
+                </video>
+              </details>
+            </div>
+          </div>
+          <div className="home-redesign-proof-strip" aria-label="Truefox engineering approach">
+            <div><strong>{solutions.length}</strong><span>Connected capabilities</span></div><div><strong>{site.offices.length}</strong><span>Operating regions</span></div><div><strong>05</strong><span>Delivery stages</span></div><div><strong>01</strong><span>Integrated delivery team</span></div>
           </div>
         </div>
       </section>
 
-      <section className="section industries-section">
-        <div className="shell">
-          <Reveal className="cinematic-heading"><div><span className="eyebrow">04 / INDUSTRIES</span><h2>WE REUSE WHAT WORKS. NEVER THE ASSUMPTIONS.</h2></div><p>Every industry operates differently. We apply proven engineering foundations while designing around each domain’s workflows, risks, regulations and evidence requirements.</p></Reveal>
-          <div className="industry-list">
-            {industries.map(([number, title, text]) => (
-              <Reveal className="industry-row" key={title}><span>{number}</span><h3>{title}</h3><p>{text}</p><i><ArrowUpRight /></i></Reveal>
-            ))}
+      <section id="home-capabilities" className="home-redesign-section" aria-labelledby="home-capabilities-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-capabilities-title" label="01 / Capabilities" title="One team. Connected intelligence." text="Engage us for one focused capability or combine them into a complete platform designed around your operation." />
+          <div className="home-redesign-capability-grid">
+            {capabilityGroups.map((group, index)=><div className="home-redesign-capability-group" key={group.label}>
+              <div className="home-redesign-group-head"><span>0{index+1} / {group.label}</span><p>{group.detail}</p></div>
+              {group.items.map(itemIndex=>{
+                const item=solutions[itemIndex];
+                return <article key={item.title}><Link href={item.href || "/services"} className="home-redesign-capability-card">
+                  <div className="home-redesign-card-index"><span>{item.eyebrow}</span><ArrowUpRight /></div><h3>{item.title}</h3><p>{item.text}</p><span className="home-redesign-inline-link">Explore capability</span>
+                </Link></article>;
+              })}
+            </div>)}
+          </div>
+          <div className="home-redesign-section-actions"><Link href="/services" className="button button-ghost">View all services <ArrowUpRight /></Link><Link href="/about" className="home-redesign-inline-link">About Truefox AI <ArrowUpRight /></Link></div>
+        </div>
+      </section>
+
+      <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-systems-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-systems-title" label="02 / Applied systems" title="Built beyond the demo." text="We shape systems around users, infrastructure, data and operating conditions—balancing speed, governance and accuracy." />
+          <div className="home-redesign-systems-grid">
+            {systems.map(([label,title,text,tags],index)=><article className="home-redesign-system-card" key={label}>
+              <div className="home-redesign-system-top"><span>0{index+1}</span><span>{label}</span></div>
+              <h3>{title}</h3><p>{text}</p><ul className="home-redesign-tags" aria-label="Engineering considerations">{tags.map(tag=><li key={tag}>{tag}</li>)}</ul>
+              <Link href={systemLinks[index]} className="home-redesign-inline-link">Explore {label.toLowerCase()} <ArrowUpRight /></Link>
+            </article>)}
+          </div>
+          <div className="home-redesign-section-actions"><Link href="/case-studies" className="button button-ghost">Explore selected work <ArrowUpRight /></Link><Link href="/clients-partners" className="home-redesign-inline-link">Clients & partners <ArrowUpRight /></Link></div>
+        </div>
+      </section>
+
+      <section className="home-redesign-section" aria-labelledby="home-industries-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-industries-title" label="03 / Industries" title="Intelligence in context." text="We reuse sound engineering foundations while designing for each domain’s workflows, risks, regulations and evidence requirements." />
+          <div className="home-redesign-industry-grid">
+            {industries.map(([number,title,text])=><article className="home-redesign-industry" key={title}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}
           </div>
         </div>
       </section>
 
-      <section className="section process-cinematic">
-        <div className="shell">
-          <Reveal className="cinematic-heading"><div><span className="eyebrow">05 / DELIVERY</span><h2>PROVE WHAT MATTERS. THEN BUILD IT TO LAST.</h2></div><p>We turn operational questions into testable ideas, working systems and measurable outcomes—reducing uncertainty at every step toward production.</p></Reveal>
-          <div className="process-timeline">
-            {process.map(([label, title, text], index) => (
-              <Reveal className="process-step" key={label} delay={Math.min(index * 0.04, 0.15)}><span>0{index + 1}</span><div><b>{label}</b><h3>{title}</h3><p>{text}</p></div></Reveal>
-            ))}
+      <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-delivery-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-delivery-title" label="04 / Delivery" title="From first question to production." text="Prove what matters before scaling. Build for security, governance, observability, maintainability and adoption." />
+          <ol className="home-redesign-process">{process.map(([label,title,text],index)=><li key={label}><span className="home-redesign-step-number">0{index+1}</span><span className="home-redesign-step-label">{label}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+          <div className="home-redesign-section-actions"><Link href="/research-development" className="button button-ghost">Start with feasibility <ArrowUpRight /></Link><Link href="/why-choose-us" className="home-redesign-inline-link">Why Truefox AI <ArrowUpRight /></Link></div>
+        </div>
+      </section>
+
+      <section className="home-redesign-section" aria-labelledby="home-product-title">
+        <div className="shell home-redesign-shell">
+          <div className="home-redesign-product">
+            <div className="home-redesign-product-visual"><Image src={attentionMinderImagePath} alt="Attention Minder app icon" width={1024} height={1024} sizes="(max-width: 760px) 180px, 240px" /><span>TRUEFOX AI · DIGITAL WELLBEING</span></div>
+            <div className="home-redesign-product-copy"><span className="eyebrow">05 / Product spotlight</span><h2 id="home-product-title">Attention Minder.</h2><p>Understand attention patterns, build healthier focus habits and follow progress through guided assessments, personalised training and practical activities.</p>
+              <div className="home-redesign-actions"><Link href="/attention-minder" className="button button-primary">Explore Attention Minder <ArrowUpRight /></Link><Link href="/products" className="button button-ghost">All products <ArrowUpRight /></Link></div>
+              <p className="home-redesign-note">For personal awareness and everyday wellbeing; not a medical diagnosis or a replacement for professional medical advice.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="global-cinematic">
-        <div className="global-lines" aria-hidden="true" />
-        <div className="shell global-stage">
-              <Reveal className="global-copy"><span className="eyebrow">06 / GLOBAL DELIVERY</span><h2>Close to the challenge.<br />Connected through the build.<br /><em>Committed beyond launch.</em></h2><p>Our teams across Canada and India bring strategy, design and engineering into one continuous partnership—turning early questions into dependable products that keep improving in the real world.</p><Link href="/contact" className="button button-primary">Connect with our team<ArrowUpRight /></Link><Link href="/kitchener" className="text-link">Explore our Kitchener Home Office<ArrowUpRight /></Link></Reveal>
-          <Reveal className="world-interface" delay={0.12}>
-            <div className="world-ring ring-1" /><div className="world-ring ring-2" /><div className="world-ring ring-3" />
-            <div className="world-core"><b>ONE TEAM</b><span>END-TO-END<br />DELIVERY</span></div>
-            <div className="world-node node-canada"><i /><span><b>KITCHENER</b>CANADA HQ</span></div>
-            <div className="world-node node-india"><i /><span><b>INDIA</b>ENGINEERING</span></div>
-            <div className="world-node node-global"><i /><span><b>WORLDWIDE</b>ENGAGEMENTS</span></div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section answer-section">
-        <div className="shell answer-layout">
-          <Reveal className="answer-intro"><span className="eyebrow">07 / COMMON QUESTIONS</span><h2>The questions worth answering early.</h2><p>Straight answers about what we build, how we work and what it takes to move from an idea to a dependable system.</p><Link href="/faq" className="text-link">View all FAQs<ArrowUpRight /></Link></Reveal>
-          <div className="answer-list">
-            {faqs.map(([question, answer], index) => (
-              <Reveal key={question} delay={Math.min(index * 0.03, 0.12)}><details className="answer-item" open={index === 0}><summary><span>0{index + 1}</span><h3>{question}</h3><i /></summary><p>{answer}</p></details></Reveal>
-            ))}
+      <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-global-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-global-title" label="06 / Global delivery" title="Close to the challenge. Connected through the build." text="Truefox AI brings strategy, research, design and engineering together across Canada and India to support international organisations." />
+          <div className="home-redesign-office-grid">
+            <article><span className="home-redesign-label">HOME OFFICE · CANADA</span><h3>Kitchener, Ontario</h3><p>Client strategy, collaboration and delivery leadership.</p><Link href="/kitchener" className="home-redesign-inline-link">Explore our Kitchener Home Office <ArrowUpRight /></Link></article>
+            <article><span className="home-redesign-label">BRANCH · INDIA</span><h3>Kochi, Kerala</h3><p>AI research, product engineering and technical support.</p><Link href="/kochi" className="home-redesign-inline-link">Explore our Kochi Branch <ArrowUpRight /></Link></article>
           </div>
+          <div className="home-redesign-section-actions"><Link href="/contact" className="button button-primary">Connect with our team <ArrowUpRight /></Link><Link href="/team" className="home-redesign-inline-link">Meet the team <ArrowUpRight /></Link></div>
         </div>
       </section>
 
-      <section className="final-cta">
-        <div className="final-cta-media" aria-hidden="true"><video autoPlay muted loop playsInline preload="none" poster="/media/video-poster-4k.webp"><source src="/media/truefox-ai-1080.mp4" type="video/mp4" /></video></div>
-        <div className="shell final-cta-content"><Reveal><span className="eyebrow">YOUR NEXT SYSTEM</span><h2>From operational challenge<br />to intelligent system.</h2><p>Bring us the workflow that slows you down, the decision that needs better information or the idea that deserves to become real. We’ll help determine what to build—and how to move forward with confidence.</p><div><Link href="/request-quote" className="button button-primary">Discuss your project<ArrowUpRight /></Link></div></Reveal></div>
+      <section className="home-redesign-section" aria-labelledby="home-insights-title">
+        <div className="shell home-redesign-shell">
+          <SectionHeading id="home-insights-title" label="07 / Engineering insights" title="Practical thinking for real-world AI." text="Explore engineering perspectives on deployment, evaluation and the decisions behind dependable intelligent systems." />
+          {insights.length>0 && <div className="editorial-card-grid home-redesign-insights">{insights.map(post=><EditorialBlogCard post={blogSummary(post)} key={post.id} />)}</div>}
+          <div className="home-redesign-section-actions"><Link href="/blog" className="button button-ghost">Explore all articles <ArrowUpRight /></Link></div>
+        </div>
+      </section>
+
+      <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-faq-title">
+        <div className="shell home-redesign-shell home-redesign-faq-grid">
+          <div><span className="eyebrow">08 / Common questions</span><h2 id="home-faq-title">The questions worth answering early.</h2><p>What we build, how we work and how to move from an idea to a dependable system.</p><Link href="/faq" className="home-redesign-inline-link">View all FAQs <ArrowUpRight /></Link></div>
+          <div className="home-redesign-faq-list">{faqs.map(([question,answer],index)=><details key={question} open={index===0}><summary><span>{question}</span><span className="home-redesign-faq-icon" aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section className="home-redesign-cta" aria-labelledby="home-cta-title">
+        <div className="shell home-redesign-shell home-redesign-cta-inner"><div><span className="eyebrow">Your next system</span><h2 id="home-cta-title">From operational challenge to intelligent system.</h2><p>Bring us the workflow that slows you down, the decision that needs better information or the idea that deserves to become real. We’ll help determine what to build and how to move forward.</p></div><ProjectActions secondary="/book-demo" secondaryLabel="Book a demo" /></div>
       </section>
     </main>
   );
