@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { PageData } from "@/data/site";
 import type { BlogPost } from "@/lib/cms";
 import RelatedBlogs from "@/components/RelatedBlogs";
+import ServiceGuide from "@/components/ServiceGuide";
 import { PageEntityGraph } from "@/components/seo/JsonLd";
 import CapabilityRelatedLinks from "@/components/CapabilityRelatedLinks";
 
@@ -59,7 +60,9 @@ export default function ResearchDevelopmentPage({ page, relatedPosts = [] }: { p
         ))}
       </section>
 
-      <div className="shell policy-layout">
+      <ServiceGuide slug={page.slug} />
+
+      <div id="service-technical-details" className="shell policy-layout">
         <aside className="policy-toc">
           <strong>Explore the capability</strong>
           <nav aria-label="R&D page contents">
