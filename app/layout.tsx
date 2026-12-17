@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./premium-public.css";
+import { Manrope } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import { GlobalEntityGraph } from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 import { homeTitle, homeDescription, publicRobots } from "@/lib/seo";
+
+// Share the same self-hosted variable font across public pages.
+const publicFont = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-home-manrope", preload: true });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -36,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GoogleAnalytics />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <GlobalEntityGraph />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome publicFontClass={publicFont.variable}>{children}</SiteChrome>
       </body>
     </html>
   );

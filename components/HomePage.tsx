@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Manrope } from "next/font/google";
 import { ArrowUpRight } from "@/components/Icons";
 import EditorialBlogCard from "@/components/EditorialBlogCard";
 import type { BlogPost } from "@/lib/cms";
@@ -8,9 +7,6 @@ import { blogSummary } from "@/lib/blog-discovery";
 import { solutions, site } from "@/data/site";
 import { attentionMinderImagePath } from "@/data/attention-minder";
 import HomeTechnicalArt, { HeroArtwork, type HomeArtKind } from "@/components/HomeTechnicalArt";
-
-// One self-hosted variable font for the homepage; no browser-time Google font request.
-const homeFont = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-home-manrope", preload: true });
 
 const industries = [
   ["01", "SECURITY & CRITICAL OPERATIONS", "Situational awareness, identity intelligence and governed response for environments where every decision matters."],
@@ -67,7 +63,7 @@ function ProjectActions({ secondary = "/services", secondaryLabel = "Explore ser
 
 export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
   return (
-    <main id="main-content" className={`home-redesign home-premium ${homeFont.variable}`}>
+    <main id="main-content" className="home-redesign home-premium">
       <section className="home-redesign-hero premium-hero" aria-labelledby="home-hero-title">
         <div className="premium-hero-backdrop"><Image src="/media/video-poster-4k.webp" alt="" fill sizes="100vw" priority /></div>
         <div className="shell home-redesign-shell premium-hero-inner">

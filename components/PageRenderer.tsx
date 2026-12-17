@@ -3,9 +3,9 @@ import Image from "next/image";
 import type { PageData } from "@/data/site";
 import { attentionMinderDownload, attentionMinderGooglePlayUrl, attentionMinderImagePath } from "@/data/attention-minder";
 import { ArrowUpRight } from "@/components/Icons";
-import { Reveal, Stagger, StaggerItem } from "@/components/Animated";
+import type { PropsWithChildren } from "react";
+import HomeTechnicalArt, { type HomeArtKind } from "@/components/HomeTechnicalArt";
 import LeadForm from "@/components/LeadForm";
-import InnerHeroMedia from "@/components/InnerHeroMedia";
 import { PageEntityGraph } from "@/components/seo/JsonLd";
 import AttentionMinderPolicyPage from "@/components/AttentionMinderPolicyPage";
 
@@ -18,6 +18,25 @@ import AttentionMinderLaunch from "@/components/AttentionMinderLaunch";
 import ResearchDevelopmentPage from "@/components/ResearchDevelopmentPage";
 import AiSmartSecurityPage from "@/components/AiSmartSecurityPage";
 import CapabilityRelatedLinks, { capabilitySlugs } from "@/components/CapabilityRelatedLinks";
+
+// Keep public marketing content visible in initial HTML, including with JavaScript disabled.
+function StaticBlock({ children, className = "" }: PropsWithChildren<{ className?: string; delay?: number }>) {
+  return <div className={className}>{children}</div>;
+}
+const Reveal = StaticBlock;
+const Stagger = StaticBlock;
+const StaggerItem = StaticBlock;
+
+const capabilityArt: Record<string, HomeArtKind> = {
+  "/ai-smart-security": "vision",
+  "/biometric-intelligence": "identity",
+  "/private-ai-assistants": "knowledge",
+  "/agentic-automation": "agents",
+  "/iot-edge-ai": "edge",
+  "/custom-ai-ml": "models",
+  "/web-mobile-products": "product",
+  "/research-development": "research"
+};
 
 function renderInternalLinks(text: string) {
   return text.split(/(\[[^\]]+\]\(\/[a-z0-9-/?=&]+\))/i).map((part, index) => {
@@ -34,6 +53,7 @@ function CardGrid({ page }: { page: PageData }) {
         <StaggerItem key={`${card.title}-${index}`}>
           <article className="content-card cinematic-card">
             <div className="content-card-top"><span>{card.eyebrow || String(index + 1).padStart(2, "0")}</span><i>{String(index + 1).padStart(2, "0")}</i></div>
+            {page.kind !== "proof" && card.href && capabilityArt[card.href] && <div className="premium-route-card-art"><HomeTechnicalArt kind={capabilityArt[card.href]} /></div>}
             <h3>{card.title}</h3>
             <p>{card.text}</p>
             {card.meta && <small>{card.meta}</small>}
@@ -89,10 +109,10 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
   if (page.slug === "ai-smart-security") return <AiSmartSecurityPage page={page} relatedPosts={relatedPosts} />;
   const formIntent = page.slug === "request-quote" ? "quote" : page.slug === "book-demo" ? "demo" : "contact";
   return (
-    <main id="main-content">
+    <main id="main-content" className="premium-standard-page" data-page-kind={page.kind} data-page-slug={page.slug}>
       <PageEntityGraph slug={page.slug} title={page.title} description={page.description} eyebrow={page.navLabel} kind={page.kind} cards={page.cards} sections={page.sections} />
-      <section className={`inner-hero cinematic-inner-hero${page.slug === "request-quote" ? " request-quote-hero" : page.slug === "about" ? " about-hero" : page.slug === "why-choose-us" ? " why-choose-us-hero" : page.slug === "careers" ? " careers-hero" : page.slug === "products" ? " products-hero" : page.slug === "services" ? " services-hero" : page.slug === "book-demo" ? " book-demo-hero" : page.slug === "clients-partners" ? " partnerships-hero" : page.slug === "case-studies" ? " case-studies-hero" : page.slug === "faq" ? " faq-hero" : page.slug === "support" ? " support-hero" : page.slug === "contact" ? " contact-hero" : page.slug === "privacy-policy" ? " privacy-policy-hero" : page.slug === "terms-and-conditions" ? " terms-hero" : page.slug === "team" ? " team-hero" : page.slug === "blog" ? " blog-hero" : ""}`}>
-        <InnerHeroMedia />
+      <section className={`inner-hero cinematic-inner-hero premium-inner-hero${page.slug === "request-quote" ? " request-quote-hero" : page.slug === "about" ? " about-hero" : page.slug === "why-choose-us" ? " why-choose-us-hero" : page.slug === "careers" ? " careers-hero" : page.slug === "products" ? " products-hero" : page.slug === "services" ? " services-hero" : page.slug === "book-demo" ? " book-demo-hero" : page.slug === "clients-partners" ? " partnerships-hero" : page.slug === "case-studies" ? " case-studies-hero" : page.slug === "faq" ? " faq-hero" : page.slug === "support" ? " support-hero" : page.slug === "contact" ? " contact-hero" : page.slug === "privacy-policy" ? " privacy-policy-hero" : page.slug === "terms-and-conditions" ? " terms-hero" : page.slug === "team" ? " team-hero" : page.slug === "blog" ? " blog-hero" : ""}`}>
+        {page.kind !== "legal" && page.kind !== "form" && page.kind !== "contact" && <div className="premium-route-backdrop" aria-hidden="true"><Image src="/media/video-poster-4k.webp" alt="" fill sizes="100vw" /></div>}
         <div className="shell inner-hero-content">
           <Reveal className="inner-copy">
             <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>{page.navLabel}</b></nav>
@@ -101,7 +121,8 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
             <p>{page.intro}</p>
             {page.cta && page.slug !== "careers" && <Link className="button button-primary" href={page.cta.href}>{page.cta.label}<ArrowUpRight /></Link>}
           </Reveal>
-          <Reveal className="inner-console" delay={0.12}>
+          <Reveal className="inner-console premium-route-console" delay={0.12}>
+            {capabilityArt["/" + page.slug] && <div className="premium-route-hero-art"><HomeTechnicalArt kind={capabilityArt["/" + page.slug]} /></div>}
             {page.slug === "request-quote" ? (
               <>
                 <div><span>WHAT HAPPENS NEXT</span></div>
@@ -200,7 +221,7 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
               </>
             ) : (
               <>
-                <div><span>PAGE SIGNAL</span><b>0{Math.max(1, page.navLabel.length % 9)}</b></div>
+                <div><span>{page.eyebrow}</span></div>
                 <p>{page.description}</p>
                 <ul><li>Home Office · Canada</li><li>Branch · India</li><li>International delivery</li></ul>
               </>
