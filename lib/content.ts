@@ -28,9 +28,9 @@ export function publishedBlogPosts(data: Pick<CmsData, "posts"> | undefined): Bl
     titles.add(title);
     return true;
   }).map((post) => {
-    // The eight checked-in field guides use versioned, editorially approved covers,
-    // even when the API still returns the original SVG references.
-    const local = (localCms.posts as BlogPost[]).find((entry) => entry.slug === post.slug && entry.id.startsWith("guide-") && entry.imageUrl === `/images/blog/${entry.slug}-cover.webp`);
+    // Published articles with checked-in branded covers keep those image fields
+    // even when the remote CMS returns older or missing cover references.
+    const local = (localCms.posts as BlogPost[]).find((entry) => entry.slug === post.slug && entry.status === "published" && entry.imageUrl === `/images/blog/${entry.slug}-cover.webp`);
     return local ? { ...post, imageUrl: local.imageUrl, imageAlt: local.imageAlt, imageWidth: local.imageWidth, imageHeight: local.imageHeight } : post;
   }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
