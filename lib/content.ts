@@ -2,6 +2,7 @@ import { apiUrl } from "@/lib/api";
 import type { BlogPost, CmsData } from "@/lib/cms";
 import localCms from "@/data/cms.json";
 import { isCanonicalSlug } from "@/lib/seo-policy";
+import { applyBlogEditorialRevision, blogReadingTime } from "@/lib/blog-editorial";
 
 export async function getCmsData(): Promise<CmsData | undefined> {
   try {
@@ -31,7 +32,9 @@ export function publishedBlogPosts(data: Pick<CmsData, "posts"> | undefined): Bl
     // Published articles with checked-in branded covers keep those image fields
     // even when the remote CMS returns older or missing cover references.
     const local = (localCms.posts as BlogPost[]).find((entry) => entry.slug === post.slug && entry.status === "published" && entry.imageUrl === `/images/blog/${entry.slug}-cover.webp`);
-    return local ? { ...post, imageUrl: local.imageUrl, imageAlt: local.imageAlt, imageWidth: local.imageWidth, imageHeight: local.imageHeight } : post;
+    const editorial = applyBlogEditorialRevision(post, local);
+    const revised = local ? { ...editorial, imageUrl: local.imageUrl, imageAlt: local.imageAlt, imageWidth: local.imageWidth, imageHeight: local.imageHeight } : editorial;
+    return { ...revised, readTime: blogReadingTime(revised.content) };
   }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 

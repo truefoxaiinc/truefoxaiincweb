@@ -13,6 +13,8 @@ function renderInternalLinks(text: string) {
 }
 import { site } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
+import { validModifiedDate } from "@/lib/seo-policy";
+import { blogContentBlocks, blogReferences, blogSeoTitle } from "@/lib/blog-editorial";
 import { getCmsData, getPublishedBlogPost, publishedBlogPosts } from "@/lib/content";
 
 type Props = { params: Promise<{ postSlug: string }> };
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedBlogPost((await params).postSlug);
   if (!post) notFound();
   return createPageMetadata({
-    path: `/blog/${post.slug}`, title: `${post.title} | ${site.name}`, description: post.excerpt,
+    path: `/blog/${post.slug}`, title: blogSeoTitle(post, `${post.title} | ${site.name}`), description: post.excerpt,
     image: post.imageUrl, imageAlt: post.imageAlt || post.title, imageWidth: post.imageWidth, imageHeight: post.imageHeight,
     article: { publishedAt: post.publishedAt, updatedAt: post.updatedAt }
   });
@@ -36,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const post = await getPublishedBlogPost((await params).postSlug);
   if (!post) notFound();
+  const references = blogReferences(post.references);
+  const modified = validModifiedDate(post.updatedAt, post.publishedAt);
   return <main id="main-content" className="blog-post-page">
     <BlogPostingEntityGraph post={post} />
     <article className="shell blog-post-article">
@@ -44,9 +48,12 @@ export default async function BlogPostPage({ params }: Props) {
       <h1>{post.title}</h1>
       <p className="blog-post-dek">{post.excerpt}</p>
       {post.imageUrl ? <figure className="blog-post-figure"><Image src={post.imageUrl} alt={post.imageAlt || post.title} width={post.imageWidth ?? 1200} height={post.imageHeight ?? 630} sizes="(max-width: 768px) 100vw, 960px" priority className="blog-post-cover" /><figcaption>Truefox AI conceptual illustration; not actual product performance or client results.</figcaption></figure> : null}
-      <div className="blog-post-meta"><span>{post.author}</span><time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-CA", { dateStyle: "long" })}</time><span>{post.readTime}</span></div>
-      <div className="blog-post-copy">{post.content.split("\n").filter(Boolean).map((paragraph, index) => paragraph.startsWith("## ") ? <h2 key={index}>{paragraph.slice(3)}</h2> : <p key={index}>{renderInternalLinks(paragraph)}</p>)}</div>
-      {post.relatedLinks?.length ? <nav className="blog-post-related" aria-label="Related services">{post.relatedLinks.map((link) => <Link className="button button-ghost" href={link.href} key={link.href}>{link.label}<ArrowUpRight /></Link>)}</nav> : null}
+      <div className="blog-post-meta"><span>{post.author}</span><time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-CA", { dateStyle: "long" })}</time><span>{post.readTime}</span>{Date.parse(modified) > Date.parse(post.publishedAt) && <span>Updated <time dateTime={modified}>{new Date(modified).toLocaleDateString("en-CA", { dateStyle: "long" })}</time></span>}</div>
+      <div className="blog-post-copy">
+        {blogContentBlocks(post.content).map((block, index) => block.kind === "h2" ? <h2 key={index}>{block.text}</h2> : block.kind === "h3" ? <h3 key={index}>{block.text}</h3> : <p key={index}>{renderInternalLinks(block.text)}</p>)}
+        {references.length > 0 && <section aria-labelledby="blog-references-title"><h2 id="blog-references-title">Further reading and technical references</h2><ul>{references.map(reference => <li key={reference.href}><a href={reference.href} rel="noopener noreferrer">{reference.label}</a></li>)}</ul></section>}
+      </div>
+      {post.relatedLinks?.length ? <nav className="blog-post-related" aria-label="Related articles and services">{post.relatedLinks.map((link) => <Link className="button button-ghost" href={link.href} key={link.href}>{link.label}<ArrowUpRight /></Link>)}</nav> : null}
       <Link className="button button-ghost" href="/blog">More perspectives<ArrowUpRight /></Link>
     </article>
   </main>;
