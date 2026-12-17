@@ -126,3 +126,43 @@ html[data-public-theme="light"] .public-premium .policy-toc a:hover{color:var(--
 .public-premium .brochure-strategy{margin:0 0 18px}
 .public-premium .about-redesign-principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.public-premium .about-redesign-principle-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Buyer-oriented service explanations; use the shared light/dark theme tokens. */
+.public-premium .service-guide{padding:var(--public-space) 0;background:var(--bg);color:var(--text);border-block:1px solid var(--line);scroll-margin-top:104px}
+.public-premium .service-guide-shell{max-width:1240px}
+.public-premium .service-guide-nav{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.public-premium .service-guide-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;color:var(--brand-ink);text-underline-offset:4px}
+.public-premium .service-guide-nav a:hover,.public-premium .service-guide-link:hover{text-decoration:underline}
+.public-premium .service-guide-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(22px,4vw,52px);align-items:start}
+.public-premium .service-guide h2{font-size:clamp(32px,4.1vw,58px);font-weight:650;line-height:1.12;letter-spacing:-.045em;margin:12px 0 18px;text-wrap:balance}
+.public-premium .service-guide p,.public-premium .service-guide dd,.public-premium .service-guide li{font-size:15px;line-height:1.7;color:var(--public-copy);overflow-wrap:anywhere}
+.public-premium .service-guide-intro>div>p{font-size:17px;max-width:75ch;margin:0}
+.public-premium .service-guide-intro aside{padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.public-premium .service-guide-intro aside p{margin:12px 0}
+.public-premium .service-guide-link{display:inline-flex;gap:6px;align-items:center;min-height:44px;color:var(--brand-ink);font-size:13px;font-weight:750}
+.public-premium .service-guide-link svg{width:17px;height:17px}
+.public-premium .service-guide-block{padding-top:32px;margin-top:32px;border-top:1px solid var(--line);scroll-margin-top:104px}
+.public-premium .service-guide-heading{margin-bottom:20px}
+.public-premium .service-guide-heading h3{font-size:clamp(25px,3vw,40px);font-weight:650;line-height:1.17;letter-spacing:-.035em;margin:10px 0}
+.public-premium .service-guide-heading p{margin:0;max-width:75ch}
+.public-premium :is(.service-guide-benefits,.service-guide-cases,.service-guide-planning){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.public-premium .service-guide-planning{grid-template-columns:repeat(2,minmax(0,1fr))}
+.public-premium .service-guide :is(.service-guide-benefits,.service-guide-cases,.service-guide-planning)>article{min-width:0;padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:8px}
+.public-premium .service-guide-number{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
+.public-premium .service-guide h4{font-size:clamp(19px,2vw,25px);font-weight:700;line-height:1.23;letter-spacing:-.025em;margin:12px 0}
+.public-premium .service-guide article>p{margin:0}
+.public-premium .service-guide-cases dl{margin:0}
+.public-premium .service-guide-cases dl>div{border-top:1px solid var(--line);padding:12px 0}
+.public-premium .service-guide-cases dl>div:last-child{padding-bottom:0}
+.public-premium .service-guide dt{color:var(--brand-ink);font-weight:750;font-size:12px;margin:0 0 5px}
+.public-premium .service-guide dd{margin:0}
+.public-premium .service-guide-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.public-premium .service-guide-flow li{position:relative;min-width:0;padding:18px;border:1px solid var(--line);border-top:2px solid var(--brand-orange);border-radius:8px;background:var(--panel)}
+.public-premium .service-guide-flow p{margin:0}
+.public-premium .service-guide-planning ul{padding-left:20px;margin:0;display:grid;gap:7px}
+.public-premium .service-guide-planning li::marker{color:var(--brand-ink)}
+.public-premium .service-guide-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.public-premium #service-technical-details{scroll-margin-top:104px}
+@media(max-width:960px){.public-premium .service-guide-intro{grid-template-columns:minmax(0,1fr)}.public-premium .service-guide-cases{grid-template-columns:minmax(0,1fr)}.public-premium .service-guide-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.public-premium .service-guide-nav{gap:4px 16px;margin-bottom:18px;padding-bottom:12px}.public-premium .service-guide-block{margin-top:24px;padding-top:24px}.public-premium :is(.service-guide-benefits,.service-guide-planning,.service-guide-flow){grid-template-columns:minmax(0,1fr)}.public-premium .service-guide :is(.service-guide-benefits,.service-guide-cases,.service-guide-planning)>article{padding:16px}.public-premium .service-guide-actions{flex-direction:column;align-items:stretch}.public-premium .service-guide-actions .button{white-space:normal;text-align:center}}
