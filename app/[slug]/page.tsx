@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageRenderer from "@/components/PageRenderer";
+import BlogIndexPage from "@/components/BlogIndexPage";
 import { pageSlugs, pages } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 import { getCmsData, publishedBlogPosts } from "@/lib/content";
@@ -29,6 +30,7 @@ export default async function DynamicPage({ params }: Props) {
   if (slug === "careers" || slug === "blog" || hasRelatedBlogs(slug)) {
     managed = await getCmsData();
   }
+  if (slug === "blog") return <BlogIndexPage page={page} posts={managed?.posts ?? []} />;
   const relatedPosts = hasRelatedBlogs(slug) ? selectRelatedBlogs(slug, publishedBlogPosts(managed)) : [];
   return <PageRenderer page={page} managed={managed ? { jobs: managed.jobs, posts: managed.posts } : undefined} relatedPosts={relatedPosts} />;
 }
