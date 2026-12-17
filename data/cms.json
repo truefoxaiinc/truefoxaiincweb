@@ -164,8 +164,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/private-ai.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for private AI knowledge assistant: source documents, access control, cited answers",
+      "imageUrl": "/images/blog/private-ai-cover.webp",
+      "imageAlt": "Laptop displaying a conceptual private AI interface with document access controls and cited answers",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore private ai services",
@@ -190,8 +192,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/ai-cctv-security.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for AI video analytics: camera stream, event analysis, human response",
+      "imageUrl": "/images/blog/ai-cctv-security-cover.webp",
+      "imageAlt": "Conceptual CCTV camera installation and AI video event analysis interface",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore computer vision services",
@@ -216,8 +220,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/enterprise-ai-agents.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for enterprise AI agents: task trigger, approval gate, audited action",
+      "imageUrl": "/images/blog/enterprise-ai-agents-cover.webp",
+      "imageAlt": "Conceptual enterprise AI assistant with task triggers, approval gates and audited actions",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore agentic automation services",
@@ -242,8 +248,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/workforce-biometric-attendance.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for biometric attendance: enrolment, liveness check, attendance audit",
+      "imageUrl": "/images/blog/workforce-biometric-attendance-cover.webp",
+      "imageAlt": "Conceptual biometric attendance terminal with enrollment and liveness checks",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore biometric ai services",
@@ -268,8 +276,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/ai-visual-quality-inspection.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for AI quality inspection: image capture, defect review, line decision",
+      "imageUrl": "/images/blog/ai-visual-quality-inspection-cover.webp",
+      "imageAlt": "Conceptual industrial vision system inspecting metal gears for defects",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore manufacturing ai services",
@@ -294,8 +304,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/healthcare-ai-document-workflows.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for healthcare AI document assistants: record access, draft summary, clinician review",
+      "imageUrl": "/images/blog/healthcare-ai-document-workflows-cover.webp",
+      "imageAlt": "Conceptual healthcare AI assistant supporting a clinician and document workflows",
+      "imageWidth": 1597,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore healthcare ai services",
@@ -320,8 +332,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/industrial-iot-edge-monitoring.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for industrial IoT edge monitoring: sensor data, edge gateway, operator alert",
+      "imageUrl": "/images/blog/industrial-iot-edge-monitoring-cover.webp",
+      "imageAlt": "Conceptual factory sensor monitoring with edge AI and an engineer using a tablet",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore edge ai services",
@@ -346,8 +360,10 @@
       "author": "Truefox AI Inc.",
       "publishedAt": "2026-11-04T00:00:00.000Z",
       "readTime": "7 min read",
-      "imageUrl": "/images/blog/retail-computer-vision-analytics.svg",
-      "imageAlt": "Original Truefox AI workflow illustration for retail computer vision analytics: store video, aggregate signal, staff action",
+      "imageUrl": "/images/blog/retail-computer-vision-analytics-cover.webp",
+      "imageAlt": "Conceptual retail camera analytics for footfall, queues and shelf monitoring",
+      "imageWidth": 1599,
+      "imageHeight": 900,
       "relatedLinks": [
         {
           "label": "Explore retail ai services",
