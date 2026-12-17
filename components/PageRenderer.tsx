@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { PageData } from "@/data/site";
+import { site, type PageData } from "@/data/site";
 import { attentionMinderDownload, attentionMinderGooglePlayUrl, attentionMinderImagePath } from "@/data/attention-minder";
 import { ArrowUpRight } from "@/components/Icons";
 import type { PropsWithChildren } from "react";
@@ -284,12 +284,13 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
                 <h2>{page.kind === "contact" ? "A CLEAR CHALLENGE IS ENOUGH TO BEGIN." : page.slug === "request-quote" ? <>WHAT SHOULD WE<br />UNDERSTAND?</> : page.slug === "book-demo" ? <>HELP US MAKE THE<br />CONVERSATION USEFUL.</> : "Help us prepare a useful response."}</h2>
                 <p>{page.kind === "contact" ? "Whether you’re exploring an idea, improving an existing system or looking for specialist support, tell us what you’re working through. We’ll help identify the most practical next step." : page.slug === "request-quote" ? "A short overview is enough. Tell us what needs to work better, why it matters and what a successful outcome would look like." : page.slug === "book-demo" ? "Choose the type of session you need and the capability you’re interested in. Add a little context about your workflow or environment, and we’ll tailor the conversation accordingly." : page.description}</p>
                 <ContentSections page={page} />
+                {page.slug === "contact" && <div className="brochure-contact-links" aria-label="Office telephone and email contacts"><a href={site.phones.canada.href}>Canada: {site.phones.canada.label}</a><a href={site.phones.india.href}>India: {site.phones.india.label}</a><a href={"mailto:" + site.email}>{site.email}</a></div>}
                 {page.slug === "contact" && <><Link className="button button-secondary" href="/kitchener">Explore our Kitchener Home Office<ArrowUpRight /></Link><Link className="button button-secondary" href="/kochi">Explore our Kochi Branch<ArrowUpRight /></Link></>}
               </Reveal>
               <Reveal delay={0.1}><LeadForm intent={formIntent} /></Reveal>
             </div>
           ) : (
-            <>{page.slug === "careers" ? <ManagedCareers jobs={managed?.jobs ?? []} /> : page.slug === "blog" ? <ManagedBlog posts={managed?.posts ?? []} /> : <>{page.slug === "clients-partners" && <Reveal className="partnerships-section-heading"><span className="eyebrow">SELECTED ENGAGEMENTS</span></Reveal>}<CardGrid page={page} /><ContentSections page={page} />{(page.slug === "kitchener" || page.slug === "kochi") && <Reveal><nav className="location-related-links" aria-label="Related company pages"><Link className="button button-ghost" href="/services">Explore AI development services<ArrowUpRight /></Link><Link className="button button-ghost" href="/about">About Truefox AI<ArrowUpRight /></Link><Link className="button button-ghost" href="/contact">Contact our team<ArrowUpRight /></Link></nav></Reveal>}{capabilitySlugs.has(page.slug) && <Reveal><CapabilityRelatedLinks slug={page.slug} /></Reveal>}</>}</>
+            <>{page.slug === "careers" ? <ManagedCareers jobs={managed?.jobs ?? []} /> : page.slug === "blog" ? <ManagedBlog posts={managed?.posts ?? []} /> : <>{page.slug === "clients-partners" && <Reveal className="partnerships-section-heading"><span className="eyebrow">SELECTED ENGAGEMENTS &amp; BROCHURE-LISTED ORGANISATIONS</span></Reveal>}<CardGrid page={page} /><ContentSections page={page} />{(page.slug === "kitchener" || page.slug === "kochi") && <Reveal><div className="brochure-contact-links"><a href={page.slug === "kitchener" ? site.phones.canada.href : site.phones.india.href}>{page.slug === "kitchener" ? site.phones.canada.label : site.phones.india.label}</a><a href={"mailto:" + site.email}>{site.email}</a></div><nav className="location-related-links" aria-label="Related company pages"><Link className="button button-ghost" href="/services">Explore AI development services<ArrowUpRight /></Link><Link className="button button-ghost" href="/about">About Truefox AI<ArrowUpRight /></Link><Link className="button button-ghost" href="/contact">Contact our team<ArrowUpRight /></Link></nav></Reveal>}{capabilitySlugs.has(page.slug) && <Reveal><CapabilityRelatedLinks slug={page.slug} /></Reveal>}</>}</>
           )}
         </div>
       </section>

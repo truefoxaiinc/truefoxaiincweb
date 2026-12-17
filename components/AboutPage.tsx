@@ -22,6 +22,7 @@ export default function AboutPage({ page }: { page: PageData }) {
   const canada = page.cards?.find(card => card.href === "/kitchener");
   const india = page.cards?.find(card => card.href === "/kochi");
   const guidance = page.sections?.find(section => section.eyebrow === "WHAT GUIDES US");
+  const strategy = page.sections?.find(section => section.eyebrow === "BUSINESS STRATEGY");
   const partnership = page.sections?.find(section => section.eyebrow === "HOW WE PARTNER");
   return <main id="main-content" className="about-redesign">
     <PageEntityGraph slug={page.slug} title={page.title} description={page.description} eyebrow={page.navLabel} kind={page.kind} cards={page.cards} sections={page.sections} />
@@ -68,7 +69,7 @@ export default function AboutPage({ page }: { page: PageData }) {
     </section>
     <section id="about-principles" className="about-redesign-section about-redesign-deep" aria-labelledby="about-principles-title">
       <div className="shell about-redesign-shell">
-        <AboutHeading id="about-principles-title" label="02 / Mission & standards" title="Make intelligence useful." text="The purpose, working model and engineering standard behind the systems we build." />
+        <AboutHeading id="about-principles-title" label="02 / Mission, vision & standards" title="Make intelligence useful." text="The purpose, working model and engineering standard behind the systems we build." />
         <div className="about-redesign-principle-grid">
           {principles.map((card,index)=><article key={card.title}><div className="about-redesign-card-top"><span>0{index+1}</span><span>{card.eyebrow}</span></div><h3>{card.title}</h3><p>{card.text}</p></article>)}
         </div>
@@ -83,11 +84,11 @@ export default function AboutPage({ page }: { page: PageData }) {
         <AboutHeading id="about-offices-title" label="03 / Global presence" title="Two regions. One connected team." text="Our teams connect client strategy, AI research, product engineering and technical delivery across Canada and India." />
         <div className="about-redesign-office-grid">
           <article><div className="about-redesign-office-head"><span className="about-redesign-label">Home Office · Canada</span><span aria-hidden="true">CA</span></div>
-            <h3>Kitchener, Ontario</h3><p>{canada?.text}</p><address>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}<br />Canada</address>
+            <h3>Kitchener, Ontario</h3><p>{canada?.text}</p><address>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}<br />Canada<br /><a className="about-redesign-inline" href={site.phones.canada.href}>{site.phones.canada.label}</a></address>
             <Link className="about-redesign-inline" href="/kitchener">Explore our Kitchener Home Office <ArrowUpRight /></Link>
           </article>
           <article><div className="about-redesign-office-head"><span className="about-redesign-label">Branch · India</span><span aria-hidden="true">IN</span></div>
-            <h3>Kochi, Kerala</h3><p>{india?.text}</p><address>Olangattu Tower<br />Chittethukara, Kakkanad<br />Kochi, Kerala 682037<br />India</address>
+            <h3>Kochi, Kerala</h3><p>{india?.text}</p><address>Olangattu Tower<br />Chittethukara, Kakkanad<br />Kochi, Kerala 682037<br />India<br /><a className="about-redesign-inline" href={site.phones.india.href}>{site.phones.india.label}</a></address>
             <Link className="about-redesign-inline" href="/kochi">Meet our Kochi Branch team <ArrowUpRight /></Link>
           </article>
         </div>
@@ -102,6 +103,7 @@ export default function AboutPage({ page }: { page: PageData }) {
             return <li key={bullet}><span>0{index+1}</span><h3>{stage}</h3><p>{rest.join(" · ")}</p></li>;
           })}</ol>
         </>}
+        {strategy && <div className="about-redesign-guidance brochure-strategy"><div><span className="eyebrow">{strategy.eyebrow}</span><h3>{strategy.title}</h3><p>{strategy.text}</p></div><ol>{strategy.bullets?.map((bullet,index)=><li key={bullet}><span>0{index+1}</span>{bullet}</li>)}</ol></div>}
         <div className="about-redesign-capabilities">
           <div><span className="eyebrow">Connected engineering</span><h3>From specialist work to complete systems.</h3><p>Explore our existing capability areas and find the right starting point for your project.</p></div>
           <nav aria-label="Engineering capabilities">{solutions.map(solution=><Link href={solution.href || "/services"} key={solution.title}>{solution.title}<ArrowUpRight /></Link>)}</nav>
