@@ -28,3 +28,9 @@ Twenty link placements, thirteen distinct current published articles. Every arti
 - After separate merge and production approval, re-run production GET-only validation. No automatic URL submissions.
 
 Static scope comparison: nine mapped marketing routes, thirteen distinct published posts, twenty curated placements, every post has a reciprocal service link, all three existing security resource destinations retained. No edits to CMS data or image files.
+
+## Executed validation evidence
+- GitHub source comparison against main: all 13 actual published CMS records have at least one mapped service backlink; 20 curated placements, nine pages, all existing three AI Smart Security resource destinations retained. CMS data and cover files unchanged in diff.
+- Byte-for-byte isolated copy of lib/related-blogs.ts matched Git blob 8780bc9611297d4cbe839fe3012d29c20eef2893. Node 22.16.0 smoke tests using synthetic CMS records: 6/6 passed (mapping, ordering, unknown routes, IoT/security link preservation, current record fields/deduplication, missing/unpublished posts).
+- Byte-for-byte validator matched Git blob 3d5c5d01fa247b6c376746a27f2752d376af6c31. Syntax check passed. Synthetic loopback HTML/HTTP fixture: 9 service pages, 13 article pages, 0 failures; negative fixture removing one IoT card failed the IoT and coverage checks as expected (12/13 linked). No requests to production in these tests. The fixture is not an actual Next.js build or a visual review.
+- Terminal GitHub DNS resolution unavailable, so full checkout, repository unit suite, typecheck, Next build, actual CMS-backed rendered validation and visual review remain release gates. No production content parity claim.
