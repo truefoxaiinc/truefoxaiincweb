@@ -101,6 +101,8 @@
 .public-premium :is(h1,h2,h3,h4,button,input,select,textarea){font-family:inherit}
 .public-premium main{overflow-wrap:anywhere}
 .public-premium .shell{max-width:1390px}
+.public-premium .editorial-shell,.public-premium .about-redesign-shell{max-width:1240px}
+.public-premium .editorial-post .blog-post-article{max-width:1240px}
 .public-premium .eyebrow{font-weight:750;letter-spacing:.13em}
 .public-premium .button{font-weight:700;min-height:50px}
 .public-premium .button-small{min-height:42px}
@@ -291,3 +293,8 @@
   .public-premium .about-redesign-hero-grid{padding-bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){.public-premium .button,.public-premium .content-card,.public-premium .editorial-card{transition:none}.public-premium .button:hover{transform:none}.public-premium .button::before{display:none}}
+
+
+/* Do not let older route-specific hero spacing override the shared rhythm. */
+.public-premium .premium-standard-page .premium-inner-hero .inner-hero-content{min-height:0;gap:clamp(24px,4.5vw,64px);padding:28px 0 50px}
+@media(max-width:760px){.public-premium .premium-standard-page .premium-inner-hero .inner-hero-content{gap:20px;padding:18px 0 32px}}
