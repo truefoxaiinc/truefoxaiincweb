@@ -1,3 +1,4 @@
+import HomeScrollMotion from "./HomeScrollMotion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/Icons";
@@ -135,6 +136,7 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
       </section>
 
       <IndustrySolutions />
+      <HomeScrollMotion />
 
       <section className="home-redesign-section" aria-labelledby="home-industries-title">
         <div className="shell home-redesign-shell">
