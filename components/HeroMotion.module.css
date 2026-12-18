@@ -1,0 +1,57 @@
+.pause {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  z-index: 1;
+  appearance: none;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid;
+  border-radius: 50%;
+  color: var(--art-accent, #ff9a3d);
+  background: var(--art-fill, #101319);
+  cursor: pointer;
+}
+.pause::before {
+  content: "";
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+.pause:checked::before { clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+.pause:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pause:checked + svg * { animation-play-state: paused; }
+.signal, .pulse { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pause { display: grid; place-items: center; }
+  .orbit, .inner {
+    transform-origin: 240px 240px;
+    animation: spin 16s linear infinite;
+  }
+  .inner { animation-duration: 26s; animation-direction: reverse; }
+  .signal { animation: travel 3.6s linear infinite; }
+  .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 3.6s ease-out infinite;
+  }
+  .core { animation: breathe 3.6s ease-in-out infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes travel {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  12%, 46% { opacity: 1; }
+  60%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes ripple {
+  0% { opacity: .9; transform: scale(.45); }
+  40%, 100% { opacity: 0; transform: scale(1.65); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: .42; }
+  50% { opacity: 1; }
+}
