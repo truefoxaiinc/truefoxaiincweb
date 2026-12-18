@@ -1,24 +1,45 @@
+import motion from "./HeroMotion.module.css";
+
 // Decorative, conceptual technical artwork. No invented telemetry or product screenshots.
 export type HomeArtKind = "vision" | "identity" | "knowledge" | "agents" | "edge" | "models" | "product" | "research";
 
 const nodes = [[72,78],[120,42],[185,28],[250,47],[305,88],[288,158],[224,194],[142,185],[67,149]];
 
 export function HeroArtwork() {
-  return <svg className="premium-hero-art" viewBox="0 0 480 480" fill="none" aria-hidden="true" focusable="false">
+  return <>
+    <input className={motion.pause} type="checkbox" aria-label="Pause network animation" />
+    <svg className="premium-hero-art" viewBox="0 0 480 480" fill="none" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="premium-hero-halo"><stop stopColor="var(--brand-orange, #f77a00)" stopOpacity=".2"/><stop offset="1" stopColor="var(--brand-orange, #f77a00)" stopOpacity="0"/></radialGradient>
       <linearGradient id="premium-hero-trace" x1="0" y1="0" x2="1" y2="1"><stop stopColor="var(--art-accent, #ff9a3d)"/><stop offset="1" stopColor="#a64d16" stopOpacity=".12"/></linearGradient>
     </defs>
-    <circle cx="240" cy="240" r="235" fill="url(#premium-hero-halo)"/>
+    <circle className={motion.core} cx="240" cy="240" r="235" fill="url(#premium-hero-halo)"/>
     <g stroke="var(--art-accent, #ff9a3d)" strokeOpacity=".18">
       {[80,116,154,191,222].map(r=><circle key={r} cx="240" cy="240" r={r} strokeDasharray={r===154?"3 8":undefined}/>)}
       {[0,45,90,135].map(angle=><path key={angle} d="M16 240H464" transform={"rotate("+angle+" 240 240)"} />)}
     </g>
+    <g className={motion.inner} stroke="var(--art-accent, #ff9a3d)">
+      <circle cx="240" cy="240" r="154" pathLength="100" strokeDasharray="7 18" strokeOpacity=".65" />
+      {[0, 90, 180, 270].map(angle => <circle key={angle} transform={`rotate(${angle} 240 240)`} cx="394" cy="240" r="3" fill="var(--art-accent, #ff9a3d)" />)}
+    </g>
     <g transform="translate(52 124)" stroke="url(#premium-hero-trace)">
-      {nodes.map(([x,y],i)=><g key={i}><path d={"M188 116L"+x+" "+y} strokeWidth="1.1"/><circle cx={x} cy={y} r="3.5" fill="var(--art-accent, #ff9a3d)"/><circle cx={x} cy={y} r="11" strokeOpacity=".38"/></g>)}
+      {nodes.map(([x, y], i) => {
+        const delay = { animationDelay: `-${(i * 1.6).toFixed(1)}s` };
+        const line = `M${x} ${y}L188 116`;
+        return <g key={i}>
+          <path d={line} strokeWidth="1.1" />
+          <g stroke="var(--art-accent, #ff9a3d)">
+            <path className={motion.signal} style={delay} d={line} pathLength="100" strokeDasharray="10 110" strokeWidth="2.6" strokeLinecap="round" />
+            <circle className={motion.pulse} style={delay} cx={x} cy={y} r="11" />
+            <circle cx={x} cy={y} r="11" strokeOpacity=".38" />
+            <circle cx={x} cy={y} r="7" fill="var(--art-accent, #ff9a3d)" fillOpacity=".18" stroke="none" />
+            <circle cx={x} cy={y} r="3.5" fill="var(--art-accent, #ff9a3d)" />
+          </g>
+        </g>;
+      })}
       <path d="M72 78L120 42 185 28 250 47 305 88 288 158 224 194 142 185 67 149Z" strokeOpacity=".55"/>
     </g>
-    <g className="premium-orbit-trace" stroke="var(--art-accent, #ff9a3d)" strokeWidth="1.3" strokeLinecap="round">
+    <g className={motion.orbit} stroke="var(--art-accent, #ff9a3d)" strokeWidth="1.3" strokeLinecap="round">
       <path d="M240 49a191 191 0 0 1 166 96M240 431a191 191 0 0 1-166-96" />
       <circle cx="406" cy="145" r="4" fill="var(--art-accent, #ff9a3d)"/><circle cx="74" cy="335" r="4" fill="var(--art-accent, #ff9a3d)"/>
     </g>
@@ -27,7 +48,8 @@ export function HeroArtwork() {
       <path d="M0-44 38-22 38 22 0 44-38 22-38-22Z" stroke="var(--art-accent, #ff9a3d)" strokeOpacity=".55"/>
       <path d="M-25-20 0-8 25-20 18 9 0 26-18 9Z M0-8V26" stroke="var(--art-accent, #ff9a3d)" strokeWidth="2" strokeLinejoin="round"/>
     </g>
-  </svg>;
+    </svg>
+  </>;
 }
 
 export default function HomeTechnicalArt({ kind }: { kind: HomeArtKind }) {
