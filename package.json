@@ -41,6 +41,9 @@
     "validate:seo-foundation": "node scripts/validate-seo-foundation.mjs"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.31",
+    "@astryxdesign/theme-neutral": "0.7.31",
+    "@stylexjs/stylex": "0.19.2",
     "motion": "12.43.0",
     "next": "^16.4.5",
     "react": "19.2.0",
@@ -48,6 +51,7 @@
     "three": "0.185.1"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.31",
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
