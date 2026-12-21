@@ -1,0 +1,80 @@
+/* Shared navigation, including the compact dialog on tablet and mobile. */
+.public-premium .cinematic-header .nav-panel {
+  transition-property: opacity, transform;
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+}
+.public-premium .cinematic-header .nav-panel a {
+  transition-property: color, background-color, transform;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: normal;
+  min-height: 44px;
+}
+.public-premium .cinematic-header .nav-panel-title {
+  color: var(--brand-ink);
+  font-size: 11px;
+}
+.public-premium .cinematic-header:has(.cinematic-mobile-menu) {
+  backdrop-filter: none;
+  z-index: 300;
+}
+.public-premium .cinematic-mobile-menu {
+  z-index: 10;
+  height: 100dvh;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.public-premium .mobile-menu-grid {
+  width: min(580px, 100% - 40px);
+  height: 100%;
+  padding-block: max(16px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-bottom));
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 24px;
+  overscroll-behavior: contain;
+}
+.menu-tools,
+.menu-tools > button:last-child,
+.public-premium .mobile-menu-grid nav a,
+.mobile-group > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.menu-tools > button:last-child,
+.mobile-group > button {
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.menu-tools > button:last-child { font: inherit; }
+.menu-tools > button:last-child svg,
+.mobile-group > button svg { width: 20px; height: 20px; }
+.mobile-group > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.public-premium .mobile-menu-grid nav a,
+.mobile-group > button {
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+  padding: 14px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.public-premium .mobile-menu-grid .mobile-group a {
+  padding: 12px 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.public-premium .mobile-menu-grid :focus-visible { outline-offset: -3px; }
+.public-premium .mobile-menu-grid nav svg,
+.mobile-group > button[aria-expanded="true"],
+.public-premium .mobile-menu-grid a[aria-current="page"] { color: var(--brand-ink); }
+.public-premium .mobile-menu-grid .mobile-menu-cta { display: grid; gap: 16px; }
+.mobile-menu-grid .mobile-menu-cta > a:last-child { font-size: 15px; text-align: center; }

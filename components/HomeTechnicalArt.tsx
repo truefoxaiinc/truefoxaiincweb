@@ -26,7 +26,8 @@ export function HeroArtwork() {
       {nodes.map(([x, y], i) => {
         const delay = { animationDelay: `-${(i * 1.6).toFixed(1)}s` };
         const line = `M${x} ${y}L188 116`;
-        return <g key={i}>
+        return <g key={i} className={motion.node}>
+          <circle cx={x} cy={y} r="23" fill="transparent" stroke="none" />
           <path d={line} strokeWidth="1.1" />
           <g stroke="var(--art-accent, #ff9a3d)">
             <path className={motion.signal} style={delay} d={line} pathLength="100" strokeDasharray="10 110" strokeWidth="2.6" strokeLinecap="round" />

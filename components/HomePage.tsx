@@ -1,7 +1,7 @@
 import HomeScrollMotion from "./HomeScrollMotion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "@/components/Icons";
+import { ArrowUpRight, PlayIcon } from "@/components/Icons";
 import EditorialBlogCard from "@/components/EditorialBlogCard";
 import type { BlogPost } from "@/lib/cms";
 import { blogSummary } from "@/lib/blog-discovery";
@@ -69,25 +69,22 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
       <section className="home-redesign-hero premium-hero" aria-labelledby="home-hero-title">
         <div className="premium-hero-backdrop"><Image src="/media/video-poster-4k.webp" alt="" fill sizes="100vw" priority /></div>
         <div className="shell home-redesign-shell premium-hero-inner">
-          <div className="premium-hero-top"><span>Applied intelligence / 01</span><span>Canada · India · International</span></div>
           <div className="home-redesign-hero-grid premium-hero-grid">
             <div className="home-redesign-hero-copy">
-              <span className="eyebrow">AI engineering · Intelligent systems · Real-world impact</span>
-              <h1 id="home-hero-title">Intelligence<br />engineered <em>for reality.</em></h1>
-              <p className="home-redesign-lede">Technology that moves business forward. We bring artificial intelligence, software and connected systems together to solve practical business and industry challenges—from computer vision and private AI to governed automation, IoT and digital products.</p>
+              <span className="eyebrow">Enterprise AI engineering</span>
+              <h1 id="home-hero-title">AI built for<br />the way <span className="hero-accent">you work.</span></h1>
+              <p className="home-redesign-lede">We build vision systems that spot defects on production lines and private AI assistants that find answers in your company’s documents.</p>
               <ProjectActions />
               <div className="home-redesign-hero-foot"><span>Home Office · <Link href="/kitchener">Kitchener, Canada</Link></span><span>Branch · <Link href="/kochi">Kochi, India</Link></span></div>
             </div>
             <div className="premium-hero-visual">
-              <span className="premium-visual-label">Conceptual illustration / intelligent systems</span>
               <HeroArtwork />
-              <div className="premium-visual-footer"><span>PERCEIVE</span><span>UNDERSTAND</span><span>TRANSFORM</span></div>
             </div>
           </div>
           <div className="premium-hero-bottom">
             <a className="premium-scroll-link" href="#home-capabilities"><span aria-hidden="true">↓</span> Discover our capabilities</a>
             <details className="home-redesign-film premium-film">
-              <summary>Watch our brand film <span aria-hidden="true">▶</span></summary>
+              <summary>Watch our brand film <PlayIcon width={20} height={20} /></summary>
               <video controls muted playsInline preload="none" poster="/media/video-poster-4k.webp" aria-label="Truefox AI brand film">
                 <source src="/media/truefox-ai-1080.mp4" type="video/mp4" />
                 Your browser does not support embedded video.
@@ -102,7 +99,7 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
 
       <section id="home-capabilities" className="home-redesign-section" aria-labelledby="home-capabilities-title">
         <div className="shell home-redesign-shell">
-          <SectionHeading id="home-capabilities-title" label="01 / Capabilities" title="One team. Connected intelligence." text="Engage us for one focused capability or combine them into a complete platform designed around your operation." />
+          <SectionHeading id="home-capabilities-title" label="01 / Capabilities" title="AI and software services" text="Choose a service to see what we build, where it fits and how we deliver it." />
           <div className="premium-capability-bento">
             {capabilityOrder.map(entry=>{
               const item=solutions[entry.index];
@@ -188,7 +185,7 @@ export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
 
       <section className="home-redesign-section home-redesign-section-deep" aria-labelledby="home-faq-title">
         <div className="shell home-redesign-shell home-redesign-faq-grid">
-          <div><span className="eyebrow">08 / Common questions</span><h2 id="home-faq-title">The questions worth answering early.</h2><p>What we build, how we work and how to move from an idea to a dependable system.</p><Link href="/faq" className="home-redesign-inline-link">View all FAQs <ArrowUpRight /></Link></div>
+          <div><span className="eyebrow">08 / Common questions</span><h2 id="home-faq-title">Planning an AI project?</h2><p>What we build, how we work and how to move from an idea to a dependable system.</p><Link href="/faq" className="home-redesign-inline-link">View all FAQs <ArrowUpRight /></Link></div>
           <div className="home-redesign-faq-list">{faqs.map(([question,answer],index)=><details key={question} open={index===0}><summary><span>{question}</span><span className="home-redesign-faq-icon" aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
         </div>
       </section>
