@@ -2,7 +2,7 @@
 const base=new URL(process.argv[2]||"http://127.0.0.1:3113");
 if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("Use a bare HTTP(S) origin.");
 const checks={
- "/":["Technology that moves business forward.","Intelligence"],
+ "/":["AI built for","the way ","you work.","vision systems that spot defects on production lines","private AI assistants that find answers"],
  "/about":["INTELLIGENT SYSTEMS FOR REAL-WORLD IMPACT.","AI-DRIVEN INNOVATION AND SCALABLE DIGITAL TRANSFORMATION.","tel:+15197782078","tel:+919074897768"],
  "/team":["Dr. Anoop T. R.","University of Waterloo","CEO / FOUNDER"],
  "/services":["TECHNOLOGY THAT MOVES BUSINESS FORWARD.","/web-mobile-products","/research-development"],

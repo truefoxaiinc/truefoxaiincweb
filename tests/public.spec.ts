@@ -45,3 +45,63 @@ test("navigation and keyboard focus", async ({ page }, info) => {
     await expect(page.locator("main")).toHaveJSProperty("inert", false);
   }
 });
+
+test("services directory works in both themes", async ({ page }) => {
+  await page.goto("/services");
+  await page.locator('.service-index a[href="#services-list"]').click();
+  await expect(page.locator("#catalogue-heading")).toBeInViewport();
+  const links = page.locator("#services-list .content-card > a");
+  await expect(links).toHaveCount(8);
+  expect(new Set(await links.allTextContents()).size).toBe(8);
+  for (const theme of ["dark", "light"]) {
+    await expect(page.locator("html")).toHaveAttribute("data-public-theme", theme);
+    await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished.catch(() => {}))).then(() => true));
+    const results = await new AxeBuilder({ page }).include("main").withRules(["color-contrast"]).analyze();
+    expect(results.violations.flatMap(v => v.nodes.map(n => n.target))).toEqual([]);
+    if (theme === "dark") await page.locator(".header-actions .theme-toggle").click();
+  }
+});
+
+for (const [path, intent] of [["/request-quote", "quote"], ["/book-demo", "demo"], ["/contact", "contact"]]) {
+  test(`${intent} form retains input after failure and clears on success`, async ({ page }) => {
+    const payloads: unknown[] = [];
+    // Keep test data and analytics off the network, including on retries.
+    await page.route("**/*", async route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.pathname === "/api/v1/leads" && request.method() === "POST") {
+        payloads.push(request.postDataJSON());
+        return route.fulfill({ status: payloads.length === 1 ? 503 : 200, json: {} });
+      }
+      if (url.hostname !== "127.0.0.1" || request.method() !== "GET") return route.abort();
+      return route.continue();
+    });
+    await page.goto(path);
+    await page.locator('a[href="#enquiry"]').click();
+    const form = page.locator("#enquiry");
+    await expect(form).toBeInViewport();
+    await form.locator('[name="name"]').fill("Test User");
+    await form.locator('[name="email"]').fill("test@example.invalid");
+    const message = form.locator("textarea");
+    await message.fill("Sample request");
+    await form.locator('[name="consent"]').check();
+    const submit = form.getByRole("button");
+    await submit.click();
+    await expect(form.getByRole("alert")).toBeVisible();
+    await expect(message).toHaveValue("Sample request");
+    await submit.click();
+    await expect(form.getByRole("status")).toBeVisible();
+    await expect(message).toHaveValue("");
+    expect(payloads).toHaveLength(2);
+    expect(payloads[1]).toMatchObject({ intent, consent: true });
+  });
+}
+
+test("clearing the article search restores keyboard focus", async ({ page }) => {
+  await page.goto("/blog");
+  const search = page.getByLabel("Search articles", { exact: true }).and(page.getByRole("searchbox"));
+  await search.fill("computer vision");
+  await page.getByRole("button", { name: "Clear filters" }).first().click();
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+});

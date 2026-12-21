@@ -48,6 +48,17 @@ function renderInternalLinks(text: string) {
   });
 }
 
+const serviceLinks: Record<string, string> = {
+  "/custom-ai-ml": "Explore AI and machine learning",
+  "/ai-smart-security": "See video analytics",
+  "/agentic-automation": "Explore AI automation",
+  "/private-ai-assistants": "See private AI assistants",
+  "/biometric-intelligence": "Explore biometrics",
+  "/iot-edge-ai": "See edge AI solutions",
+  "/web-mobile-products": "Explore software development",
+  "/research-development": "See prototyping services",
+};
+
 function CardGrid({ page }: { page: PageData }) {
   if (!page.cards?.length) return null;
   return (
@@ -55,7 +66,7 @@ function CardGrid({ page }: { page: PageData }) {
       {page.cards.map((card, index) => (
         <StaggerItem key={`${card.title}-${index}`}>
           <article className="content-card cinematic-card">
-            <div className="content-card-top"><span>{card.eyebrow || String(index + 1).padStart(2, "0")}</span><i>{String(index + 1).padStart(2, "0")}</i></div>
+            <div className="content-card-top"><span>{card.eyebrow || String(index + 1).padStart(2, "0")}</span>{!card.eyebrow?.startsWith(String(index + 1).padStart(2, "0")) && card.eyebrow && <i aria-hidden="true">{String(index + 1).padStart(2, "0")}</i>}</div>
             {page.kind !== "proof" && card.href && capabilityArt[card.href] && <div className="premium-route-card-art"><HomeTechnicalArt kind={capabilityArt[card.href]} /></div>}
             <h3>{card.title}</h3>
             <p>{card.text}</p>
@@ -69,7 +80,7 @@ function CardGrid({ page }: { page: PageData }) {
             </div>}
             {card.href && (card.href.endsWith(".pdf")
               ? <a href={card.href} target="_blank" rel="noreferrer">Open resource<ArrowUpRight /></a>
-              : <Link href={card.href}>{page.slug === "products" ? "Explore Product" : "Learn more"}<ArrowUpRight /></Link>)}
+              : <Link href={card.href}>{serviceLinks[card.href] ?? `Explore ${card.title}`}<ArrowUpRight /></Link>)}
             <div className="card-signal" aria-hidden="true"><i /><i /><i /></div>
           </article>
         </StaggerItem>
@@ -110,6 +121,7 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
   if (page.slug === "attention-minder-privacy-policy") return <AttentionMinderPolicyPage page={page} />;
   if (page.slug === "research-development") return <ResearchDevelopmentPage page={page} relatedPosts={relatedPosts} />;
   if (page.slug === "ai-smart-security") return <AiSmartSecurityPage page={page} relatedPosts={relatedPosts} />;
+  const isEnquiry = page.kind === "contact" || page.kind === "form";
   const formIntent = page.slug === "request-quote" ? "quote" : page.slug === "book-demo" ? "demo" : "contact";
   return (
     <main id="main-content" className="premium-standard-page" data-page-kind={page.kind} data-page-slug={page.slug}>
@@ -121,7 +133,11 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
             <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>{page.navLabel}</b></nav>
             <span className="eyebrow">{page.slug === "why-choose-us" ? "TRUEFOX AI" : `${page.eyebrow} / TRUEFOX AI`}</span>
             <h1>{page.title}</h1>
-            <p>{page.intro}</p>
+            <p>{page.slug === "services" ? page.description : page.intro}</p>
+            {isEnquiry && <a className="button button-primary" href="#enquiry">
+              {formIntent === "quote" ? "Request a quote" : formIntent === "demo" ? "Request a demo" : "Send an enquiry"}
+              <ArrowUpRight />
+            </a>}
             {page.cta && page.slug !== "careers" && <Link className="button button-primary" href={page.cta.href}>{page.cta.label}<ArrowUpRight /></Link>}
           </Reveal>
           <Reveal className="inner-console premium-route-console" delay={0.12}>
@@ -158,9 +174,11 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
               </>
             ) : page.slug === "services" ? (
               <>
-                <div><span>SERVICE MODEL</span><b>08</b></div>
-                <p>ONE ACCOUNTABLE TEAM<br />FROM FIRST DECISION<br />TO CONTINUOUS IMPROVEMENT.</p>
-                <ul><li>STRATEGY &amp; VALIDATION</li><li>PRODUCT &amp; ENGINEERING</li><li>DEPLOYMENT &amp; IMPROVEMENT</li></ul>
+                <nav className="service-index" aria-label="Explore services">
+                  <a href="#services-list"><span>01</span>Engineering services<ArrowUpRight /></a>
+                  <a href="#industry-solutions-title"><span>02</span>Industry solutions<ArrowUpRight /></a>
+                  <a href="#service-delivery"><span>03</span>How we deliver<ArrowUpRight /></a>
+                </nav>
               </>
             ) : page.slug === "book-demo" ? (
               <>
@@ -278,13 +296,21 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
         </section>
       )}
 
-      {page.slug === "services" && <IndustrySolutions />}
+      {page.slug === "services" && <>
+        <section id="services-list" className="section service-catalogue" aria-labelledby="catalogue-heading">
+          <div className="shell">
+            <h2 id="catalogue-heading">Engineering services</h2>
+            <CardGrid page={page} />
+          </div>
+        </section>
+        <IndustrySolutions />
+      </>}
       <IndustryInsights slug={page.slug} />
       {capabilitySlugs.has(page.slug) && <ServiceGuide slug={page.slug} />}
 
-      <section id={capabilitySlugs.has(page.slug) ? "service-technical-details" : undefined} className={`section page-content${page.slug === "request-quote" ? " request-quote-content" : page.slug === "about" ? " about-content" : page.slug === "why-choose-us" ? " why-choose-us-content" : page.slug === "careers" ? " careers-content" : page.slug === "products" ? " products-content" : page.slug === "services" ? " services-content" : page.slug === "book-demo" ? " book-demo-content" : page.slug === "clients-partners" ? " partnerships-content" : page.slug === "case-studies" ? " case-studies-content" : page.slug === "faq" ? " faq-content" : page.slug === "support" ? " support-content" : page.slug === "contact" ? " contact-content" : page.slug === "privacy-policy" ? " privacy-policy-content" : page.slug === "terms-and-conditions" ? " terms-content" : page.slug === "team" ? " team-content" : ""}`}>
+      <section id={page.slug === "services" ? "service-delivery" : capabilitySlugs.has(page.slug) ? "service-technical-details" : undefined} className={`section page-content${page.slug === "request-quote" ? " request-quote-content" : page.slug === "about" ? " about-content" : page.slug === "why-choose-us" ? " why-choose-us-content" : page.slug === "careers" ? " careers-content" : page.slug === "products" ? " products-content" : page.slug === "services" ? " services-content" : page.slug === "book-demo" ? " book-demo-content" : page.slug === "clients-partners" ? " partnerships-content" : page.slug === "case-studies" ? " case-studies-content" : page.slug === "faq" ? " faq-content" : page.slug === "support" ? " support-content" : page.slug === "contact" ? " contact-content" : page.slug === "privacy-policy" ? " privacy-policy-content" : page.slug === "terms-and-conditions" ? " terms-content" : page.slug === "team" ? " team-content" : ""}`}>
         <div className="shell">
-          {(page.kind === "contact" || page.kind === "form") ? (
+          {isEnquiry ? (
             <div className="form-layout">
               <Reveal className="form-aside">
                 <span className="eyebrow">{page.kind === "contact" ? "START A CONVERSATION" : page.slug === "book-demo" ? "SESSION DETAILS" : "PROJECT DETAILS"}</span>
@@ -294,10 +320,13 @@ export default function PageRenderer({ page, managed, relatedPosts = [] }: { pag
                 {page.slug === "contact" && <div className="brochure-contact-links" aria-label="Office telephone and email contacts"><a href={site.phones.canada.href}>Canada: {site.phones.canada.label}</a><a href={site.phones.india.href}>India: {site.phones.india.label}</a><a href={"mailto:" + site.email}>{site.email}</a></div>}
                 {page.slug === "contact" && <><Link className="button button-secondary" href="/kitchener">Explore our Kitchener Home Office<ArrowUpRight /></Link><Link className="button button-secondary" href="/kochi">Explore our Kochi Branch<ArrowUpRight /></Link></>}
               </Reveal>
-              <Reveal delay={0.1}><LeadForm intent={formIntent} /></Reveal>
+              <div className="enquiry-panel"><LeadForm intent={formIntent} /></div>
             </div>
           ) : (
-            <>{page.slug === "careers" ? <ManagedCareers jobs={managed?.jobs ?? []} /> : page.slug === "blog" ? <ManagedBlog posts={managed?.posts ?? []} /> : <>{page.slug === "clients-partners" && <Reveal className="partnerships-section-heading"><span className="eyebrow">SELECTED ENGAGEMENTS &amp; BROCHURE-LISTED ORGANISATIONS</span></Reveal>}<CardGrid page={page} /><ContentSections page={page} />{(page.slug === "kitchener" || page.slug === "kochi") && <Reveal><div className="brochure-contact-links"><a href={page.slug === "kitchener" ? site.phones.canada.href : site.phones.india.href}>{page.slug === "kitchener" ? site.phones.canada.label : site.phones.india.label}</a><a href={"mailto:" + site.email}>{site.email}</a></div><nav className="location-related-links" aria-label="Related company pages"><Link className="button button-ghost" href="/services">Explore AI development services<ArrowUpRight /></Link><Link className="button button-ghost" href="/about">About Truefox AI<ArrowUpRight /></Link><Link className="button button-ghost" href="/contact">Contact our team<ArrowUpRight /></Link></nav></Reveal>}{capabilitySlugs.has(page.slug) && <Reveal><CapabilityRelatedLinks slug={page.slug} /></Reveal>}</>}</>
+            <>{page.slug === "careers" ? <ManagedCareers jobs={managed?.jobs ?? []} /> : page.slug === "blog" ? <ManagedBlog posts={managed?.posts ?? []} /> : <>{page.slug === "clients-partners" && <Reveal className="partnerships-section-heading"><span className="eyebrow">SELECTED ENGAGEMENTS &amp; BROCHURE-LISTED ORGANISATIONS</span></Reveal>}{page.slug === "services" ? (
+                <div className="delivery-intro"><h2>How we deliver</h2><p>{page.intro}</p></div>
+              ) : <CardGrid page={page} />}
+              <ContentSections page={page} />{(page.slug === "kitchener" || page.slug === "kochi") && <Reveal><div className="brochure-contact-links"><a href={page.slug === "kitchener" ? site.phones.canada.href : site.phones.india.href}>{page.slug === "kitchener" ? site.phones.canada.label : site.phones.india.label}</a><a href={"mailto:" + site.email}>{site.email}</a></div><nav className="location-related-links" aria-label="Related company pages"><Link className="button button-ghost" href="/services">Explore AI development services<ArrowUpRight /></Link><Link className="button button-ghost" href="/about">About Truefox AI<ArrowUpRight /></Link><Link className="button button-ghost" href="/contact">Contact our team<ArrowUpRight /></Link></nav></Reveal>}{capabilitySlugs.has(page.slug) && <Reveal><CapabilityRelatedLinks slug={page.slug} /></Reveal>}</>}</>
           )}
         </div>
       </section>
