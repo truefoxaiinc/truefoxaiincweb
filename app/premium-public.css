@@ -298,3 +298,18 @@
 /* Do not let older route-specific hero spacing override the shared rhythm. */
 .public-premium .premium-standard-page .premium-inner-hero .inner-hero-content{min-height:0;gap:clamp(24px,4.5vw,64px);padding:28px 0 50px}
 @media(max-width:760px){.public-premium .premium-standard-page .premium-inner-hero .inner-hero-content{gap:20px;padding:18px 0 32px}}
+
+/* Homepage introduction and shortcuts */
+.home-premium .premium-hero-grid { padding-block: clamp(32px, 4vw, 68px); }
+.home-premium .home-redesign-hero-copy h1 { font-size: clamp(44px, 6.25vw, 92px); }
+.home-premium .home-redesign-hero-copy .home-redesign-lede { max-width: 52ch; text-wrap: pretty; }
+.home-premium .premium-hero-bottom { padding-inline-end: 80px; scroll-margin-top: 100px; }
+.home-premium #home-capabilities { scroll-margin-top: 76px; }
+.home-premium .premium-hero-visual .premium-hero-art { width: min(100%, 480px); }
+@media (max-width: 640px) {
+  .home-premium .premium-hero-grid { padding-block: 22px 12px; }
+  .home-premium .home-redesign-hero-copy h1 { font-size: clamp(40px, 12vw, 60px); }
+  .home-premium .premium-hero-visual { max-width: 256px; }
+  .home-premium .premium-hero-bottom { padding-inline-end: 0; }
+}
+.home-premium .hero-accent { display: block; color: var(--premium-warm); }

@@ -6,8 +6,8 @@
   z-index: 1;
   appearance: none;
   margin: 0;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid;
   border-radius: 50%;
   color: var(--art-accent, #ff9a3d);
@@ -54,4 +54,15 @@
 @keyframes breathe {
   0%, 100% { opacity: .42; }
   50% { opacity: 1; }
+}
+
+/* The stationary targets surround the nodes. Only the trace responds. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .node > path {
+    transition: stroke-width 180ms ease-out;
+  }
+  .pause:not(:checked) + svg .node:hover > path {
+    stroke: var(--art-accent);
+    stroke-width: 3;
+  }
 }
