@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import EditorialBlogCard from "@/components/EditorialBlogCard";
 import { blogCategories, featuredBlog, filterBlogSummaries, type BlogSummary } from "@/lib/blog-discovery";
 
 export default function BlogDiscovery({ posts }: { posts: BlogSummary[] }) {
+  const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const categories = blogCategories(posts);
@@ -12,7 +13,7 @@ export default function BlogDiscovery({ posts }: { posts: BlogSummary[] }) {
   const matches = filterBlogSummaries(posts, query, category);
   const featured = filtering ? undefined : featuredBlog(matches);
   const remaining = featured ? matches.filter(post => post.slug !== featured.slug) : matches;
-  const clear = () => { setQuery(""); setCategory(""); };
+  const clear = () => { setQuery(""); setCategory(""); search.current?.focus(); };
 
   return <section id="article-library" className="editorial-library" aria-labelledby="editorial-library-title">
     <div className="editorial-library-top">
@@ -21,7 +22,7 @@ export default function BlogDiscovery({ posts }: { posts: BlogSummary[] }) {
     </div>
     <div className="editorial-filters" role="search" aria-label="Search articles">
       <div className="editorial-search-field"><label htmlFor="article-search">Search articles</label>
-        <input type="search" id="article-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search AI, deployment, computer vision…" aria-controls="article-results" />
+        <input ref={search} type="search" id="article-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search AI, deployment, computer vision…" aria-controls="article-results" />
       </div>
       <div className="editorial-topic-field"><label htmlFor="article-topic">Topic</label>
         <select id="article-topic" value={category} onChange={event => setCategory(event.target.value)} aria-controls="article-results">

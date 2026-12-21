@@ -82,7 +82,7 @@ export default function Header() {
     <div className="header-inner shell" inert={open}>
       <Link href="/" className="brand" aria-label="Truefox AI home"><Image src="/images/truefox-logo.webp" width={620} height={190} alt="Truefox AI Inc." priority sizes="(max-width: 600px) 155px, 190px" /></Link>
       <nav className="desktop-nav" aria-label="Primary navigation">
-        <Link className={pathname === "/" ? "active" : ""} href="/">Home</Link>
+        <Link className={pathname === "/" ? "active" : ""} aria-current={pathname === "/" ? "page" : undefined} href="/">Home</Link>
         {navGroups.map((group) => {
           const panelId = `desktop-nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
           const expanded = openGroup === group.label;
@@ -109,12 +109,12 @@ export default function Header() {
                 setOpenGroup(group.label);
                 requestAnimationFrame(() => first?.focus());
               }}>{group.label}<ChevronDown /></button>
-            <div className="nav-panel" id={panelId} role="group" aria-label={`${group.label} links`}><div className="nav-panel-title"><span>{group.label}</span><i /></div>{group.items.map(([label, href], index) => <Link key={href} href={href}><span>0{index + 1}</span>{label}<ArrowUpRight /></Link>)}</div>
+            <div className="nav-panel" id={panelId} role="group" aria-label={`${group.label} links`}><div className="nav-panel-title"><span>{group.label}</span><i /></div>{group.items.map(([label, href], index) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}><span aria-hidden="true">0{index + 1}</span>{label}<ArrowUpRight /></Link>)}</div>
           </div>;
         })}
-        <Link className={pathname === "/contact" ? "active" : ""} href="/contact">Contact</Link>
+        <Link className={pathname === "/contact" ? "active" : ""} aria-current={pathname === "/contact" ? "page" : undefined} href="/contact">Contact</Link>
       </nav>
-      <div className="header-actions"><ThemeToggle /><Link href="/request-quote" className="button button-small button-primary">Get Started<ArrowUpRight /></Link><button ref={menuButtonRef} className="menu-button" onClick={() => open ? closeMenu() : setOpen(true)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}>{open ? <CloseIcon /> : <MenuIcon />}</button></div>
+      <div className="header-actions"><ThemeToggle /><Link href="/request-quote" className="button button-small button-primary">Request a quote<ArrowUpRight /></Link><button ref={menuButtonRef} className="menu-button" onClick={() => open ? closeMenu() : setOpen(true)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}>{open ? <CloseIcon /> : <MenuIcon />}</button></div>
     </div>
     <AnimatePresence>{open && <motion.div ref={mobileMenuRef} id="mobile-navigation" className="mobile-menu cinematic-mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" initial={reduce ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} animate={reduce ? undefined : { opacity: 1, clipPath: "inset(0 0 0% 0)" }} exit={reduce ? undefined : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
       <div className="mobile-menu-grid shell">
@@ -123,11 +123,11 @@ export default function Header() {
           <button type="button" onClick={() => closeMenu()}>Close <CloseIcon /></button>
         </div>
         <nav aria-label="Mobile navigation">
-          <Link href="/" onClick={() => closeMenu(false)}>Home<ArrowUpRight /></Link>
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => closeMenu(false)}>Home<ArrowUpRight /></Link>
           {navGroups.map(group => (
             <MobileGroup key={group.label} group={group} pathname={pathname} onNavigate={() => closeMenu(false)} />
           ))}
-          <Link href="/contact" onClick={() => closeMenu(false)}>Contact Us<ArrowUpRight /></Link>
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => closeMenu(false)}>Contact Us<ArrowUpRight /></Link>
         </nav>
         <div className="mobile-menu-cta">
           <Link href="/request-quote" className="button button-primary" onClick={() => closeMenu(false)}>Request a quote<ArrowUpRight /></Link>
