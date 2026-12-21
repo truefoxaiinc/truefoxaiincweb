@@ -2,7 +2,8 @@
   "enabledPlugins": {
     "hallmark@hallmark": true,
     "unslop@heydamir": true,
-    "astryx@astryx": true
+    "astryx@astryx": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
   },
   "extraKnownMarketplaces": {
     "astryx": {
@@ -21,6 +22,12 @@
       "source": {
         "source": "github",
         "repo": "heydamir/unslop"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
       }
     }
   }

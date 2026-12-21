@@ -1,0 +1,44 @@
+name: Website quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run build
+        id: build
+      - run: npm run test:ui
+      - run: npm run audit:lighthouse
+        if: "${{ !cancelled() && steps.build.outcome == 'success' }}"
+      - uses: actions/upload-artifact@v4
+        if: "${{ !cancelled() }}"
+        with:
+          name: website-quality
+          path: |
+            playwright-report/
+            lighthouse-report/
+          retention-days: 7
+          if-no-files-found: ignore
