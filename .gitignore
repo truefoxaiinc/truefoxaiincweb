@@ -13,3 +13,9 @@ data/analytics-imports/*
 !data/analytics-imports/README.md
 reports/seo-performance/*
 !reports/seo-performance/.gitkeep
+
+# Local browser and audit output
+/playwright-report/
+/test-results/
+/.lighthouseci/
+/lighthouse-report/
