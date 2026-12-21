@@ -105,3 +105,19 @@ test("clearing the article search restores keyboard focus", async ({ page }) => 
   await expect(search).toBeFocused();
   await expect(search).toHaveValue("");
 });
+
+test("application showcase switches on request and keeps the project link", async ({ page }) => {
+  await page.goto("/");
+  const showcase = page.locator(".field-showcase");
+  for (const [name, href] of [["Private AI", "/private-ai-assistants"], ["Edge AI", "/iot-edge-ai"], ["Computer vision", "/custom-ai-ml"]]) {
+    const button = showcase.getByRole("button", { name: new RegExp(name) });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(showcase.locator(".field-caption")).toHaveAttribute("href", href);
+    await expect.poll(() => showcase.locator("img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(showcase.getByRole("link", { name: "Discuss your project" })).toHaveAttribute("href", "/request-quote");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await showcase.getByText("Watch our brand film").click();
+  await expect(showcase.locator("video")).toBeVisible();
+});

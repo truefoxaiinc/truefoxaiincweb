@@ -1,14 +1,15 @@
+import FieldShowcase from "./FieldShowcase";
 import HomeScrollMotion from "./HomeScrollMotion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, PlayIcon } from "@/components/Icons";
+import { ArrowUpRight } from "@/components/Icons";
 import EditorialBlogCard from "@/components/EditorialBlogCard";
 import type { BlogPost } from "@/lib/cms";
 import { blogSummary } from "@/lib/blog-discovery";
-import { solutions, site } from "@/data/site";
+import { solutions } from "@/data/site";
 import { attentionMinderImagePath } from "@/data/attention-minder";
 import IndustrySolutions from "@/components/IndustrySolutions";
-import HomeTechnicalArt, { HeroArtwork, type HomeArtKind } from "@/components/HomeTechnicalArt";
+import HomeTechnicalArt, { type HomeArtKind } from "@/components/HomeTechnicalArt";
 
 const industries = [
   ["01", "SECURITY & CRITICAL OPERATIONS", "Situational awareness, identity intelligence and governed response for environments where every decision matters."],
@@ -66,49 +67,20 @@ function ProjectActions({ secondary = "/services", secondaryLabel = "Explore ser
 export default function HomePage({ insights = [] }: { insights?: BlogPost[] }) {
   return (
     <main id="main-content" className="home-redesign home-premium">
-      <section className="home-redesign-hero premium-hero" aria-labelledby="home-hero-title">
-        <div className="premium-hero-backdrop"><Image src="/media/video-poster-4k.webp" alt="" fill sizes="100vw" priority /></div>
-        <div className="shell home-redesign-shell premium-hero-inner">
-          <div className="home-redesign-hero-grid premium-hero-grid">
-            <div className="home-redesign-hero-copy">
-              <span className="eyebrow">Enterprise AI engineering</span>
-              <h1 id="home-hero-title">AI built for<br />the way <span className="hero-accent">you work.</span></h1>
-              <p className="home-redesign-lede">We build vision systems that spot defects on production lines and private AI assistants that find answers in your company’s documents.</p>
-              <ProjectActions />
-              <div className="home-redesign-hero-foot"><span>Home Office · <Link href="/kitchener">Kitchener, Canada</Link></span><span>Branch · <Link href="/kochi">Kochi, India</Link></span></div>
-            </div>
-            <div className="premium-hero-visual">
-              <HeroArtwork />
-            </div>
-          </div>
-          <div className="premium-hero-bottom">
-            <a className="premium-scroll-link" href="#home-capabilities"><span aria-hidden="true">↓</span> Discover our capabilities</a>
-            <details className="home-redesign-film premium-film">
-              <summary>Watch our brand film <PlayIcon width={20} height={20} /></summary>
-              <video controls muted playsInline preload="none" poster="/media/video-poster-4k.webp" aria-label="Truefox AI brand film">
-                <source src="/media/truefox-ai-1080.mp4" type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-            </details>
-          </div>
-          <div className="home-redesign-proof-strip" aria-label="Truefox engineering approach">
-            <div><strong>{solutions.length}</strong><span>Connected capabilities</span></div><div><strong>{site.offices.length}</strong><span>Operating regions</span></div><div><strong>05</strong><span>Delivery stages</span></div><div><strong>01</strong><span>Integrated delivery team</span></div>
-          </div>
-        </div>
-      </section>
+      <FieldShowcase />
 
       <section id="home-capabilities" className="home-redesign-section" aria-labelledby="home-capabilities-title">
         <div className="shell home-redesign-shell">
-          <SectionHeading id="home-capabilities-title" label="01 / Capabilities" title="AI and software services" text="Choose a service to see what we build, where it fits and how we deliver it." />
+          <SectionHeading id="home-capabilities-title" label="Capabilities" title="What we build" text="Choose a service to see what we build, where it fits and how we deliver it." />
           <div className="premium-capability-bento">
             {capabilityOrder.map(entry=>{
               const item=solutions[entry.index];
               const feature="feature" in entry && entry.feature;
               return <article key={item.title} className={"premium-capability" + (feature ? " premium-capability-feature" : "")}>
                 <Link href={item.href || "/services"} className="premium-capability-link">
-                  <div className="premium-capability-top"><span>{item.eyebrow} / {entry.label}</span><ArrowUpRight /></div>
-                  <div className="premium-capability-visual"><HomeTechnicalArt kind={entry.art} /></div>
-                  <div className="premium-capability-copy"><h3>{item.title}</h3><p>{item.text}</p><span className="home-redesign-inline-link">Explore capability <ArrowUpRight /></span></div>
+                  <div className="premium-capability-top"><span>{entry.label}</span><ArrowUpRight /></div>
+                  <div className="premium-capability-visual">{feature ? <Image src={entry.index === 0 ? "/images/inspection.webp" : "/images/knowledge.webp"} alt="" fill sizes="(max-width:640px) 100vw, 50vw" /> : <HomeTechnicalArt kind={entry.art} />}</div>
+                  <div className="premium-capability-copy"><h3>{item.title}</h3><p>{item.text}</p><span className="home-redesign-inline-link">Explore <ArrowUpRight /></span></div>
                 </Link>
               </article>;
             })}
