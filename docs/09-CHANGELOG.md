@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27
+
+### Changed
+
+- Updated the website WhatsApp contact number to `+1 (519) 778-2078` and removed the previous Indian WhatsApp fallback/configuration from the public frontend setup.
+
 ## Audit phase — 2026-10-14
 
 ### Added

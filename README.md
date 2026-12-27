@@ -60,7 +60,7 @@ npm start
 ```env
 NEXT_PUBLIC_SITE_URL=https://www.truefoxaiinc.com
 NEXT_PUBLIC_API_URL=https://api.truefoxaiinc.com
-NEXT_PUBLIC_WHATSAPP_NUMBER=919074897768
+NEXT_PUBLIC_WHATSAPP_NUMBER=15197782078
 NEXT_PUBLIC_LINKEDIN_URL=https://ca.linkedin.com/company/truefox-ai-inc
 NEXT_PUBLIC_INSTAGRAM_URL=
 NEXT_PUBLIC_FACEBOOK_URL=
