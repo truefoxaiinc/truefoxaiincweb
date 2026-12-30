@@ -11,6 +11,7 @@
 ### Changed
 
 - Updated the website WhatsApp contact number to `+91 90748 97768` in the frontend fallback and public environment configuration.
+- Added a jewellery-focused AI quality inspection article to the checked-in public blog content.
 
 ## Audit phase — 2026-10-14
 

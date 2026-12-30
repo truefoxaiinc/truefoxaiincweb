@@ -1,6 +1,11 @@
 # Blog SEO and GEO editorial revision — 2026-12-17
 
-Scope: the existing thirteen published articles only. Approved by the owner; isolated branch and pull request. No merge, manual deployment, indexing requests, backend writes, routes, cover asset changes or design redesign.
+Original 2026-12-17 revision scope: the existing thirteen published articles only. Approved by the owner; isolated branch and pull request. No merge, manual deployment, indexing requests, backend writes, routes, cover asset changes or design redesign.
+
+## Approved addition — 2026-12-30
+- Added `ai-quality-inspection-manufacturing-real-time-detection` to the checked-in public CMS fallback, with a distinct jewellery product-inspection intent. It complements the factory-pilot and retail analytics guides rather than replacing them.
+- The public content loader merges checked-in posts not present in the remote feed. No backend CMS write or deployment was performed.
+- The new article uses an original conceptual cover and makes no named-client, certification or performance claims. Its practical scenarios are illustrative and its technical references are linked without tracking parameters.
 
 ## Editorial decisions
 - Expand the four August posts into distinct architecture, governance, feasibility and deployment guides.
@@ -25,6 +30,7 @@ Scope: the existing thirteen published articles only. Approved by the owner; iso
 | healthcare-ai-document-workflows | Non-diagnostic administrative document assistance | /private-ai-assistants |
 | industrial-iot-edge-monitoring | Reliable sensor monitoring and alerts | /iot-edge-ai |
 | retail-computer-vision-analytics | Aggregate retail measurement and evaluation | /custom-ai-ml |
+| ai-quality-inspection-manufacturing-real-time-detection | Jewellery product inspection and retail fulfilment checks | /custom-ai-ml |
 
 These are proposed qualitative search intents, not measured query ownership or a finding of actual cannibalization.
 

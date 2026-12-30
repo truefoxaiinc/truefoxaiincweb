@@ -42,6 +42,12 @@
 | `/faq` | answer-driven common questions |
 | `/support` | help and support centre |
 
+## Blog article intent ownership
+
+| Article | Primary intent | Differentiation |
+|---|---|---|
+| `/blog/ai-quality-inspection-manufacturing-real-time-detection` | AI visual inspection for jewellery production and retail product handling | Jewellery-specific inspection and fulfilment scenarios; distinct from the general factory-pilot guide and retail shopper/store analytics |
+
 ## Ownership guidance
 
 Use one primary keyword/intent owner per page and keep that intent clear in the title, H1, intro paragraph, and first H2. Avoid generic AI language when a page is meant to answer a specific business question.
